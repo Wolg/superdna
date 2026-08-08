@@ -1,10 +1,11 @@
 # superdna 🧬
 
-**Read your own genome on your own machine.** superdna is a [Claude Code](https://claude.com/claude-code)
-skill (with a plain-Python CLI underneath) that turns the raw DNA file from a consumer testing
-company into a single-file HTML report: deep ancestry with the migration story behind your
-paternal line, physical traits, nutrition, sleep, medication response, and — only if you
-explicitly opt in — high-stakes health findings.
+**Read the rest of your DNA test, on your own machine.** superdna is a
+[Claude Code](https://claude.com/claude-code) skill (with a plain-Python CLI underneath)
+that takes the raw data file your testing company already lets you download and builds a
+single-file HTML report from it: deep ancestry with the migration story behind your paternal
+line, physical traits, nutrition, sleep, medication response, and — only if you explicitly
+opt in — high-stakes health findings.
 
 Everything runs on your machine with plain Python — the file you download from your
 testing company never goes anywhere, and the finished report is a single HTML file
@@ -17,11 +18,21 @@ locally, with a personalized narrative.*
 
 ## Why this exists
 
-Your raw genotype file is the most sensitive dataset you own, and almost every tool that
-interprets it wants you to upload it somewhere. Meanwhile the actual science — which
-genotype at which position means what — is public: ClinVar, PharmGKB, the GWAS Catalog,
-1000 Genomes, dbSNP. superdna brings the public science to your file instead of shipping
-your file to someone's server.
+If you took a DNA test years ago, you probably got an ethnicity breakdown and not much
+else. The traits, wellness and health reports were a separate purchase, and in some cases
+they no longer exist to buy — AncestryDNA retired its health product, and companies get
+acquired or shut down while your data sits with them.
+
+Here's the thing: the lab work was already done. The chip that produced your ethnicity
+estimate measured hundreds of thousands of positions in one pass, including the ones behind
+those paid reports. They're sitting in the raw data file your provider lets you download
+today. What you were being sold was the interpretation — and interpretation comes from
+public science: ClinVar, PharmGKB, the GWAS Catalog, 1000 Genomes, dbSNP.
+
+superdna brings that public science to your file, on your own machine, instead of shipping
+your genome to someone's server. It reads what your test already measured and explains it,
+with a citation on every claim. It is not a clinically validated health report and does not
+pretend to be — see [honest limitations](#honest-limitations) below.
 
 ## What you get
 
