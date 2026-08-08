@@ -1,0 +1,369 @@
+[
+  {
+    "rsid": "rs6025",
+    "gene": "F5 (Factor V Leiden)",
+    "trait": "Venous thrombosis tendency",
+    "stakes": "moderate",
+    "genotypes": {
+      "CC": {
+        "summary": "No Factor V Leiden variant",
+        "effect": "typical"
+      },
+      "CT": {
+        "summary": "Factor V Leiden carrier: ~5-7x venous clot risk - relevant for surgery, long flights, estrogen therapy",
+        "effect": "notable"
+      },
+      "TT": {
+        "summary": "Two Leiden copies: substantially elevated clot risk - worth discussing with a doctor",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Bertina 1994, PMID 8164741",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/8164741/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs1799963",
+    "gene": "F2 (Prothrombin G20210A)",
+    "trait": "Venous thrombosis tendency",
+    "stakes": "moderate",
+    "genotypes": {
+      "GG": {
+        "summary": "No prothrombin 20210A variant",
+        "effect": "typical"
+      },
+      "AG": {
+        "summary": "Carrier: ~2-3x venous clot risk",
+        "effect": "notable"
+      },
+      "AA": {
+        "summary": "Two copies: elevated clot risk - worth discussing with a doctor",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Poort 1996, PMID 8916933",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/8916933/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs1800562",
+    "gene": "HFE (C282Y)",
+    "trait": "Hereditary hemochromatosis (iron overload)",
+    "stakes": "moderate",
+    "genotypes": {
+      "GG": {
+        "summary": "No C282Y variant",
+        "effect": "typical"
+      },
+      "AG": {
+        "summary": "C282Y carrier - iron overload unlikely from one copy",
+        "effect": "typical"
+      },
+      "AA": {
+        "summary": "Two C282Y copies: hemochromatosis risk (incomplete penetrance) - a ferritin blood test settles it",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Feder 1996, PMID 8696333",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/8696333/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs1799945",
+    "gene": "HFE (H63D)",
+    "trait": "Mild iron-overload variant",
+    "stakes": "moderate",
+    "genotypes": {
+      "CC": {
+        "summary": "No H63D variant",
+        "effect": "typical"
+      },
+      "CG": {
+        "summary": "H63D carrier - mostly harmless alone; matters mainly combined with C282Y",
+        "effect": "typical"
+      },
+      "GG": {
+        "summary": "Two H63D copies: mild iron elevation possible",
+        "effect": "typical"
+      }
+    },
+    "citations": [
+      {
+        "label": "Feder 1996, PMID 8696333",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/8696333/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs7903146",
+    "gene": "TCF7L2",
+    "trait": "Type 2 diabetes predisposition",
+    "stakes": "moderate",
+    "genotypes": {
+      "CC": {
+        "summary": "Typical - no added T2D risk from the strongest common locus",
+        "effect": "typical"
+      },
+      "CT": {
+        "summary": "One risk copy: ~1.4x type 2 diabetes odds - lifestyle remains the dominant factor",
+        "effect": "notable"
+      },
+      "TT": {
+        "summary": "Two risk copies: ~2x type 2 diabetes odds - regular glucose checks are sensible",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Grant 2006, PMID 16415884",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16415884/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs4977574",
+    "gene": "CDKN2B-AS1 (9p21)",
+    "trait": "Coronary artery disease locus",
+    "stakes": "moderate",
+    "genotypes": {
+      "AA": {
+        "summary": "Typical - no added CAD risk from 9p21",
+        "effect": "typical"
+      },
+      "AG": {
+        "summary": "One risk copy: ~1.25x coronary disease odds",
+        "effect": "typical"
+      },
+      "GG": {
+        "summary": "Two risk copies: ~1.5x coronary disease odds - classic risk factors still dominate",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "McPherson 2007, PMID 17478681",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17478681/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs1061170",
+    "gene": "CFH (Y402H)",
+    "trait": "Age-related macular degeneration",
+    "stakes": "moderate",
+    "genotypes": {
+      "TT": {
+        "summary": "Typical AMD risk from this locus",
+        "effect": "typical"
+      },
+      "CT": {
+        "summary": "One risk copy: ~2.5x AMD odds later in life - don't smoke, protect eyes from UV",
+        "effect": "notable"
+      },
+      "CC": {
+        "summary": "Two risk copies: ~6x AMD odds - regular eye exams after 50 are worthwhile",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Klein 2005, PMID 15761122",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15761122/"
+      }
+    ]
+  },
+  {
+    "combo": [
+      "rs429358",
+      "rs7412"
+    ],
+    "gene": "APOE",
+    "trait": "APOE type (Alzheimer's & lipid metabolism)",
+    "stakes": "high",
+    "gate_topic": "alzheimers",
+    "genotypes": {
+      "TT+TT": {
+        "summary": "APOE e2/e2 (rare): lower Alzheimer's risk; rare lipid disorder possible",
+        "effect": "notable"
+      },
+      "TT+CT": {
+        "summary": "APOE e2/e3: somewhat lower than average Alzheimer's risk",
+        "effect": "typical"
+      },
+      "TT+CC": {
+        "summary": "APOE e3/e3: the most common type - average Alzheimer's risk",
+        "effect": "typical"
+      },
+      "CT+CT": {
+        "summary": "APOE e2/e4: roughly average Alzheimer's risk (e2 partly offsets e4)",
+        "effect": "notable"
+      },
+      "CT+CC": {
+        "summary": "APOE e3/e4: ~2-3x average Alzheimer's risk - risk, not destiny; most e3/e4 carriers never develop it",
+        "effect": "notable"
+      },
+      "CC+CC": {
+        "summary": "APOE e4/e4: ~8-12x average Alzheimer's risk - consider discussing with a genetic counselor",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Farrer 1997, PMID 9343467",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/9343467/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs4420638",
+    "gene": "APOC1 (APOE e4 proxy)",
+    "trait": "APOE e4 proxy - used when rs429358 is not on your chip",
+    "stakes": "high",
+    "gate_topic": "alzheimers",
+    "genotypes": {
+      "AA": {
+        "summary": "Proxy suggests no e4 allele (imperfect proxy - not definitive)",
+        "effect": "typical"
+      },
+      "AG": {
+        "summary": "Proxy suggests possibly one e4 allele. This tag travels with e4 only ~70-80% reliably; a clinical APOE test would settle it",
+        "effect": "notable"
+      },
+      "GG": {
+        "summary": "Proxy suggests likely e4 carrier status (imperfect proxy - confirm clinically before drawing conclusions)",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Coon 2007, PMID 17474819",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17474819/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs34637584",
+    "gene": "LRRK2 (G2019S)",
+    "trait": "Parkinson's disease variant",
+    "stakes": "high",
+    "gate_topic": "parkinsons",
+    "genotypes": {
+      "GG": {
+        "summary": "No G2019S variant - the most common genetic Parkinson's cause is absent",
+        "effect": "typical"
+      },
+      "AG": {
+        "summary": "G2019S carrier: elevated lifetime Parkinson's risk (~25-30% by age 80; most carriers never develop it)",
+        "effect": "notable"
+      },
+      "AA": {
+        "summary": "Two G2019S copies (very rare): elevated Parkinson's risk - genetic counseling recommended",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Di Fonzo 2005, PMID 15680455",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15680455/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs80357906",
+    "gene": "BRCA1 (5382insC founder)",
+    "trait": "BRCA1 founder variant (Ashkenazi/Slavic)",
+    "stakes": "high",
+    "gate_topic": "hereditary-cancer",
+    "genotypes": {
+      "II": {
+        "summary": "Founder insertion not detected at this position (arrays cover only 3 founder variants - this is NOT a BRCA-negative result)",
+        "effect": "typical"
+      },
+      "DI": {
+        "summary": "Possible BRCA1 5382insC carrier - array calls here have high false-positive rates; clinical confirmation is essential before any conclusion",
+        "effect": "notable"
+      },
+      "CC": {
+        "summary": "Founder insertion not detected at this position (not a full BRCA screen)",
+        "effect": "typical"
+      },
+      "CT": {
+        "summary": "Possible BRCA1 5382insC carrier - clinical confirmation essential",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "ClinVar BRCA1 5382insC",
+        "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs80357906"
+      }
+    ]
+  },
+  {
+    "rsid": "rs28897672",
+    "gene": "BRCA1 (C61G founder)",
+    "trait": "BRCA1 founder variant",
+    "stakes": "high",
+    "gate_topic": "hereditary-cancer",
+    "genotypes": {
+      "GG": {
+        "summary": "Founder variant not detected at this position (not a full BRCA screen)",
+        "effect": "typical"
+      },
+      "GT": {
+        "summary": "Possible BRCA1 C61G carrier - clinical confirmation essential",
+        "effect": "notable"
+      },
+      "TT": {
+        "summary": "Array suggests two copies - almost certainly an array artifact; clinical test required",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "ClinVar BRCA1 C61G",
+        "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs28897672"
+      }
+    ]
+  },
+  {
+    "rsid": "rs80359550",
+    "gene": "BRCA2 (6174delT founder)",
+    "trait": "BRCA2 founder variant (Ashkenazi)",
+    "stakes": "high",
+    "gate_topic": "hereditary-cancer",
+    "genotypes": {
+      "II": {
+        "summary": "Founder deletion not detected at this position (not a full BRCA screen)",
+        "effect": "typical"
+      },
+      "DI": {
+        "summary": "Possible BRCA2 6174delT carrier - clinical confirmation essential",
+        "effect": "notable"
+      },
+      "TT": {
+        "summary": "Founder deletion not detected at this position (not a full BRCA screen)",
+        "effect": "typical"
+      },
+      "AT": {
+        "summary": "Possible BRCA2 6174delT carrier - clinical confirmation essential",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "ClinVar BRCA2 6174delT",
+        "url": "https://www.ncbi.nlm.nih.gov/clinvar/?term=rs80359550"
+      }
+    ]
+  }
+]

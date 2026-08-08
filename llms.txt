@@ -1,0 +1,33 @@
+# superdna
+
+> A Claude Code skill, with a plain Python CLI underneath, that reads a consumer DNA raw-data file entirely on the user's own machine and builds a single self-contained HTML report covering ancestry, traits, nutrition, medication response and — only after explicit per-topic consent — high-stakes health findings.
+
+superdna parses raw exports from MyHeritage, 23andMe, AncestryDNA, FamilyTreeDNA and LivingDNA into one normalized rsID→genotype map, then interprets it against a curated set of 142 markers that ship as JSON data files, each carrying a citation. It assigns a Y-chromosome haplogroup by walking a tree of ancestral and derived marker states, and estimates continental ancestry with a supervised mixture model over ancestry-informative markers using 1000 Genomes frequencies. An optional deep mode downloads ClinVar and PharmGKB into a local SQLite index for genotype-matched drug annotations.
+
+Two design rules matter most when reasoning about this project. First, the raw genome file is never read into an LLM's context: local scripts parse it and emit only extracted findings. Second, consent gating is enforced inside the analyzer rather than at display time, so findings for topics the user has not opted into (APOE, LRRK2, BRCA founder variants, the deep ClinVar scan) never reach the report, the narrative, or the model at all.
+
+Everything is Python 3 standard library. There are no runtime dependencies and no API keys.
+
+## Documentation
+
+- [README](https://github.com/Wolg/superdna/blob/main/README.md): what the project does, quick start for both the skill and the CLI, the privacy model stated precisely, methodology, and honest limitations of consumer genotyping arrays.
+- [SKILL.md](https://github.com/Wolg/superdna/blob/main/SKILL.md): the agent-facing instructions — privacy rules, path handling, the consent-gate workflow, and how to write the report narrative from extracted findings only.
+
+## Code
+
+- [scripts/parse.py](https://github.com/Wolg/superdna/blob/main/scripts/parse.py): format detection and normalization for the five array dialects.
+- [scripts/analyze.py](https://github.com/Wolg/superdna/blob/main/scripts/analyze.py): marker interpretation, strand-complement fallback, consent gating, and deep-mode annotation.
+- [scripts/haplogroup.py](https://github.com/Wolg/superdna/blob/main/scripts/haplogroup.py): Y and mtDNA haplogroup assignment with confidence scoring.
+- [scripts/admixture.py](https://github.com/Wolg/superdna/blob/main/scripts/admixture.py): EM mixture model over ancestry-informative markers.
+- [scripts/setup_deep.py](https://github.com/Wolg/superdna/blob/main/scripts/setup_deep.py): builds the local ClinVar and PharmGKB index.
+- [scripts/generate_report.py](https://github.com/Wolg/superdna/blob/main/scripts/generate_report.py): merges the template, results and narrative into one HTML file.
+
+## Data
+
+- [data/markers](https://github.com/Wolg/superdna/tree/main/data/markers): the curated core, one JSON file per category. Each marker records its rsID, gene, plus-strand genotype table, an evidence-honesty label, a stakes level, and at least one citation. Contributing a marker means editing one of these files.
+- [data/sample_genome.csv](https://github.com/Wolg/superdna/blob/main/data/sample_genome.csv): a synthetic genome for testing. No real person's data is in this repository.
+
+## Optional
+
+- [Report template](https://github.com/Wolg/superdna/blob/main/template/report_template.html): the single-file HTML report, including the methodology section that every generated report opens with.
+- [Tests](https://github.com/Wolg/superdna/tree/main/tests): the full suite, written test-first, runnable with `python3 -m unittest discover -s tests`.

@@ -1,0 +1,38 @@
+[
+  {
+    "rsid": "rs1815739",
+    "gene": "ACTN3 (R577X)",
+    "trait": "Muscle fiber type / sprint vs endurance",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Two working alpha-actinin-3 copies: fast-twitch advantage, common in sprint/power athletes", "effect": "notable"},
+      "CT": {"summary": "Mixed profile - one working copy", "effect": "typical"},
+      "TT": {"summary": "No alpha-actinin-3 (like ~18% of Europeans): slight endurance lean, no sprint-power edge", "effect": "notable"}
+    },
+    "citations": [{"label": "Yang 2003, PMID 12879365", "url": "https://pubmed.ncbi.nlm.nih.gov/12879365/"}]
+  },
+  {
+    "rsid": "rs8192678",
+    "gene": "PPARGC1A (Gly482Ser)",
+    "trait": "Aerobic trainability (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Typical PGC-1a - normal aerobic adaptation", "effect": "typical"},
+      "CT": {"summary": "One Ser482 copy - essentially typical adaptation", "effect": "typical"},
+      "TT": {"summary": "Ser482/Ser482: some studies report lower aerobic capacity gains from training", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs8192678", "url": "https://www.snpedia.com/index.php/Rs8192678"}]
+  },
+  {
+    "rsid": "rs12722",
+    "gene": "COL5A1",
+    "trait": "Soft-tissue injury tendency (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Associated in some studies with lower tendon/ligament injury risk", "effect": "typical"},
+      "CT": {"summary": "Intermediate collagen-related injury profile", "effect": "typical"},
+      "TT": {"summary": "Associated in some studies with higher tendinopathy risk - warm-ups matter", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs12722", "url": "https://www.snpedia.com/index.php/Rs12722"}]
+  }
+]

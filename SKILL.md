@@ -1,0 +1,122 @@
+---
+name: superdna
+description: Analyze a raw DNA file (MyHeritage, 23andMe, AncestryDNA, FTDNA, LivingDNA) entirely locally and build a single-file HTML infographic report - origins (Y haplogroup + admixture), traits, nutrition, fitness, pharmacogenomics, and opt-in health findings. Use when the user wants to analyze their DNA, genome, or raw genotype file, or asks about their ancestry/traits/health markers from a DNA test export.
+---
+
+# superdna — local DNA analysis & report
+
+Turn a consumer DNA raw-data export into a polished personal genome report.
+Everything computes locally; the report is one self-contained HTML file.
+
+## Privacy rules (non-negotiable)
+
+1. **NEVER read the raw genome file into context** — not with Read, not with
+   `head`/`cat`/`grep`. It is the user's most sensitive dataset. All parsing
+   happens inside the Python scripts.
+2. You may see only: script outputs (extracted marker findings, computed
+   summaries) and the results JSON. That is what the scripts print by design.
+3. Never upload the file anywhere and never copy it outside its directory. If the
+   directory containing the raw file is inside a git repository, verify the file is
+   ignored before anything else:
+   `git -C <dir-of-raw-file> check-ignore <file> || echo "NOT IGNORED — add to .gitignore first"`.
+4. Do not volunteer gated findings the user has not consented to (the analyzer
+   already withholds them — do not work around it).
+
+## Paths (read first)
+
+This skill is usually installed under `~/.claude/skills/superdna` while your working
+directory is the user's project. Therefore:
+
+- Set `SKILL_DIR` to the directory containing this SKILL.md, and invoke every script
+  by absolute path: `python3 "$SKILL_DIR/scripts/analyze.py" ...`.
+- Write ALL outputs (results.json, narrative.json, report.html) to
+  `"$SKILL_DIR/reports/"` — that directory is gitignored in the skill repo.
+  **Never write extracted findings into the user's project directory**: results.json
+  can contain consented high-stakes findings, and the user's project is not
+  guaranteed to gitignore it.
+
+## Workflow
+
+### 1. Locate the file
+
+Ask the user for the path to their raw DNA export if not given. Typical names:
+`MyHeritage_raw_dna_data.csv`, `genome_*.txt` (23andMe), `AncestryDNA.txt`, `*.csv` (FTDNA).
+Do not open it — pass the path to the scripts.
+
+### 2. Consent gate (BEFORE analysis)
+
+Ask via AskUserQuestion (multiSelect) which high-stakes topics to include,
+default none:
+
+- **alzheimers** — APOE type (rs429358+rs7412 or the rs4420638 proxy). Can reveal
+  ~8-12x elevated Alzheimer's risk. Once seen it cannot be unseen.
+- **parkinsons** — LRRK2 G2019S variant.
+- **hereditary-cancer** — BRCA1/BRCA2 founder variants typed on some chips.
+  Array calls here are frequently false positives; findings are framed as
+  requiring clinical confirmation.
+- **deep-health** — only when deep mode is set up: ClinVar pathogenic-class hits
+  typed on the chip (may surface BRCA-class findings; high array false-positive
+  rates — always framed as requiring clinical confirmation).
+
+Phrase it plainly: "Your file may contain markers with serious, unchangeable
+health implications. Which, if any, do you want included? (default: none)".
+Never pre-select them, never recommend including them.
+
+### 3. Run the analysis
+
+```bash
+python3 "$SKILL_DIR/scripts/analyze.py" <path-to-raw-file> --out "$SKILL_DIR/reports/results.json" [--gated topic1,topic2]
+```
+
+Stdout is the extracted-findings JSON — read it from the terminal output.
+Failures print one-line `error:` messages (unrecognized format lists the supported
+providers; unknown `--gated` topics print a warning naming the valid ones).
+If `$SKILL_DIR/cache/deep.sqlite` exists, two extra ungated categories appear
+automatically: `deep_pgx` (PharmGKB drug annotations) and `deep_pgx_normals`
+(drugs with no unusual response); the gated `deep-health` topic also becomes
+available. In the narrative, ignore `not_covered` rsids (the report renders them
+in its appendix) and never build claims on findings with `"effect": "uninterpreted"`.
+
+### 4. Write the narrative
+
+Create `reports/narrative.json` from the findings you just saw (and ONLY from
+them — no invented genotypes, no diagnoses):
+
+```json
+{
+  "title": "...",             // short, dignified, personal
+  "intro": "...",             // 2-4 sentences synthesizing the whole picture
+  "origins": "...",           // haplogroup + admixture story in plain words
+  "categories": {             // one 1-3 sentence blurb per category present
+    "traits": "...", "nutrition": "...", "fitness": "...", "psychology": "...",
+    "pharmacogenomics": "...", "health": "...", "carrier": "..."
+  }
+}
+```
+
+Tone: warm, precise, honest about uncertainty. Weak-evidence categories
+(psychology, some fitness) must be framed as such. Mention actionable items
+(pharmacogenomics) without alarmism. Reference actual genotypes the user can verify.
+
+### 5. Generate and open the report
+
+```bash
+python3 "$SKILL_DIR/scripts/generate_report.py" "$SKILL_DIR/reports/results.json" \
+  --narrative "$SKILL_DIR/reports/narrative.json" --out "$SKILL_DIR/reports/report.html"
+open "$SKILL_DIR/reports/report.html"        # macOS; use xdg-open on Linux
+```
+
+### 6. Offer deep mode (optional)
+
+If `$SKILL_DIR/cache/deep.sqlite` does not exist (check with `test -f`), offer once:
+"Want deeper coverage? A one-time ~300MB download of ClinVar and PharmGKB
+builds a local annotation database (everything stays on your machine)."
+If accepted: `python3 "$SKILL_DIR/scripts/setup_deep.py"`, then re-run from step 3 —
+the analyzer picks the database up automatically.
+
+## Troubleshooting
+
+- **"Unrecognized DNA file format"** — the export may be zipped; unzip first.
+- **Female users**: no Y haplogroup is normal; the report says so gracefully.
+- **MyHeritage files**: no mtDNA markers (provider strips them) — expected.
+- Tests: `python3 -m unittest discover -s tests` must pass before committing changes.

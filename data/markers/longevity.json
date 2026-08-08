@@ -1,0 +1,122 @@
+[
+  {
+    "rsid": "rs2802292",
+    "gene": "FOXO3",
+    "trait": "Longevity-associated variant",
+    "stakes": "low",
+    "genotypes": {
+      "TT": {"summary": "Typical FOXO3", "effect": "typical"},
+      "GT": {"summary": "One longevity-associated G allele (replicated in centenarian studies; effect small)", "effect": "typical"},
+      "GG": {"summary": "Two longevity-associated alleles - overrepresented among centenarians", "effect": "notable"}
+    },
+    "citations": [{"label": "Willcox 2008, PMID 18765803", "url": "https://pubmed.ncbi.nlm.nih.gov/18765803/"}]
+  },
+  {
+    "rsid": "rs9536314",
+    "gene": "KLOTHO (KL-VS)",
+    "trait": "Klotho variant - aging & cognition",
+    "stakes": "low",
+    "genotypes": {
+      "TT": {"summary": "Non-carrier - typical klotho", "effect": "typical"},
+      "GT": {"summary": "KL-VS heterozygote: associated with higher klotho levels, better midlife cognition and modest longevity advantage", "effect": "notable"},
+      "GG": {"summary": "KL-VS homozygote: the heterozygote advantage does not apply; some studies suggest slight disadvantage", "effect": "notable"}
+    },
+    "citations": [{"label": "Arking 2002, PMID 11792841", "url": "https://pubmed.ncbi.nlm.nih.gov/11792841/"}]
+  },
+  {
+    "rsid": "rs5882",
+    "gene": "CETP (I405V)",
+    "trait": "HDL & longevity variant (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {"summary": "V405/V: larger HDL particles, linked to exceptional longevity in Ashkenazi cohorts", "effect": "notable"},
+      "AG": {"summary": "One V copy - intermediate", "effect": "typical"},
+      "AA": {"summary": "Typical CETP", "effect": "typical"}
+    },
+    "citations": [{"label": "Barzilai 2003, PMID 14559957", "url": "https://pubmed.ncbi.nlm.nih.gov/14559957/"}]
+  },
+  {
+    "rsid": "rs10936599",
+    "gene": "TERC region",
+    "trait": "Telomere length variant",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Longer-telomere-associated genotype", "effect": "typical"},
+      "CT": {"summary": "Intermediate telomere-length association", "effect": "typical"},
+      "TT": {"summary": "Shorter-telomere-associated genotype (small effect; lifestyle dominates telomere attrition)", "effect": "typical"}
+    },
+    "citations": [{"label": "Codd 2013, PMID 23535734", "url": "https://pubmed.ncbi.nlm.nih.gov/23535734/"}]
+  },
+  {
+    "rsid": "rs2736100",
+    "gene": "TERT",
+    "trait": "Telomerase variant",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Longer-telomere-associated TERT genotype", "effect": "typical"},
+      "AC": {"summary": "Intermediate", "effect": "typical"},
+      "AA": {"summary": "Shorter-telomere-associated genotype (small effect)", "effect": "typical"}
+    },
+    "citations": [{"label": "Codd 2013, PMID 23535734", "url": "https://pubmed.ncbi.nlm.nih.gov/23535734/"}]
+  },
+  {
+    "rsid": "rs1205",
+    "gene": "CRP",
+    "trait": "Baseline C-reactive protein tendency",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Typical baseline CRP", "effect": "typical"},
+      "CT": {"summary": "Slightly lower genetic baseline CRP - worth knowing when interpreting CRP blood tests", "effect": "typical"},
+      "TT": {"summary": "Genetically lower baseline CRP - an 'elevated' CRP result means relatively more for you", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs1205", "url": "https://www.snpedia.com/index.php/Rs1205"}]
+  },
+  {
+    "rsid": "rs3758391",
+    "gene": "SIRT1 promoter",
+    "trait": "Sirtuin variant (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "TT": {"summary": "Associated in small studies with favorable metabolic aging", "effect": "typical"},
+      "CT": {"summary": "Intermediate", "effect": "typical"},
+      "CC": {"summary": "Typical SIRT1 promoter", "effect": "typical"}
+    },
+    "citations": [{"label": "SNPedia rs3758391", "url": "https://www.snpedia.com/index.php/Rs3758391"}]
+  },
+  {
+    "rsid": "rs2229765",
+    "gene": "IGF1R",
+    "trait": "IGF-1 signaling variant (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "AA": {"summary": "Lower IGF-1 signaling tendency - the direction associated with longevity in some cohorts", "effect": "typical"},
+      "AG": {"summary": "Intermediate", "effect": "typical"},
+      "GG": {"summary": "Typical IGF-1 receptor signaling", "effect": "typical"}
+    },
+    "citations": [{"label": "SNPedia rs2229765", "url": "https://www.snpedia.com/index.php/Rs2229765"}]
+  },
+  {
+    "rsid": "rs1052133",
+    "gene": "OGG1 (S326C)",
+    "trait": "Oxidative DNA repair variant",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Typical oxidative-damage repair (8-oxoG excision)", "effect": "typical"},
+      "CG": {"summary": "One S326C copy: modestly reduced repair activity", "effect": "typical"},
+      "GG": {"summary": "S326C/C: reduced base-excision repair - one more reason not to smoke", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs1052133", "url": "https://www.snpedia.com/index.php/Rs1052133"}]
+  },
+  {
+    "rsid": "rs25487",
+    "gene": "XRCC1 (R399Q)",
+    "trait": "DNA strand-break repair variant (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Typical XRCC1 repair capacity", "effect": "typical"},
+      "CT": {"summary": "One 399Q copy - minimal isolated effect", "effect": "typical"},
+      "TT": {"summary": "399Q/Q: modestly reduced single-strand-break repair in some assays", "effect": "typical"}
+    },
+    "citations": [{"label": "SNPedia rs25487", "url": "https://www.snpedia.com/index.php/Rs25487"}]
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "rsid": "rs1800012",
+    "gene": "COL1A1 (Sp1)",
+    "trait": "Collagen type I variant",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Typical collagen I transcription balance", "effect": "typical"},
+      "AC": {"summary": "One Sp1 variant copy: altered collagen I ratio - linked to slightly lower bone/connective-tissue resilience in some studies", "effect": "typical"},
+      "AA": {"summary": "Two variant copies: reduced connective-tissue strength association - resistance training helps everyone, you slightly more", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs1800012", "url": "https://www.snpedia.com/index.php/Rs1800012"}]
+  },
+  {
+    "rsid": "rs1805005",
+    "gene": "MC1R (V60L)",
+    "trait": "Fair-skin / UV sensitivity variant (mild)",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {"summary": "No V60L variant", "effect": "typical"},
+      "GT": {"summary": "One V60L copy: mildly increased sun sensitivity and freckling tendency", "effect": "typical"},
+      "TT": {"summary": "Two V60L copies: fair-skin phenotype more likely - sunscreen discipline pays", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs1805005", "url": "https://www.snpedia.com/index.php/Rs1805005"}]
+  },
+  {
+    "rsid": "rs1805009",
+    "gene": "MC1R (D294H)",
+    "trait": "Red-hair-class variant (strong)",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {"summary": "No D294H variant", "effect": "typical"},
+      "CG": {"summary": "One strong red-hair-class copy: notable UV sensitivity even without red hair", "effect": "notable"},
+      "CC": {"summary": "Two copies: red hair and marked UV sensitivity highly likely", "effect": "notable"}
+    },
+    "citations": [{"label": "Valverde 1995, PMID 7581459", "url": "https://pubmed.ncbi.nlm.nih.gov/7581459/"}]
+  },
+  {
+    "rsid": "rs10484554",
+    "gene": "HLA-C region",
+    "trait": "Psoriasis susceptibility",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Typical psoriasis risk from the main HLA locus", "effect": "typical"},
+      "CT": {"summary": "One risk copy (tags HLA-C*06:02): elevated psoriasis odds; most carriers never develop it", "effect": "typical"},
+      "TT": {"summary": "Two risk copies: clearly elevated psoriasis predisposition", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs10484554", "url": "https://www.snpedia.com/index.php/Rs10484554"}]
+  },
+  {
+    "rsid": "rs2070600",
+    "gene": "AGER/RAGE (G82S)",
+    "trait": "Glycation receptor variant (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Typical RAGE receptor", "effect": "typical"},
+      "CT": {"summary": "One 82S copy: altered advanced-glycation signaling; lower soluble RAGE reported", "effect": "typical"},
+      "TT": {"summary": "82S/S: altered glycation biology (weak evidence; sugar moderation is universal advice anyway)", "effect": "typical"}
+    },
+    "citations": [{"label": "SNPedia rs2070600", "url": "https://www.snpedia.com/index.php/Rs2070600"}]
+  }
+]

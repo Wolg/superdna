@@ -1,0 +1,194 @@
+[
+  {
+    "rsid": "rs4349859",
+    "gene": "HLA-B27 tag",
+    "trait": "HLA-B27 (ankylosing spondylitis association)",
+    "stakes": "moderate",
+    "genotypes": {
+      "GG": {"summary": "HLA-B27 tag negative - the strongest spondyloarthritis-associated HLA type is likely absent", "effect": "typical"},
+      "AG": {"summary": "Likely HLA-B27 positive: most carriers stay healthy, but persistent inflammatory back pain deserves a rheumatology mention", "effect": "notable"},
+      "AA": {"summary": "Likely HLA-B27 positive (both tags)", "effect": "notable"}
+    },
+    "citations": [{"label": "Evans 2011, PMID 21743469", "url": "https://pubmed.ncbi.nlm.nih.gov/21743469/"}]
+  },
+  {
+    "rsid": "rs2476601",
+    "gene": "PTPN22 (R620W)",
+    "trait": "General autoimmunity variant",
+    "stakes": "moderate",
+    "genotypes": {
+      "GG": {"summary": "No R620W - typical risk at the broadest autoimmunity locus", "effect": "typical"},
+      "AG": {"summary": "One R620W copy: modestly elevated risk across several autoimmune conditions (RA, T1D, thyroid)", "effect": "notable"},
+      "AA": {"summary": "Two R620W copies: clearly elevated autoimmune predisposition", "effect": "notable"}
+    },
+    "citations": [{"label": "Begovich 2004, PMID 15208781", "url": "https://pubmed.ncbi.nlm.nih.gov/15208781/"}]
+  },
+  {
+    "rsid": "rs3135388",
+    "gene": "HLA-DRB1*15:01 tag",
+    "trait": "Multiple sclerosis HLA association",
+    "stakes": "moderate",
+    "genotypes": {
+      "GG": {"summary": "DRB1*15:01 tag negative", "effect": "typical"},
+      "AG": {"summary": "One *15:01 tag: ~3x relative MS risk on a small absolute baseline", "effect": "notable"},
+      "AA": {"summary": "Two *15:01 tags: ~6x relative MS risk - absolute risk still low", "effect": "notable"}
+    },
+    "citations": [{"label": "Hafler 2007, PMID 17660530", "url": "https://pubmed.ncbi.nlm.nih.gov/17660530/"}]
+  },
+  {
+    "rsid": "rs3087243",
+    "gene": "CTLA4 (CT60)",
+    "trait": "T-cell checkpoint variant (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "AA": {"summary": "Typical at this checkpoint locus", "effect": "typical"},
+      "AG": {"summary": "Intermediate - small thyroid-autoimmunity association", "effect": "typical"},
+      "GG": {"summary": "Modest association with thyroid autoimmunity and T1D", "effect": "typical"}
+    },
+    "citations": [{"label": "SNPedia rs3087243", "url": "https://www.snpedia.com/index.php/Rs3087243"}]
+  },
+  {
+    "rsid": "rs1800629",
+    "gene": "TNF (-308G>A)",
+    "trait": "TNF-alpha promoter variant",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {"summary": "Typical TNF-alpha production", "effect": "typical"},
+      "AG": {"summary": "One -308A copy: higher TNF-alpha expression reported in some settings", "effect": "typical"},
+      "AA": {"summary": "Higher TNF-alpha production tendency - inflammation-prone profile in some studies", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs1800629", "url": "https://www.snpedia.com/index.php/Rs1800629"}]
+  },
+  {
+    "rsid": "rs1800795",
+    "gene": "IL6 (-174G>C)",
+    "trait": "Interleukin-6 promoter variant",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {"summary": "Typical IL-6 response profile", "effect": "typical"},
+      "CG": {"summary": "Intermediate IL-6 promoter profile", "effect": "typical"},
+      "CC": {"summary": "Altered IL-6 expression - literature is genuinely mixed on direction; no action warranted", "effect": "typical"}
+    },
+    "citations": [{"label": "SNPedia rs1800795", "url": "https://www.snpedia.com/index.php/Rs1800795"}]
+  },
+  {
+    "rsid": "rs1800896",
+    "gene": "IL10 (-1082A>G)",
+    "trait": "Interleukin-10 (anti-inflammatory) variant",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Higher IL-10 producer tendency - stronger anti-inflammatory braking", "effect": "typical"},
+      "CT": {"summary": "Intermediate IL-10 production", "effect": "typical"},
+      "TT": {"summary": "Lower IL-10 producer tendency reported (weak evidence)", "effect": "typical"}
+    },
+    "citations": [{"label": "SNPedia rs1800896", "url": "https://www.snpedia.com/index.php/Rs1800896"}]
+  },
+  {
+    "rsid": "rs16944",
+    "gene": "IL1B (-511)",
+    "trait": "Interleukin-1beta variant (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {"summary": "Typical IL-1beta profile", "effect": "typical"},
+      "AG": {"summary": "Intermediate", "effect": "typical"},
+      "AA": {"summary": "Higher IL-1beta expression association in some studies", "effect": "typical"}
+    },
+    "citations": [{"label": "SNPedia rs16944", "url": "https://www.snpedia.com/index.php/Rs16944"}]
+  },
+  {
+    "rsid": "rs20541",
+    "gene": "IL13 (R130Q)",
+    "trait": "Atopy/allergy-associated cytokine variant",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {"summary": "Typical IL-13", "effect": "typical"},
+      "AG": {"summary": "One 130Q copy: modestly elevated atopy/asthma association", "effect": "typical"},
+      "AA": {"summary": "130Q/Q: elevated IgE and atopy association", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs20541", "url": "https://www.snpedia.com/index.php/Rs20541"}]
+  },
+  {
+    "rsid": "rs4986790",
+    "gene": "TLR4 (D299G)",
+    "trait": "Endotoxin sensing variant",
+    "stakes": "low",
+    "genotypes": {
+      "AA": {"summary": "Typical TLR4 endotoxin response", "effect": "typical"},
+      "AG": {"summary": "One D299G copy: blunted endotoxin response - slightly different infection/inflammation balance", "effect": "typical"},
+      "GG": {"summary": "Blunted TLR4 signaling (rare)", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs4986790", "url": "https://www.snpedia.com/index.php/Rs4986790"}]
+  },
+  {
+    "rsid": "rs12979860",
+    "gene": "IFNL3/IL28B",
+    "trait": "Hepatitis C clearance genotype",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Favorable genotype: markedly better spontaneous and treatment-driven hepatitis C clearance", "effect": "notable"},
+      "CT": {"summary": "Intermediate HCV clearance genotype", "effect": "typical"},
+      "TT": {"summary": "Less favorable HCV clearance genotype - only relevant if HCV ever matters", "effect": "typical"}
+    },
+    "citations": [{"label": "Ge 2009, PMID 19684573", "url": "https://pubmed.ncbi.nlm.nih.gov/19684573/"}]
+  },
+  {
+    "rsid": "rs2814778",
+    "gene": "DARC/ACKR1 (Duffy)",
+    "trait": "Duffy antigen - malaria resistance",
+    "stakes": "low",
+    "genotypes": {
+      "TT": {"summary": "Duffy-positive (typical outside Africa): no P. vivax resistance from this locus", "effect": "typical"},
+      "CT": {"summary": "One Duffy-null copy", "effect": "typical"},
+      "CC": {"summary": "Duffy-null: resistant to Plasmodium vivax malaria; also naturally lower neutrophil counts (benign - tell your doctor so it isn't misread)", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs2814778", "url": "https://www.snpedia.com/index.php/Rs2814778"}]
+  },
+  {
+    "rsid": "rs7216389",
+    "gene": "ORMDL3/GSDMB",
+    "trait": "Childhood asthma locus",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Typical - no added childhood-asthma risk from 17q21", "effect": "typical"},
+      "CT": {"summary": "One risk copy at the strongest childhood-asthma locus", "effect": "typical"},
+      "TT": {"summary": "Two risk copies: ~1.5x childhood asthma odds (mostly relevant for offspring)", "effect": "notable"}
+    },
+    "citations": [{"label": "Moffatt 2007, PMID 17611496", "url": "https://pubmed.ncbi.nlm.nih.gov/17611496/"}]
+  },
+  {
+    "rsid": "rs61816761",
+    "gene": "FLG (R501X)",
+    "trait": "Filaggrin skin-barrier variant (eczema)",
+    "stakes": "moderate",
+    "genotypes": {
+      "GG": {"summary": "No R501X filaggrin variant - typical skin barrier from this position", "effect": "typical"},
+      "AG": {"summary": "One null copy: weakened skin barrier - elevated eczema and dry-skin tendency; moisturizers genuinely help", "effect": "notable"},
+      "AA": {"summary": "Two null copies: strongly elevated eczema risk", "effect": "notable"}
+    },
+    "citations": [{"label": "Palmer 2006, PMID 16550169", "url": "https://pubmed.ncbi.nlm.nih.gov/16550169/"}]
+  },
+  {
+    "rsid": "rs1801275",
+    "gene": "IL4R (Q576R)",
+    "trait": "IL-4 receptor atopy variant (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "AA": {"summary": "Typical IL-4 receptor", "effect": "typical"},
+      "AG": {"summary": "One 576R copy - small atopy association", "effect": "typical"},
+      "GG": {"summary": "Atopy-associated receptor variant (weak evidence)", "effect": "typical"}
+    },
+    "citations": [{"label": "SNPedia rs1801275", "url": "https://www.snpedia.com/index.php/Rs1801275"}]
+  },
+  {
+    "rsid": "rs333",
+    "gene": "CCR5 (delta32)",
+    "trait": "CCR5-delta32 - HIV resistance deletion",
+    "stakes": "low",
+    "genotypes": {
+      "II": {"summary": "No delta32 deletion - typical CCR5", "effect": "typical"},
+      "DI": {"summary": "One delta32 copy: partial resistance to CCR5-tropic HIV, slower progression if infected", "effect": "notable"},
+      "DD": {"summary": "Two delta32 copies (~1% of Europeans): strong resistance to CCR5-tropic HIV", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs333", "url": "https://www.snpedia.com/index.php/Rs333"}]
+  }
+]

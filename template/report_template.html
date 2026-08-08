@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Genome Report — superdna</title>
+<style>
+  :root {
+    --paper: #F9F8F4;
+    --card: #FFFFFF;
+    --ink: #22271F;
+    --muted: #6B7065;
+    --faint: #9A9E93;
+    --hairline: #E3E1D8;
+    --accent: #1F7A54;
+    --accent-soft: #E7F1EB;
+    --badge-bg: #F0EFE9;
+    --c1: #1F7A54; --c2: #B07C0F; --c3: #2C6BB0; --c4: #C64A3F; --c5: #7A56B8;
+    --chip-notable: #B07C0F;
+    --chip-carrier: #2C6BB0;
+    --gate-bg: #F5EFE3;
+    --gate-border: #D9C89E;
+    --serif: 'Iowan Old Style', 'Palatino Nova', 'Palatino Linotype', Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, 'SF Mono', Menlo, 'Cascadia Code', Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #131714;
+      --card: #1B211D;
+      --ink: #E9E7DC;
+      --muted: #9FA598;
+      --faint: #767C71;
+      --hairline: #2B322C;
+      --accent: #3DA97A;
+      --accent-soft: #1E2E26;
+      --badge-bg: #242B25;
+      --c1: #35A876; --c2: #B8841C; --c3: #5A96D8; --c4: #D96A5B; --c5: #9D7FD8;
+      --chip-notable: #B8841C;
+      --chip-carrier: #5A96D8;
+      --gate-bg: #262218;
+      --gate-border: #4A4128;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #131714;
+    --card: #1B211D;
+    --ink: #E9E7DC;
+    --muted: #9FA598;
+    --faint: #767C71;
+    --hairline: #2B322C;
+    --accent: #3DA97A;
+    --accent-soft: #1E2E26;
+    --badge-bg: #242B25;
+    --c1: #35A876; --c2: #B8841C; --c3: #5A96D8; --c4: #D96A5B; --c5: #9D7FD8;
+    --chip-notable: #B8841C;
+    --chip-carrier: #5A96D8;
+    --gate-bg: #262218;
+    --gate-border: #4A4128;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px 96px; }
+
+  a { color: var(--accent); text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px;
+  }
+
+  /* ── Header ─────────────────────────────────────── */
+  header { padding: 56px 0 0; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--muted);
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  #theme-toggle {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+    background: none; border: 1px solid var(--hairline); border-radius: 999px;
+    color: var(--muted); padding: 4px 12px; cursor: pointer;
+  }
+  #theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  h1 {
+    font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 5.5vw, 46px);
+    line-height: 1.15; margin: 20px 0 10px; letter-spacing: -0.01em;
+  }
+  .subline { color: var(--muted); font-size: 15px; }
+  .subline .mono { font-family: var(--mono); font-size: 13px; }
+  .intro {
+    font-family: var(--serif); font-size: 19px; line-height: 1.65;
+    margin-top: 28px; max-width: 62ch;
+  }
+
+  /* ── Section scaffold ───────────────────────────── */
+  section { margin-top: 72px; }
+  .sec-eyebrow {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+  }
+  h2 { font-family: var(--serif); font-weight: 500; font-size: 27px; margin-bottom: 6px; }
+  .sec-note { color: var(--muted); font-size: 14px; max-width: 68ch; }
+  .cat-blurb { font-family: var(--serif); font-size: 16.5px; margin: 14px 0 4px; max-width: 66ch; }
+
+  /* ── Methodology ───────────────────────────────── */
+  .method {
+    border: 1px solid var(--hairline); border-radius: 10px; background: var(--card);
+    padding: 26px 28px; margin-top: 40px;
+  }
+  .method h2 { font-size: 21px; }
+  .method p { font-size: 14.5px; color: var(--muted); margin: 10px 0 0; max-width: 74ch; }
+  .method p strong { color: var(--ink); font-weight: 600; }
+  .sources { margin-top: 14px; padding-left: 0; list-style: none; columns: 2; gap: 24px; }
+  .sources li { font-size: 13.5px; padding: 3px 0; break-inside: avoid; }
+  .sources li::before { content: "— "; color: var(--faint); }
+  @media (max-width: 640px) { .sources { columns: 1; } }
+
+  /* ── Stat row ───────────────────────────────────── */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 28px; }
+  .stat {
+    border: 1px solid var(--hairline); border-radius: 10px; padding: 14px 16px; background: var(--card);
+  }
+  .stat b { display: block; font-family: var(--serif); font-size: 24px; font-weight: 500; }
+  .stat span { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+
+  /* ── Figures ────────────────────────────────────── */
+  figure.plate {
+    border: 1px solid var(--hairline); border-radius: 10px; background: var(--card);
+    padding: 24px 24px 16px; margin-top: 24px; overflow-x: auto;
+  }
+  figcaption {
+    font-size: 13px; color: var(--muted); margin-top: 12px;
+    border-top: 1px solid var(--hairline); padding-top: 10px;
+  }
+  figcaption b { color: var(--ink); font-weight: 600; }
+
+  /* ── Karyotype ──────────────────────────────────── */
+  .kary svg { display: block; min-width: 720px; width: 100%; height: auto; }
+  .kary .chrom-arm { fill: var(--badge-bg); stroke: var(--hairline); stroke-width: 1; }
+  .kary .tick { stroke: var(--accent); stroke-width: 2.5; cursor: pointer; }
+  .kary .tick:hover { stroke-width: 5; }
+  .kary text { font-family: var(--mono); font-size: 10px; fill: var(--muted); text-anchor: middle; }
+
+  /* ── Admixture ──────────────────────────────────── */
+  .admix-bar { display: flex; height: 44px; border-radius: 7px; overflow: hidden; gap: 2px; margin-top: 18px; }
+  .admix-seg { position: relative; min-width: 3px; }
+  .admix-labels { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; }
+  .admix-labels .key { display: flex; align-items: center; gap: 7px; font-size: 13.5px; }
+  .key i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+  table.admix-table { border-collapse: collapse; margin-top: 14px; font-size: 13.5px; }
+  table.admix-table td, table.admix-table th {
+    border-bottom: 1px solid var(--hairline); padding: 5px 18px 5px 0; text-align: left;
+  }
+  table.admix-table th { color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .num { font-family: var(--mono); font-size: 13px; }
+
+  /* ── Lineage ────────────────────────────────────── */
+  .lineage { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 18px 0 4px; }
+  .lineage .node {
+    font-family: var(--mono); font-size: 14px; padding: 7px 14px;
+    border: 1px solid var(--hairline); border-radius: 999px; background: var(--card);
+    color: var(--muted);
+  }
+  .lineage .node.leaf { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); font-weight: 600; }
+  .lineage .sep { color: var(--faint); }
+  .story { font-family: var(--serif); font-size: 17px; line-height: 1.65; max-width: 64ch; margin-top: 14px; }
+  .evidence { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .conf { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+          padding: 3px 10px; border-radius: 999px; border: 1px solid var(--hairline); }
+  .conf.high { color: var(--accent); border-color: var(--accent); }
+  .conf.medium { color: var(--chip-notable); border-color: var(--chip-notable); }
+  .conf.low { color: var(--muted); }
+
+  /* ── Finding cards ─────────────────────────────── */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 20px; }
+  .card {
+    border: 1px solid var(--hairline); border-radius: 10px; background: var(--card);
+    padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .card h3 { font-size: 15.5px; font-weight: 600; line-height: 1.3; }
+  .genotype {
+    font-family: var(--mono); font-size: 14px; letter-spacing: 0.14em; font-weight: 600;
+    background: var(--badge-bg); border-radius: 6px; padding: 3px 9px; white-space: nowrap;
+  }
+  .card .locus { font-family: var(--mono); font-size: 11.5px; color: var(--faint); }
+  .card p { font-size: 14px; color: var(--muted); flex-grow: 1; }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 2px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  .chip i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--faint); }
+  .chip.notable i { background: var(--chip-notable); }
+  .chip.notable { color: var(--chip-notable); font-weight: 600; }
+  .chip.carrier i { background: var(--chip-carrier); }
+  .chip.carrier { color: var(--chip-carrier); font-weight: 600; }
+  .cite { font-size: 12px; }
+
+  /* ── Gated section ─────────────────────────────── */
+  .gated-panel {
+    border: 1px solid var(--gate-border); background: var(--gate-bg);
+    border-radius: 12px; padding: 24px 26px; margin-top: 24px;
+  }
+  .gated-panel .sec-eyebrow { color: var(--chip-notable); }
+  .withheld {
+    border: 1px dashed var(--hairline); border-radius: 10px; padding: 16px 20px;
+    margin-top: 24px; font-size: 14px; color: var(--muted);
+  }
+
+  /* ── Appendix / footer ─────────────────────────── */
+  details { margin-top: 20px; }
+  summary { cursor: pointer; font-size: 14px; color: var(--muted); }
+  .not-covered-list { font-family: var(--mono); font-size: 12.5px; color: var(--faint);
+    margin-top: 10px; line-height: 2; word-spacing: 1.2em; }
+  footer { margin-top: 88px; border-top: 1px solid var(--hairline); padding-top: 24px;
+    font-size: 13px; color: var(--muted); }
+  footer p { margin-bottom: 10px; max-width: 74ch; }
+
+  /* ── Tooltip ───────────────────────────────────── */
+  .tooltip {
+    position: fixed; pointer-events: none; z-index: 10; max-width: 260px;
+    background: var(--ink); color: var(--paper); border-radius: 8px;
+    padding: 8px 12px; font-size: 12.5px; line-height: 1.45; opacity: 0;
+    transition: opacity 0.12s;
+  }
+  @media (prefers-reduced-motion: reduce) { .tooltip { transition: none; } }
+  .tooltip.show { opacity: 1; }
+  .tooltip .t-geno { font-family: var(--mono); letter-spacing: 0.1em; }
+
+  @media print {
+    #theme-toggle { display: none; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">
+    <span>superdna · personal genome report</span>
+    <button id="theme-toggle" aria-label="Toggle color theme">theme</button>
+  </div>
+  <h1 id="title">Your genome, annotated</h1>
+  <div class="subline">
+    Generated <span id="generated">__GENERATED__</span> ·
+    <span class="mono" id="meta-line"></span>
+  </div>
+  <p class="intro" id="intro"></p>
+</header>
+
+<div class="method" id="methodology">
+  <h2>How this report was made</h2>
+  <p id="method-text">
+    Your raw genotype file was parsed <strong>entirely on your computer</strong> — the full genome
+    never left your machine and this page makes no network requests. A curated set of well-studied
+    genetic markers was looked up in your data and interpreted against published research;
+    paternal-line ancestry was assigned by walking a Y-chromosome haplogroup tree of
+    ancestral/derived marker states, and the ancestry composition estimate compares your genotypes
+    at ancestry-informative markers with 1000 Genomes population frequencies using a mixture model.
+  </p>
+  <p><strong>Honest limitations:</strong> consumer genotyping chips measure a preselected ~0.02% of
+    your genome and are unreliable for rare variants (false-positive rates up to ~40% in that class);
+    ancestry composition here is continental-scale only; nothing on this page is medical advice, and
+    any concerning finding must be confirmed with a clinical-grade test.</p>
+  <ul class="sources" id="sources"></ul>
+</div>
+
+<div class="stats" id="stats"></div>
+
+<section id="sec-karyotype">
+  <div class="sec-eyebrow">Plate I</div>
+  <h2>Your markers across the karyotype</h2>
+  <p class="sec-note">Every interpreted marker in this report, drawn at its true position on your
+    chromosomes. Hover a tick to see what it is.</p>
+  <figure class="plate kary">
+    <div id="karyotype"></div>
+    <figcaption><b>Fig. 1</b> — Genotyped marker positions (GRCh37). Chromosome sizes to scale;
+      ticks mark interpreted findings only, not all genotyped positions.</figcaption>
+  </figure>
+</section>
+
+<section id="sec-origins">
+  <div class="sec-eyebrow">Origins</div>
+  <h2>Deep ancestry</h2>
+  <div id="origins-narrative" class="cat-blurb"></div>
+  <div id="y-hap"></div>
+  <div id="mt-hap"></div>
+  <figure class="plate" id="admix-figure">
+    <div id="admixture"></div>
+    <figcaption><b>Fig. 2</b> — Ancestry composition estimated from
+      <span id="aim-count"></span> ancestry-informative markers against 1000 Genomes reference
+      populations. Continental-scale only — your testing provider's estimate is finer-grained.</figcaption>
+  </figure>
+</section>
+
+<div id="findings-root"></div>
+
+<section id="sec-appendix">
+  <div class="sec-eyebrow">Appendix</div>
+  <h2>Coverage notes</h2>
+  <p class="sec-note" id="coverage-note"></p>
+  <details>
+    <summary>Markers in our curated set that are not on your chip</summary>
+    <div class="not-covered-list" id="not-covered"></div>
+  </details>
+</section>
+
+<footer>
+  <p><strong>This is not medical advice.</strong> Consumer arrays have high error rates for rare
+    variants; treat every finding here as a conversation starter, not a diagnosis. Confirm anything
+    that matters clinically with a validated test ordered by a professional.</p>
+  <p>Built with <a href="https://github.com/Wolg/superdna">superdna</a> — open source, runs locally.
+    Curated marker selection adapted in part from
+    <a href="https://github.com/shmlkv/dna-claude-analysis">shmlkv/dna-claude-analysis</a> (MIT).
+    This page is self-contained and makes no network requests.</p>
+</footer>
+
+</div>
+<div class="tooltip" id="tooltip" role="status" aria-hidden="true"></div>
+
+<script>
+window.RESULTS = /*__RESULTS_JSON__*/null;
+window.NARRATIVE = /*__NARRATIVE_JSON__*/null;
+
+(function () {
+  "use strict";
+  const R = window.RESULTS || {};
+  const N = window.NARRATIVE || {};
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g,
+    (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  /* ── theme toggle ── */
+  $("theme-toggle").addEventListener("click", () => {
+    const cur = document.documentElement.dataset.theme;
+    const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme =
+      cur ? (cur === "dark" ? "light" : "dark") : (dark ? "light" : "dark");
+  });
+
+  /* ── tooltip ── */
+  const tip = $("tooltip");
+  function showTip(html, x, y) {
+    tip.innerHTML = html;
+    tip.style.left = Math.min(x + 14, innerWidth - 280) + "px";
+    tip.style.top = (y + 16) + "px";
+    tip.classList.add("show");
+    tip.setAttribute("aria-hidden", "false");
+  }
+  function hideTip() { tip.classList.remove("show"); tip.setAttribute("aria-hidden", "true"); }
+
+  /* ── header ── */
+  const meta = R.meta || {};
+  if (N.title) $("title").textContent = N.title;
+  $("meta-line").textContent =
+    `${(meta.format || "?").toUpperCase()} · ${(meta.called || 0).toLocaleString("en-US")} markers · build 37`;
+  $("intro").textContent = N.intro ||
+    "A locally-computed reading of your raw genotype file: where your lineages came from, " +
+    "what your common variants suggest, and exactly how confident each claim is.";
+
+  /* ── methodology sources ── */
+  const SOURCES = [
+    ["ClinVar (NIH)", "https://www.ncbi.nlm.nih.gov/clinvar/"],
+    ["PharmGKB", "https://www.pharmgkb.org/"],
+    ["GWAS Catalog (EMBL-EBI)", "https://www.ebi.ac.uk/gwas/"],
+    ["1000 Genomes via Ensembl", "https://rest.ensembl.org/"],
+    ["ISOGG Y-tree", "https://isogg.org/tree/"],
+    ["PhyloTree (mtDNA)", "https://www.phylotree.org/"],
+    ["dbSNP", "https://www.ncbi.nlm.nih.gov/snp/"],
+    ["Array error rates: Weedon 2021", "https://pubmed.ncbi.nlm.nih.gov/33741812/"],
+  ];
+  $("sources").innerHTML = SOURCES.map(
+    ([label, url]) => `<li><a href="${esc(url)}">${esc(label)}</a></li>`).join("");
+
+  /* ── stats ── */
+  const findings = R.findings || {};
+  const nFindings = Object.values(findings).reduce((a, l) => a + l.length, 0);
+  const statDefs = [
+    [(meta.called || 0).toLocaleString("en-US"), "markers genotyped"],
+    [String(nFindings), "findings interpreted"],
+    [String(Object.keys(findings).length), "categories"],
+    [meta.has_mt ? "Y + mtDNA" : (meta.has_y ? "Y only" : "autosomal"), "lineage coverage"],
+  ];
+  $("stats").innerHTML = statDefs.map(
+    ([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+
+  /* ── karyotype plate ── */
+  const CHR_MB = {"1":249,"2":243,"3":198,"4":191,"5":181,"6":171,"7":159,"8":146,"9":141,
+    "10":136,"11":135,"12":134,"13":115,"14":107,"15":103,"16":90,"17":81,"18":78,"19":59,
+    "20":63,"21":48,"22":51,"X":155,"Y":59};
+  const CEN_MB = {"1":125,"2":93,"3":91,"4":50,"5":48,"6":61,"7":60,"8":45,"9":49,"10":40,
+    "11":53,"12":36,"13":18,"14":17,"15":19,"16":37,"17":24,"18":17,"19":27,"20":28,"21":13,
+    "22":15,"X":61,"Y":12};
+  (function karyotype() {
+    const order = Object.keys(CHR_MB);
+    const colW = 30, trackW = 12, maxH = 170, top = 12, labelH = 22;
+    const svgW = order.length * colW, svgH = top + maxH + labelH;
+    const scale = maxH / 249;
+    let parts = [`<svg viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="Karyotype with marker positions">`];
+    const allFindings = Object.entries(findings).flatMap(([cat, list]) =>
+      list.map((f) => ({...f, cat})));
+    order.forEach((chr, i) => {
+      const x = i * colW + (colW - trackW) / 2;
+      const h = CHR_MB[chr] * scale;
+      const cen = CEN_MB[chr] * scale;
+      const y0 = top + (maxH - h);
+      parts.push(`<rect class="chrom-arm" x="${x}" y="${y0}" width="${trackW}" height="${Math.max(cen - 2, 4)}" rx="5"/>`);
+      parts.push(`<rect class="chrom-arm" x="${x}" y="${y0 + cen + 2}" width="${trackW}" height="${Math.max(h - cen - 2, 4)}" rx="5"/>`);
+      parts.push(`<text x="${i * colW + colW / 2}" y="${svgH - 6}">${chr}</text>`);
+      allFindings.filter((f) => f.chrom === chr && f.pos).forEach((f) => {
+        const fy = y0 + (f.pos / 1e6) * scale * (CHR_MB[chr] * scale / h);
+        parts.push(`<line class="tick" x1="${x - 3}" x2="${x + trackW + 3}" y1="${fy.toFixed(1)}" y2="${fy.toFixed(1)}"
+          data-trait="${esc(f.trait)}" data-geno="${esc(f.genotype)}" data-gene="${esc(f.gene)}"/>`);
+      });
+    });
+    parts.push("</svg>");
+    $("karyotype").innerHTML = parts.join("");
+    $("karyotype").addEventListener("mousemove", (e) => {
+      const t = e.target.closest(".tick");
+      if (!t) { hideTip(); return; }
+      showTip(`<b>${t.dataset.trait}</b><br>${t.dataset.gene} · <span class="t-geno">${t.dataset.geno}</span>`,
+        e.clientX, e.clientY);
+    });
+    $("karyotype").addEventListener("mouseleave", hideTip);
+  })();
+
+  /* ── origins ── */
+  const origins = R.origins || {};
+  $("origins-narrative").textContent = N.origins || "";
+
+  (function yhap() {
+    const y = origins.y_haplogroup || {};
+    const el = $("y-hap");
+    if (!y.haplogroup) {
+      el.innerHTML = `<p class="sec-note" style="margin-top:16px">Paternal lineage: ${esc(y.reason || "unavailable")}.</p>`;
+      return;
+    }
+    const chain = (y.chain || []).slice().reverse();
+    el.innerHTML = `
+      <div class="lineage">
+        ${chain.map((n, i) => {
+          const leaf = i === chain.length - 1;
+          return `<span class="node${leaf ? " leaf" : ""}">${esc(n)}</span>${leaf ? "" : '<span class="sep">→</span>'}`;
+        }).join("")}
+        <span class="conf ${esc(y.confidence)}">${esc(y.confidence)} confidence</span>
+      </div>
+      <p class="story">${esc(y.story)}</p>
+      <p class="evidence">Evidence: derived state at ${esc((y.chain || []).filter((n) => !(y.support || []).includes(n)).join(", "))}
+        ${y.support && y.support.length ? "with superclade support (" + esc(y.support.join(", ")) + ")" : ""};
+        ${esc(String((y.ancestral_confirmed || []).length))} sibling haplogroups confirmed ancestral${
+        y.conflicts && y.conflicts.length ? "; CONFLICTS: " + esc(y.conflicts.join(", ")) : ""}.</p>`;
+  })();
+
+  (function mthap() {
+    const m = origins.mt_haplogroup || {};
+    const el = $("mt-hap");
+    el.innerHTML = m.haplogroup
+      ? `<div class="lineage"><span class="node leaf">mt-${esc(m.haplogroup)}</span></div><p class="story">${esc(m.story || "")}</p>`
+      : `<p class="sec-note" style="margin-top:10px">Maternal lineage: ${esc(m.reason || "unavailable")}.</p>`;
+  })();
+
+  (function admixture() {
+    const adm = origins.admixture || {};
+    const props = adm.proportions || {};
+    $("aim-count").textContent = String(adm.markers_used || 0);
+    const POPS = { EUR: ["European", "var(--c1)"], AFR: ["African", "var(--c2)"],
+      EAS: ["East Asian", "var(--c3)"], SAS: ["South Asian", "var(--c4)"],
+      AMR: ["Admixed American", "var(--c5)"] };
+    const order = Object.keys(POPS).filter((p) => props[p]);
+    if (!order.length) { $("admix-figure").style.display = "none"; return; }
+    const bar = order.map((p) => {
+      const pct = (props[p] * 100);
+      return `<div class="admix-seg" style="flex:${props[p]} 0 0;background:${POPS[p][1]}"
+        data-pop="${esc(POPS[p][0])}" data-pct="${pct.toFixed(1)}"></div>`;
+    }).join("");
+    const keys = order.map((p) =>
+      `<span class="key"><i style="background:${POPS[p][1]}"></i>${esc(POPS[p][0])}
+       <span class="num">${(props[p] * 100).toFixed(1)}%</span></span>`).join("");
+    const rows = order.map((p) =>
+      `<tr><td>${esc(POPS[p][0])}</td><td class="num">${(props[p] * 100).toFixed(1)}%</td></tr>`).join("");
+    $("admixture").innerHTML =
+      `<div class="admix-bar" role="img" aria-label="Ancestry composition">${bar}</div>
+       <div class="admix-labels">${keys}</div>
+       <table class="admix-table"><thead><tr><th>Population</th><th>Share</th></tr></thead><tbody>${rows}</tbody></table>`;
+    $("admixture").addEventListener("mousemove", (e) => {
+      const s = e.target.closest(".admix-seg");
+      if (!s) { hideTip(); return; }
+      showTip(`<b>${s.dataset.pop}</b><br>${s.dataset.pct}%`, e.clientX, e.clientY);
+    });
+    $("admixture").addEventListener("mouseleave", hideTip);
+  })();
+
+  /* ── findings sections ── */
+  const CAT_META = {
+    traits: ["Traits", "Appearance, taste & alcohol response", "II"],
+    nutrition: ["Nutrition", "Food, drink & micronutrients", "III"],
+    fitness: ["Fitness", "Muscle, endurance & injury", "IV"],
+    sleep: ["Sleep", "Chronotype, sleep depth & restless legs", "V"],
+    psychology: ["Mind", "Neurochemistry & cognition — weak-evidence territory, read lightly", "VI"],
+    pain: ["Pain", "Pain sensitivity, opioid response & migraine loci", "VII"],
+    skin: ["Skin", "UV sensitivity, collagen & skin conditions", "VIII"],
+    senses: ["Vision & hearing", "Eye and ear aging loci — screening beats genetics for all of these", "IX"],
+    immunity: ["Immunity", "HLA types, cytokine profile & infection resistance", "X"],
+    detox: ["Detoxification", "Phase I/II enzymes, antioxidants & methylation", "XI"],
+    longevity: ["Longevity", "Aging, telomere & DNA-repair variants", "XII"],
+    hormones: ["Hormones", "Sex-hormone levels & fertility-adjacent loci", "XIII"],
+    pharmacogenomics: ["Medications", "How you metabolize common drugs — tell your doctor before it matters", "XIV"],
+    health: ["Health", "Common-variant predispositions", "XV"],
+    carrier: ["Carrier status", "Variants relevant to family planning", "XVI"],
+    deep_health: ["Deep health scan", "ClinVar pathogenic-class variants typed on your chip — array calls in this class have high false-positive rates; every hit needs clinical confirmation", "XVII"],
+    deep_pgx: ["Extended drug response", "PharmGKB level 1A–2B annotations matched to your exact genotypes", "XVIII"],
+  };
+  const gatedTopics = { alzheimers: "Alzheimer's (APOE)", parkinsons: "Parkinson's (LRRK2)",
+    "hereditary-cancer": "Hereditary cancer", "deep-health": "Deep health scan (ClinVar)" };
+  const CHIP_LABEL = { notable: "notable", typical: "typical", carrier: "carrier", uninterpreted: "uninterpreted" };
+
+  function cardHTML(f) {
+    const cls = f.effect === "notable" ? "notable" : f.effect === "carrier" ? "carrier" : "";
+    const cite = (f.citations && f.citations[0])
+      ? `<a class="cite" href="${esc(f.citations[0].url)}">${esc(f.citations[0].label)}</a>` : "";
+    return `<div class="card">
+      <div class="card-top"><h3>${esc(f.trait)}</h3><span class="genotype">${esc(f.genotype)}</span></div>
+      <span class="locus">${esc(f.gene)} · ${esc(f.rsid)}</span>
+      <p>${esc(f.summary)}</p>
+      <div class="card-foot">
+        <span class="chip ${cls}"><i></i>${esc(CHIP_LABEL[f.effect] || f.effect)}</span>${cite}
+      </div></div>`;
+  }
+
+  (function renderFindings() {
+    const root = $("findings-root");
+    const cats = Object.keys(CAT_META).filter((c) => findings[c])
+      .concat(Object.keys(findings).filter((c) => !CAT_META[c]));
+    let html = "";
+    cats.forEach((cat) => {
+      const [name, note, plate] = CAT_META[cat] || [cat, "", ""];
+      const list = findings[cat];
+      const gated = list.filter((f) => f.stakes === "high");
+      const open = list.filter((f) => f.stakes !== "high");
+      html += `<section>
+        <div class="sec-eyebrow">${plate ? "Plate " + plate : "Findings"}</div>
+        <h2>${esc(name)}</h2>
+        <p class="sec-note">${esc(note)}</p>
+        ${N.categories && N.categories[cat] ? `<p class="cat-blurb">${esc(N.categories[cat])}</p>` : ""}
+        ${open.length ? `<div class="cards">${open.map(cardHTML).join("")}</div>` : ""}
+        ${gated.length ? `<div class="gated-panel">
+            <div class="sec-eyebrow">Included at your request</div>
+            <div class="cards">${gated.map(cardHTML).join("")}</div>
+          </div>` : ""}
+        ${cat === "deep_pgx" && R.deep_pgx_normals && R.deep_pgx_normals.length ? `
+          <p class="sec-note" style="margin-top:18px">✓ CPIC-referenced positions with
+          <b>no unusual response indicated</b>: ${R.deep_pgx_normals.map(esc).join(", ")}.</p>` : ""}
+      </section>`;
+    });
+    const withheld = R.gated_available || [];
+    if (withheld.length) {
+      html += `<div class="withheld">🔒 ${withheld.length} high-stakes ${withheld.length === 1 ? "topic" : "topics"}
+        (${withheld.map((t) => esc(gatedTopics[t] || t)).join(", ")}) analyzed but <b>withheld at your choice</b>.
+        Re-run the skill and opt in if you ever want them.</div>`;
+    }
+    root.innerHTML = html;
+  })();
+
+  /* ── appendix ── */
+  const nc = R.not_covered || [];
+  $("coverage-note").textContent =
+    `${nc.length} curated markers are not present on this chip — different providers select ` +
+    `different positions. A 30x whole-genome sequence covers everything.`;
+  $("not-covered").textContent = nc.join("  ");
+})();
+</script>
+</body>
+</html>

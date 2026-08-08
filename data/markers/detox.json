@@ -1,0 +1,158 @@
+[
+  {
+    "rsid": "rs1695",
+    "gene": "GSTP1 (Ile105Val)",
+    "trait": "Phase II detox - glutathione conjugation",
+    "stakes": "low",
+    "genotypes": {
+      "AA": {"summary": "Ile/Ile - typical glutathione-S-transferase activity", "effect": "typical"},
+      "AG": {"summary": "One Val copy: altered substrate-specific GST activity", "effect": "typical"},
+      "GG": {"summary": "Val/Val: reduced activity toward some substrates - antioxidant-rich diet is a sensible default", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs1695", "url": "https://www.snpedia.com/index.php/Rs1695"}]
+  },
+  {
+    "rsid": "rs1801280",
+    "gene": "NAT2*5 (T341C)",
+    "trait": "Acetylator status component",
+    "stakes": "low",
+    "genotypes": {
+      "TT": {"summary": "No *5 slow-acetylator allele at this position", "effect": "typical"},
+      "CT": {"summary": "One *5 slow allele", "effect": "typical"},
+      "CC": {"summary": "Two *5 slow alleles - likely slow acetylator (caffeine, some drugs, smoked-meat amines processed slower)", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs1801280", "url": "https://www.snpedia.com/index.php/Rs1801280"}]
+  },
+  {
+    "rsid": "rs1799930",
+    "gene": "NAT2*6 (G590A)",
+    "trait": "Acetylator status component",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {"summary": "No *6 slow-acetylator allele", "effect": "typical"},
+      "AG": {"summary": "One *6 slow allele - combined with other NAT2 positions this often means intermediate acetylation", "effect": "typical"},
+      "AA": {"summary": "Two *6 slow alleles - likely slow acetylator", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs1799930", "url": "https://www.snpedia.com/index.php/Rs1799930"}]
+  },
+  {
+    "rsid": "rs4880",
+    "gene": "SOD2 (Ala16Val)",
+    "trait": "Mitochondrial antioxidant enzyme",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {"summary": "Ala/Ala: SOD2 imports into mitochondria more efficiently - evidence on net effect is mixed", "effect": "typical"},
+      "AG": {"summary": "Ala/Val intermediate", "effect": "typical"},
+      "AA": {"summary": "Val/Val: less efficient mitochondrial import of SOD2", "effect": "typical"}
+    },
+    "citations": [{"label": "SNPedia rs4880", "url": "https://www.snpedia.com/index.php/Rs4880"}]
+  },
+  {
+    "rsid": "rs1050450",
+    "gene": "GPX1 (Pro198Leu)",
+    "trait": "Glutathione peroxidase activity",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {"summary": "Pro/Pro - typical selenium-dependent peroxidase activity", "effect": "typical"},
+      "AG": {"summary": "One Leu copy: modestly reduced GPX1 activity", "effect": "typical"},
+      "AA": {"summary": "Leu/Leu: reduced peroxidase activity - adequate selenium intake matters more for you", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs1050450", "url": "https://www.snpedia.com/index.php/Rs1050450"}]
+  },
+  {
+    "rsid": "rs1001179",
+    "gene": "CAT (-262C>T)",
+    "trait": "Catalase expression variant",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Typical catalase expression", "effect": "typical"},
+      "CT": {"summary": "Altered catalase expression (studies conflict on direction)", "effect": "typical"},
+      "TT": {"summary": "Altered catalase expression - evidence mixed; no action warranted", "effect": "typical"}
+    },
+    "citations": [{"label": "SNPedia rs1001179", "url": "https://www.snpedia.com/index.php/Rs1001179"}]
+  },
+  {
+    "rsid": "rs662",
+    "gene": "PON1 (Q192R)",
+    "trait": "Paraoxonase - organophosphate & lipid oxidation",
+    "stakes": "low",
+    "genotypes": {
+      "TT": {"summary": "Q/Q: slower against some organophosphates, better against others - substrate-dependent", "effect": "typical"},
+      "CT": {"summary": "Q/R intermediate paraoxonase profile", "effect": "typical"},
+      "CC": {"summary": "R/R: faster hydrolysis of paraoxon-class compounds", "effect": "typical"}
+    },
+    "citations": [{"label": "SNPedia rs662", "url": "https://www.snpedia.com/index.php/Rs662"}]
+  },
+  {
+    "rsid": "rs1801131",
+    "gene": "MTHFR (A1298C)",
+    "trait": "Folate cycle - second MTHFR position",
+    "stakes": "low",
+    "genotypes": {
+      "TT": {"summary": "No 1298C variant", "effect": "typical"},
+      "GT": {"summary": "One 1298C copy - minimal effect alone", "effect": "typical"},
+      "GG": {"summary": "1298C/C: mildly reduced MTHFR activity - matters mainly when combined with 677T; adequate folate covers it", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs1801131", "url": "https://www.snpedia.com/index.php/Rs1801131"}]
+  },
+  {
+    "rsid": "rs1805087",
+    "gene": "MTR (A2756G)",
+    "trait": "Methionine synthase - B12-dependent methylation",
+    "stakes": "low",
+    "genotypes": {
+      "AA": {"summary": "Typical methionine synthase", "effect": "typical"},
+      "AG": {"summary": "One 2756G copy: slightly altered B12-dependent remethylation", "effect": "typical"},
+      "GG": {"summary": "2756G/G: keep B12 status adequate", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs1805087", "url": "https://www.snpedia.com/index.php/Rs1805087"}]
+  },
+  {
+    "rsid": "rs1801394",
+    "gene": "MTRR (A66G)",
+    "trait": "Methionine synthase reductase",
+    "stakes": "low",
+    "genotypes": {
+      "AA": {"summary": "Typical MTRR", "effect": "typical"},
+      "AG": {"summary": "One 66G copy - common, minimal isolated effect", "effect": "typical"},
+      "GG": {"summary": "66G/G: less efficient B12 recycling reported - B12 status worth knowing", "effect": "typical"}
+    },
+    "citations": [{"label": "SNPedia rs1801394", "url": "https://www.snpedia.com/index.php/Rs1801394"}]
+  },
+  {
+    "rsid": "rs1056836",
+    "gene": "CYP1B1 (Leu432Val)",
+    "trait": "Estrogen & xenobiotic hydroxylation",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Leu/Leu - typical CYP1B1 activity", "effect": "typical"},
+      "CG": {"summary": "One Val copy: somewhat higher 4-hydroxylation activity", "effect": "typical"},
+      "GG": {"summary": "Val/Val: higher CYP1B1 activity toward estrogens - cruciferous vegetables support the downstream pathways", "effect": "typical"}
+    },
+    "citations": [{"label": "SNPedia rs1056836", "url": "https://www.snpedia.com/index.php/Rs1056836"}]
+  },
+  {
+    "rsid": "rs1045642",
+    "gene": "ABCB1 (C3435T)",
+    "trait": "P-glycoprotein drug/toxin transporter",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {"summary": "Typical P-glycoprotein expression", "effect": "typical"},
+      "AG": {"summary": "Intermediate transporter expression", "effect": "typical"},
+      "AA": {"summary": "Lower P-glycoprotein expression reported: some drugs reach slightly higher levels - only relevant alongside pharmacogenomics", "effect": "typical"}
+    },
+    "citations": [{"label": "SNPedia rs1045642", "url": "https://www.snpedia.com/index.php/Rs1045642"}]
+  },
+  {
+    "rsid": "rs11191439",
+    "gene": "AS3MT (Met287Thr)",
+    "trait": "Arsenic methylation efficiency",
+    "stakes": "low",
+    "genotypes": {
+      "TT": {"summary": "Typical arsenic methylation", "effect": "typical"},
+      "CT": {"summary": "One variant copy: somewhat less efficient arsenic clearance - mostly relevant with contaminated water/rice-heavy diets", "effect": "typical"},
+      "CC": {"summary": "Less efficient arsenic methylation reported", "effect": "typical"}
+    },
+    "citations": [{"label": "SNPedia rs11191439", "url": "https://www.snpedia.com/index.php/Rs11191439"}]
+  }
+]

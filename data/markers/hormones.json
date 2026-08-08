@@ -1,0 +1,90 @@
+[
+  {
+    "rsid": "rs727428",
+    "gene": "SHBG",
+    "trait": "Sex-hormone-binding globulin levels",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Higher-SHBG-associated genotype: more bound, less free sex hormone on average", "effect": "typical"},
+      "CT": {"summary": "Intermediate SHBG tendency", "effect": "typical"},
+      "TT": {"summary": "Lower-SHBG-associated genotype (small effect; blood tests beat genetics here)", "effect": "typical"}
+    },
+    "citations": [{"label": "SNPedia rs727428", "url": "https://www.snpedia.com/index.php/Rs727428"}]
+  },
+  {
+    "rsid": "rs12150660",
+    "gene": "SHBG",
+    "trait": "SHBG levels (second locus)",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {"summary": "Typical SHBG tendency at this position", "effect": "typical"},
+      "GT": {"summary": "Intermediate", "effect": "typical"},
+      "TT": {"summary": "Higher-SHBG-associated genotype", "effect": "typical"}
+    },
+    "citations": [{"label": "Ohlsson 2011, PMID 21998597", "url": "https://pubmed.ncbi.nlm.nih.gov/21998597/"}]
+  },
+  {
+    "rsid": "rs10046",
+    "gene": "CYP19A1 (aromatase)",
+    "trait": "Estrogen synthesis variant (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "AA": {"summary": "Higher-aromatase-activity association: slightly more testosterone-to-estrogen conversion", "effect": "typical"},
+      "AG": {"summary": "Intermediate aromatase tendency", "effect": "typical"},
+      "GG": {"summary": "Lower-aromatase-activity association (weak evidence)", "effect": "typical"}
+    },
+    "citations": [{"label": "SNPedia rs10046", "url": "https://www.snpedia.com/index.php/Rs10046"}]
+  },
+  {
+    "rsid": "rs5934505",
+    "gene": "FSHB region (X-linked in effect via promoter)",
+    "trait": "FSH levels / male fertility tendency (weak evidence)",
+    "stakes": "low",
+    "sex_limit": "male",
+    "genotypes": {
+      "CC": {"summary": "Typical FSH tendency", "effect": "typical"},
+      "CT": {"summary": "Slightly altered FSH levels", "effect": "typical"},
+      "TT": {"summary": "Associated with modestly lower FSH/testosterone in men (small effect; a hormone panel answers this properly)", "effect": "typical"}
+    },
+    "citations": [{"label": "SNPedia rs5934505", "url": "https://www.snpedia.com/index.php/Rs5934505"}]
+  },
+  {
+    "rsid": "rs16991615",
+    "gene": "MCM8",
+    "trait": "Age at menopause variant",
+    "stakes": "low",
+    "sex_limit": "female",
+    "genotypes": {
+      "GG": {"summary": "Typical menopause-timing genotype", "effect": "typical"},
+      "AG": {"summary": "One copy associated with ~1 year later menopause", "effect": "typical"},
+      "AA": {"summary": "Associated with later natural menopause (~2 years average)", "effect": "notable"}
+    },
+    "citations": [{"label": "Stolk 2009, PMID 19448619", "url": "https://pubmed.ncbi.nlm.nih.gov/19448619/"}]
+  },
+  {
+    "rsid": "rs13405728",
+    "gene": "LHCGR",
+    "trait": "PCOS susceptibility locus",
+    "stakes": "low",
+    "sex_limit": "female",
+    "genotypes": {
+      "GG": {"summary": "Typical at this PCOS locus", "effect": "typical"},
+      "AG": {"summary": "One risk copy for polycystic ovary syndrome", "effect": "typical"},
+      "AA": {"summary": "Elevated PCOS-susceptibility genotype - relevant only alongside symptoms", "effect": "notable"}
+    },
+    "citations": [{"label": "Chen 2011, PMID 21151128", "url": "https://pubmed.ncbi.nlm.nih.gov/21151128/"}]
+  },
+  {
+    "rsid": "rs2479106",
+    "gene": "DENND1A",
+    "trait": "PCOS susceptibility locus",
+    "stakes": "low",
+    "sex_limit": "female",
+    "genotypes": {
+      "GG": {"summary": "Typical at this PCOS locus", "effect": "typical"},
+      "AG": {"summary": "One risk copy", "effect": "typical"},
+      "AA": {"summary": "Elevated PCOS-susceptibility genotype", "effect": "notable"}
+    },
+    "citations": [{"label": "Chen 2011, PMID 21151128", "url": "https://pubmed.ncbi.nlm.nih.gov/21151128/"}]
+  }
+]

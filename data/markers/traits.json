@@ -1,0 +1,475 @@
+[
+  {
+    "rsid": "rs12913832",
+    "gene": "HERC2/OCA2",
+    "trait": "Eye color",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {
+        "summary": "Most likely blue or light eyes (~90% of GG individuals)",
+        "effect": "notable"
+      },
+      "AG": {
+        "summary": "Usually green, hazel or brown eyes; blue less likely",
+        "effect": "typical"
+      },
+      "AA": {
+        "summary": "Most likely brown eyes",
+        "effect": "typical"
+      }
+    },
+    "citations": [
+      {
+        "label": "Sturm 2008, PMID 18252222",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18252222/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs16891982",
+    "gene": "SLC45A2",
+    "trait": "Skin/hair pigmentation",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {
+        "summary": "Lighter skin pigmentation typical of European ancestry",
+        "effect": "typical"
+      },
+      "CG": {
+        "summary": "Intermediate pigmentation",
+        "effect": "typical"
+      },
+      "CC": {
+        "summary": "Darker pigmentation more likely",
+        "effect": "typical"
+      }
+    },
+    "citations": [
+      {
+        "label": "Graf 2005, PMID 15714523",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15714523/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs1805007",
+    "gene": "MC1R (R151C)",
+    "trait": "Red hair / fair skin variant",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {
+        "summary": "No R151C red-hair variant",
+        "effect": "typical"
+      },
+      "CT": {
+        "summary": "Carrier of one red-hair variant: freckling and sun sensitivity more likely",
+        "effect": "notable"
+      },
+      "TT": {
+        "summary": "Two copies: red hair and very fair, sun-sensitive skin highly likely",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Valverde 1995, PMID 7581459",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/7581459/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs1805008",
+    "gene": "MC1R (R160W)",
+    "trait": "Red hair / fair skin variant",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {
+        "summary": "No R160W red-hair variant",
+        "effect": "typical"
+      },
+      "CT": {
+        "summary": "Carrier of one red-hair variant: freckling and sun sensitivity more likely",
+        "effect": "notable"
+      },
+      "TT": {
+        "summary": "Two copies: red hair and fair skin highly likely",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Valverde 1995, PMID 7581459",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/7581459/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs17822931",
+    "gene": "ABCC11",
+    "trait": "Earwax type & body odor",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {
+        "summary": "Wet earwax, typical body odor",
+        "effect": "typical"
+      },
+      "CT": {
+        "summary": "Wet earwax, typical body odor",
+        "effect": "typical"
+      },
+      "TT": {
+        "summary": "Dry earwax and reduced underarm odor (common in East Asia)",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Yoshiura 2006, PMID 16444273",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16444273/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs713598",
+    "gene": "TAS2R38",
+    "trait": "Bitter taste perception (PTC)",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {
+        "summary": "Strong bitter taster: broccoli, Brussels sprouts taste more bitter",
+        "effect": "notable"
+      },
+      "CG": {
+        "summary": "Intermediate bitter taster",
+        "effect": "typical"
+      },
+      "CC": {
+        "summary": "Likely bitter non-taster for PTC-class compounds",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Kim 2003, PMID 12595690",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12595690/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs10427255",
+    "gene": "near ZEB2",
+    "trait": "Photic sneeze reflex (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {
+        "summary": "More likely to sneeze when suddenly exposed to bright light",
+        "effect": "notable"
+      },
+      "CT": {
+        "summary": "Somewhat increased chance of photic sneeze reflex",
+        "effect": "typical"
+      },
+      "TT": {
+        "summary": "Typical - photic sneeze less likely",
+        "effect": "typical"
+      }
+    },
+    "citations": [
+      {
+        "label": "Eriksson 2010, PMID 20585627",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20585627/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs671",
+    "gene": "ALDH2",
+    "trait": "Alcohol flush reaction",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {
+        "summary": "Normal acetaldehyde clearance - no flush reaction",
+        "effect": "typical"
+      },
+      "AG": {
+        "summary": "One inactive ALDH2 copy: facial flushing with alcohol; drinking despite flushing raises esophageal cancer risk",
+        "effect": "notable"
+      },
+      "AA": {
+        "summary": "Both ALDH2 copies inactive: strong flush reaction, alcohol best avoided",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Yoshida 1984, PMID 6582480",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/6582480/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs1229984",
+    "gene": "ADH1B (His48Arg)",
+    "trait": "Alcohol metabolism speed",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {
+        "summary": "Typical alcohol-to-acetaldehyde conversion speed",
+        "effect": "typical"
+      },
+      "CT": {
+        "summary": "Faster conversion: quicker unpleasant effects, statistically drink less",
+        "effect": "notable"
+      },
+      "TT": {
+        "summary": "Much faster conversion (common in East Asia): associated with lower alcoholism rates",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Edenberg 2007, PMID 17718394",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17718394/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs1800407",
+    "gene": "OCA2 (R419Q)",
+    "trait": "Green/hazel eye modifier",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {
+        "summary": "No green-shift modifier - main eye color set by HERC2 above",
+        "effect": "typical"
+      },
+      "CT": {
+        "summary": "One modifier copy: shifts blue toward green/hazel",
+        "effect": "notable"
+      },
+      "TT": {
+        "summary": "Two modifier copies: green/hazel strongly favored",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "SNPedia rs1800407",
+        "url": "https://www.snpedia.com/index.php/Rs1800407"
+      }
+    ]
+  },
+  {
+    "rsid": "rs12896399",
+    "gene": "SLC24A4",
+    "trait": "Eye/hair shade modifier",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {
+        "summary": "Darker-shade-leaning modifier",
+        "effect": "typical"
+      },
+      "GT": {
+        "summary": "Intermediate shade modifier",
+        "effect": "typical"
+      },
+      "TT": {
+        "summary": "Lighter-shade-leaning modifier",
+        "effect": "typical"
+      }
+    },
+    "citations": [
+      {
+        "label": "Sulem 2007, PMID 17952075",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17952075/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs1393350",
+    "gene": "TYR",
+    "trait": "Tyrosinase pigmentation modifier",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {
+        "summary": "Typical tyrosinase pigmentation",
+        "effect": "typical"
+      },
+      "AG": {
+        "summary": "One lighter-pigment copy: slightly lighter eyes/skin, freckling-leaning",
+        "effect": "typical"
+      },
+      "AA": {
+        "summary": "Lighter-pigmentation-associated genotype",
+        "effect": "typical"
+      }
+    },
+    "citations": [
+      {
+        "label": "Sulem 2007, PMID 17952075",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17952075/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs12821256",
+    "gene": "KITLG",
+    "trait": "Blond hair variant",
+    "stakes": "low",
+    "genotypes": {
+      "TT": {
+        "summary": "No blond-associated KITLG allele",
+        "effect": "typical"
+      },
+      "CT": {
+        "summary": "One blond-associated copy: lighter hair more likely, especially in childhood",
+        "effect": "notable"
+      },
+      "CC": {
+        "summary": "Two blond-associated copies: blond hair strongly favored",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Guenther 2014, PMID 24880339",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24880339/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs11803731",
+    "gene": "TCHH",
+    "trait": "Hair curl (European-type)",
+    "stakes": "low",
+    "genotypes": {
+      "AA": {
+        "summary": "Straight-hair-associated genotype",
+        "effect": "typical"
+      },
+      "AT": {
+        "summary": "Intermediate - wavy leaning",
+        "effect": "typical"
+      },
+      "TT": {
+        "summary": "Curlier-hair-associated genotype",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Medland 2009, PMID 19896111",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19896111/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs3827760",
+    "gene": "EDAR (V370A)",
+    "trait": "Hair thickness / East-Asian hair form",
+    "stakes": "low",
+    "genotypes": {
+      "AA": {
+        "summary": "Typical hair-shaft thickness (the non-Asian ancestral form)",
+        "effect": "typical"
+      },
+      "AG": {
+        "summary": "One EDAR-370A copy: thicker, straighter hair shaft; also affects tooth and sweat-gland shape",
+        "effect": "notable"
+      },
+      "GG": {
+        "summary": "EDAR-370A/A: thick straight hair typical of East Asian and Native American ancestry",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Fujimoto 2008, PMID 18065779",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18065779/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs2180439",
+    "gene": "HDAC9 region",
+    "trait": "Male-pattern baldness locus",
+    "stakes": "low",
+    "genotypes": {
+      "TT": {
+        "summary": "Lower-risk genotype at this baldness locus",
+        "effect": "typical"
+      },
+      "CT": {
+        "summary": "Intermediate baldness tendency",
+        "effect": "typical"
+      },
+      "CC": {
+        "summary": "Higher-risk genotype for male-pattern hair loss (one locus of many)",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "SNPedia rs2180439",
+        "url": "https://www.snpedia.com/index.php/Rs2180439"
+      }
+    ]
+  },
+  {
+    "rsid": "rs6625163",
+    "gene": "AR region (X)",
+    "trait": "Androgen-receptor baldness locus",
+    "stakes": "low",
+    "sex_limit": "male",
+    "genotypes": {
+      "AA": {
+        "summary": "Higher-risk androgen-receptor region genotype for pattern hair loss (X-linked - inherited from mother)",
+        "effect": "notable"
+      },
+      "A": {
+        "summary": "Higher-risk androgen-receptor region allele (X-linked)",
+        "effect": "notable"
+      },
+      "GG": {
+        "summary": "Lower-risk genotype at the strongest baldness locus",
+        "effect": "typical"
+      },
+      "G": {
+        "summary": "Lower-risk allele at the strongest baldness locus",
+        "effect": "typical"
+      }
+    },
+    "citations": [
+      {
+        "label": "SNPedia rs6625163",
+        "url": "https://www.snpedia.com/index.php/Rs6625163"
+      }
+    ]
+  },
+  {
+    "rsid": "rs72921001",
+    "gene": "OR6A2 region",
+    "trait": "Cilantro soap-taste tendency",
+    "stakes": "low",
+    "genotypes": {
+      "AA": {
+        "summary": "Typical - cilantro tastes herbal, not soapy",
+        "effect": "typical"
+      },
+      "AC": {
+        "summary": "One copy of the soap-taste-associated allele",
+        "effect": "typical"
+      },
+      "CC": {
+        "summary": "Cilantro more likely to taste soapy to you",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Eriksson 2012, arXiv/23andMe cilantro study",
+        "url": "https://www.snpedia.com/index.php/Rs72921001"
+      }
+    ]
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "rsid": "rs6746030",
+    "gene": "SCN9A (Nav1.7)",
+    "trait": "Pain sensitivity channel variant",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {"summary": "Typical sodium-channel pain signaling", "effect": "typical"},
+      "AG": {"summary": "One A copy: somewhat higher reported pain intensity across conditions", "effect": "typical"},
+      "AA": {"summary": "Higher pain-sensitivity genotype at the key Nav1.7 channel", "effect": "notable"}
+    },
+    "citations": [{"label": "Reimann 2010, PMID 20212137", "url": "https://pubmed.ncbi.nlm.nih.gov/20212137/"}]
+  },
+  {
+    "rsid": "rs8007267",
+    "gene": "GCH1",
+    "trait": "Pain-protective haplotype tag",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {"summary": "Typical GCH1 pain modulation", "effect": "typical"},
+      "AG": {"summary": "One protective-haplotype tag: somewhat lower persistent-pain tendency", "effect": "typical"},
+      "AA": {"summary": "Pain-protective GCH1 haplotype likely on both copies", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs8007267", "url": "https://www.snpedia.com/index.php/Rs8007267"}]
+  },
+  {
+    "rsid": "rs1799971",
+    "gene": "OPRM1 (A118G)",
+    "trait": "Mu-opioid receptor variant",
+    "stakes": "moderate",
+    "genotypes": {
+      "AA": {"summary": "Typical opioid receptor - standard opioid analgesic response expected", "effect": "typical"},
+      "AG": {"summary": "One 118G copy: often needs somewhat higher opioid doses for the same relief; altered reward response to alcohol reported", "effect": "notable"},
+      "GG": {"summary": "118G/G: reduced opioid analgesic sensitivity - worth mentioning before surgery", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs1799971", "url": "https://www.snpedia.com/index.php/Rs1799971"}]
+  },
+  {
+    "rsid": "rs10166942",
+    "gene": "TRPM8 region",
+    "trait": "Migraine susceptibility locus (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "TT": {"summary": "Typical at the cold-receptor migraine locus", "effect": "typical"},
+      "CT": {"summary": "Slightly altered migraine susceptibility (small effect)", "effect": "typical"},
+      "CC": {"summary": "Small migraine-association at TRPM8", "effect": "typical"}
+    },
+    "citations": [{"label": "Chasman 2011, PMID 21666692", "url": "https://pubmed.ncbi.nlm.nih.gov/21666692/"}]
+  },
+  {
+    "rsid": "rs11172113",
+    "gene": "LRP1",
+    "trait": "Migraine susceptibility locus (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Lower-risk genotype at this migraine GWAS locus", "effect": "typical"},
+      "CT": {"summary": "Intermediate", "effect": "typical"},
+      "TT": {"summary": "Slightly elevated migraine tendency (odds ~1.1-1.2x - a nudge, not a verdict)", "effect": "typical"}
+    },
+    "citations": [{"label": "Chasman 2011, PMID 21666692", "url": "https://pubmed.ncbi.nlm.nih.gov/21666692/"}]
+  },
+  {
+    "rsid": "rs2651899",
+    "gene": "PRDM16",
+    "trait": "Migraine susceptibility locus (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "TT": {"summary": "Lower-risk genotype at this locus", "effect": "typical"},
+      "CT": {"summary": "One risk copy (small effect)", "effect": "typical"},
+      "CC": {"summary": "Slightly elevated migraine tendency", "effect": "typical"}
+    },
+    "citations": [{"label": "Chasman 2011, PMID 21666692", "url": "https://pubmed.ncbi.nlm.nih.gov/21666692/"}]
+  },
+  {
+    "rsid": "rs1835740",
+    "gene": "MTDH/AEG-1 region",
+    "trait": "Migraine (glutamate clearance) locus (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Typical at the first-discovered migraine GWAS locus", "effect": "typical"},
+      "CT": {"summary": "One risk copy (small effect)", "effect": "typical"},
+      "TT": {"summary": "Slightly elevated migraine association", "effect": "typical"}
+    },
+    "citations": [{"label": "Anttila 2010, PMID 20802479", "url": "https://pubmed.ncbi.nlm.nih.gov/20802479/"}]
+  }
+]

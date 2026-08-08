@@ -1,0 +1,86 @@
+[
+  {
+    "rsid": "rs524952",
+    "gene": "GJD2",
+    "trait": "Myopia susceptibility",
+    "stakes": "low",
+    "genotypes": {
+      "TT": {"summary": "Typical at the strongest common myopia locus", "effect": "typical"},
+      "AT": {"summary": "One risk copy: modestly higher nearsightedness tendency - outdoor time in childhood remains the big lever", "effect": "typical"},
+      "AA": {"summary": "Two risk copies: elevated myopia tendency", "effect": "notable"}
+    },
+    "citations": [{"label": "Verhoeven 2013, PMID 23396134", "url": "https://pubmed.ncbi.nlm.nih.gov/23396134/"}]
+  },
+  {
+    "rsid": "rs10490924",
+    "gene": "ARMS2 (A69S)",
+    "trait": "Age-related macular degeneration (second locus)",
+    "stakes": "moderate",
+    "genotypes": {
+      "GG": {"summary": "Typical AMD risk from ARMS2", "effect": "typical"},
+      "GT": {"summary": "One risk copy: ~2.5x AMD odds later in life", "effect": "notable"},
+      "TT": {"summary": "Two risk copies: ~8x AMD odds - regular retinal exams after 50, no smoking", "effect": "notable"}
+    },
+    "citations": [{"label": "Rivera 2005, PMID 16174643", "url": "https://pubmed.ncbi.nlm.nih.gov/16174643/"}]
+  },
+  {
+    "rsid": "rs10483727",
+    "gene": "SIX1/SIX6",
+    "trait": "Primary open-angle glaucoma locus",
+    "stakes": "moderate",
+    "genotypes": {
+      "CC": {"summary": "Typical at this glaucoma locus", "effect": "typical"},
+      "CT": {"summary": "One risk copy: modestly elevated open-angle glaucoma odds - eye-pressure checks in routine exams cover it", "effect": "typical"},
+      "TT": {"summary": "Two risk copies: ~1.3-1.5x glaucoma odds", "effect": "notable"}
+    },
+    "citations": [{"label": "Wiggs 2012, PMID 22570617", "url": "https://pubmed.ncbi.nlm.nih.gov/22570617/"}]
+  },
+  {
+    "rsid": "rs4656461",
+    "gene": "TMCO1",
+    "trait": "Glaucoma / intraocular pressure locus",
+    "stakes": "moderate",
+    "genotypes": {
+      "AA": {"summary": "Typical at this eye-pressure locus", "effect": "typical"},
+      "AG": {"summary": "One risk copy: slightly higher intraocular-pressure tendency", "effect": "typical"},
+      "GG": {"summary": "Elevated glaucoma odds at this locus", "effect": "notable"}
+    },
+    "citations": [{"label": "Burdon 2011, PMID 21532571", "url": "https://pubmed.ncbi.nlm.nih.gov/21532571/"}]
+  },
+  {
+    "rsid": "rs2165241",
+    "gene": "EPHA2 region",
+    "trait": "Cortical cataract susceptibility (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Typical at this cataract-associated locus", "effect": "typical"},
+      "CT": {"summary": "Intermediate (small effect)", "effect": "typical"},
+      "TT": {"summary": "Modest age-related cataract association - UV-blocking sunglasses are cheap insurance", "effect": "typical"}
+    },
+    "citations": [{"label": "SNPedia rs2165241", "url": "https://www.snpedia.com/index.php/Rs2165241"}]
+  },
+  {
+    "rsid": "rs1048661",
+    "gene": "LOXL1",
+    "trait": "Exfoliation glaucoma variant",
+    "stakes": "low",
+    "genotypes": {
+      "TT": {"summary": "Lower-risk LOXL1 genotype for exfoliation syndrome", "effect": "typical"},
+      "GT": {"summary": "Intermediate", "effect": "typical"},
+      "GG": {"summary": "Higher-risk LOXL1 genotype - note this variant is common and penetrance is low", "effect": "typical"}
+    },
+    "citations": [{"label": "Thorleifsson 2007, PMID 17690259", "url": "https://pubmed.ncbi.nlm.nih.gov/17690259/"}]
+  },
+  {
+    "rsid": "rs7598759",
+    "gene": "GRM7",
+    "trait": "Age-related hearing loss (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {"summary": "Typical at this hearing-aging locus", "effect": "typical"},
+      "AG": {"summary": "Intermediate (small effect)", "effect": "typical"},
+      "AA": {"summary": "Modest age-related hearing-decline association - loud-noise protection matters more than genes here", "effect": "typical"}
+    },
+    "citations": [{"label": "SNPedia rs7598759", "url": "https://www.snpedia.com/index.php/Rs7598759"}]
+  }
+]

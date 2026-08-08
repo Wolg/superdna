@@ -1,0 +1,122 @@
+[
+  {
+    "rsid": "rs4988235",
+    "gene": "MCM6/LCT",
+    "trait": "Lactose tolerance",
+    "stakes": "low",
+    "genotypes": {
+      "AA": {"summary": "Lactase persistent - can digest milk as an adult", "effect": "typical"},
+      "AG": {"summary": "Lactase persistent (one copy is sufficient)", "effect": "typical"},
+      "GG": {"summary": "Likely lactose intolerant as an adult (lactase non-persistent)", "effect": "notable"}
+    },
+    "citations": [{"label": "Enattah 2002, PMID 11788828", "url": "https://pubmed.ncbi.nlm.nih.gov/11788828/"}]
+  },
+  {
+    "rsid": "rs762551",
+    "gene": "CYP1A2",
+    "trait": "Caffeine metabolism speed",
+    "stakes": "low",
+    "genotypes": {
+      "AA": {"summary": "Fast caffeine metabolizer - up to ~400mg/day generally well tolerated", "effect": "typical"},
+      "AC": {"summary": "Intermediate metabolizer - caffeine lingers longer; late-day coffee may disturb sleep", "effect": "notable"},
+      "CC": {"summary": "Slow metabolizer - heavy coffee intake associated with higher heart risk in some studies", "effect": "notable"}
+    },
+    "citations": [{"label": "Cornelis 2006, PMID 16522833", "url": "https://pubmed.ncbi.nlm.nih.gov/16522833/"}]
+  },
+  {
+    "rsid": "rs5751876",
+    "gene": "ADORA2A",
+    "trait": "Caffeine-induced anxiety (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "TT": {"summary": "Less prone to caffeine-induced jitteriness", "effect": "typical"},
+      "CT": {"summary": "Moderate sensitivity to caffeine's anxiety effects", "effect": "typical"},
+      "CC": {"summary": "More prone to caffeine-induced anxiety and sleep disruption", "effect": "notable"}
+    },
+    "citations": [{"label": "Alsene 2003, PMID 12825092", "url": "https://pubmed.ncbi.nlm.nih.gov/12825092/"}]
+  },
+  {
+    "rsid": "rs1801133",
+    "gene": "MTHFR (C677T)",
+    "trait": "Folate metabolism",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {"summary": "Typical MTHFR activity", "effect": "typical"},
+      "AG": {"summary": "Mildly reduced MTHFR activity (~65-70%) - of little consequence with adequate folate intake", "effect": "typical"},
+      "AA": {"summary": "Reduced MTHFR activity (~30%): keep dietary folate adequate. Note: MTHFR is heavily over-hyped online; this is a common, manageable variant, not a disease", "effect": "notable"}
+    },
+    "citations": [{"label": "Frosst 1995, PMID 7647779", "url": "https://pubmed.ncbi.nlm.nih.gov/7647779/"}]
+  },
+  {
+    "rsid": "rs2282679",
+    "gene": "GC",
+    "trait": "Vitamin D levels",
+    "stakes": "low",
+    "genotypes": {
+      "TT": {"summary": "Typical vitamin D binding protein levels", "effect": "typical"},
+      "GT": {"summary": "Slightly lower vitamin D levels on average - worth testing in winter", "effect": "typical"},
+      "GG": {"summary": "Genetically prone to lower vitamin D levels", "effect": "notable"}
+    },
+    "citations": [{"label": "Wang 2010, PMID 20418485", "url": "https://pubmed.ncbi.nlm.nih.gov/20418485/"}]
+  },
+  {
+    "rsid": "rs602662",
+    "gene": "FUT2 (secretor status proxy)",
+    "trait": "Vitamin B12 & gut ecology",
+    "stakes": "low",
+    "genotypes": {
+      "AA": {"summary": "Likely non-secretor: higher B12 on average, resistant to common norovirus strains", "effect": "notable"},
+      "AG": {"summary": "Secretor - typical B12 absorption", "effect": "typical"},
+      "GG": {"summary": "Secretor - typical B12 absorption, slightly lower average B12", "effect": "typical"}
+    },
+    "citations": [{"label": "Hazra 2008, PMID 18776911", "url": "https://pubmed.ncbi.nlm.nih.gov/18776911/"}]
+  },
+  {
+    "rsid": "rs2187668",
+    "gene": "HLA-DQ2.5 tag",
+    "trait": "Celiac disease genetic predisposition",
+    "stakes": "moderate",
+    "genotypes": {
+      "CC": {"summary": "No HLA-DQ2.5 - the most important celiac risk haplotype is absent", "effect": "typical"},
+      "CT": {"summary": "Carries HLA-DQ2.5: celiac disease is possible (most carriers never develop it)", "effect": "notable"},
+      "TT": {"summary": "Two DQ2.5 tags: elevated genetic predisposition to celiac disease", "effect": "notable"}
+    },
+    "citations": [{"label": "Monsuur 2008, PMID 18509540", "url": "https://pubmed.ncbi.nlm.nih.gov/18509540/"}]
+  },
+  {
+    "rsid": "rs7454108",
+    "gene": "HLA-DQ8 tag",
+    "trait": "Celiac disease secondary haplotype",
+    "stakes": "moderate",
+    "genotypes": {
+      "TT": {"summary": "No HLA-DQ8 tag", "effect": "typical"},
+      "CT": {"summary": "Carries HLA-DQ8: modest additional celiac predisposition", "effect": "notable"},
+      "CC": {"summary": "Two DQ8 tags", "effect": "notable"}
+    },
+    "citations": [{"label": "Monsuur 2008, PMID 18509540", "url": "https://pubmed.ncbi.nlm.nih.gov/18509540/"}]
+  },
+  {
+    "rsid": "rs9939609",
+    "gene": "FTO",
+    "trait": "Appetite & weight tendency",
+    "stakes": "low",
+    "genotypes": {
+      "TT": {"summary": "Typical FTO - no added obesity predisposition from this locus", "effect": "typical"},
+      "AT": {"summary": "One risk copy: ~1.3x obesity odds, slightly weaker satiety signaling - responds well to lifestyle", "effect": "typical"},
+      "AA": {"summary": "Two risk copies: ~1.7x obesity odds on average; effect largely neutralized by physical activity", "effect": "notable"}
+    },
+    "citations": [{"label": "Frayling 2007, PMID 17434869", "url": "https://pubmed.ncbi.nlm.nih.gov/17434869/"}]
+  },
+  {
+    "rsid": "rs2231142",
+    "gene": "ABCG2 (Q141K)",
+    "trait": "Uric acid & gout tendency",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {"summary": "Typical urate transport", "effect": "typical"},
+      "GT": {"summary": "One reduced-function copy: somewhat higher uric acid, mildly elevated gout risk", "effect": "typical"},
+      "TT": {"summary": "Higher uric acid levels and elevated gout risk, especially in men", "effect": "notable"}
+    },
+    "citations": [{"label": "Dehghan 2008, PMID 18834626", "url": "https://pubmed.ncbi.nlm.nih.gov/18834626/"}]
+  }
+]

@@ -1,0 +1,236 @@
+[
+  {
+    "rsid": "rs4680",
+    "gene": "COMT (Val158Met)",
+    "trait": "Dopamine clearance: 'warrior vs worrier' (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {
+        "summary": "'Warrior' profile: faster dopamine clearance, better performance under acute stress",
+        "effect": "notable"
+      },
+      "AG": {
+        "summary": "Intermediate dopamine clearance - the most common profile",
+        "effect": "typical"
+      },
+      "AA": {
+        "summary": "'Worrier' profile: slower dopamine clearance, edge in memory/attention tasks, more stress-sensitive",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Egan 2001, PMID 11381111",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11381111/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs6265",
+    "gene": "BDNF (Val66Met)",
+    "trait": "Neuroplasticity variant (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {
+        "summary": "Typical activity-dependent BDNF secretion",
+        "effect": "typical"
+      },
+      "CT": {
+        "summary": "One Met copy: subtle differences in stress response and motor learning reported",
+        "effect": "typical"
+      },
+      "TT": {
+        "summary": "Met/Met: altered BDNF secretion; findings mixed across studies",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Egan 2003, PMID 12553913",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12553913/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs1800497",
+    "gene": "ANKK1/DRD2 (Taq1A)",
+    "trait": "Reward sensitivity (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {
+        "summary": "Typical striatal D2 receptor density (A2/A2)",
+        "effect": "typical"
+      },
+      "AG": {
+        "summary": "One A1 allele: somewhat fewer D2 receptors, linked in some studies to reward-seeking",
+        "effect": "typical"
+      },
+      "AA": {
+        "summary": "A1/A1: lower D2 receptor density; associations with reward-seeking behaviors are weak and contested",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Blum 1990, PMID 2239664",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/2239664/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs53576",
+    "gene": "OXTR",
+    "trait": "Oxytocin receptor / empathy (weak, contested evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {
+        "summary": "Associated in some studies with higher measured empathy - effect sizes are small",
+        "effect": "typical"
+      },
+      "AG": {
+        "summary": "Intermediate - no strong claims warranted",
+        "effect": "typical"
+      },
+      "AA": {
+        "summary": "Associated in some studies with lower empathic accuracy - evidence is weak",
+        "effect": "typical"
+      }
+    },
+    "citations": [
+      {
+        "label": "Rodrigues 2009, PMID 19934046",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19934046/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs16969968",
+    "gene": "CHRNA5 (D398N)",
+    "trait": "Nicotine dependence risk",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {
+        "summary": "Typical nicotinic receptor function - no added dependence risk from this locus",
+        "effect": "typical"
+      },
+      "AG": {
+        "summary": "One risk copy: higher nicotine dependence risk if smoking is ever started",
+        "effect": "notable"
+      },
+      "AA": {
+        "summary": "Two risk copies: markedly higher nicotine dependence and heavy-smoking risk - strongest reason never to start",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Saccone 2007, PMID 17158188",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17158188/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs17070145",
+    "gene": "KIBRA/WWC1",
+    "trait": "Episodic memory variant (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "TT": {
+        "summary": "T/T: better episodic-memory performance in several cohorts",
+        "effect": "notable"
+      },
+      "CT": {
+        "summary": "One T copy: intermediate memory-performance association",
+        "effect": "typical"
+      },
+      "CC": {
+        "summary": "Typical episodic-memory genotype",
+        "effect": "typical"
+      }
+    },
+    "citations": [
+      {
+        "label": "Papassotiropoulos 2006, PMID 17053149",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17053149/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs7794745",
+    "gene": "CNTNAP2",
+    "trait": "Language-network variant (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "AA": {
+        "summary": "Typical at this language-development locus",
+        "effect": "typical"
+      },
+      "AT": {
+        "summary": "Intermediate (very small effect)",
+        "effect": "typical"
+      },
+      "TT": {
+        "summary": "Small associations with language-network wiring reported - individual meaning is negligible",
+        "effect": "typical"
+      }
+    },
+    "citations": [
+      {
+        "label": "SNPedia rs7794745",
+        "url": "https://www.snpedia.com/index.php/Rs7794745"
+      }
+    ]
+  },
+  {
+    "rsid": "rs1800955",
+    "gene": "DRD4 (-521C>T)",
+    "trait": "Novelty-seeking promoter variant (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {
+        "summary": "Higher-expression DRD4 promoter: linked in meta-analyses to slightly higher novelty-seeking",
+        "effect": "typical"
+      },
+      "CT": {
+        "summary": "Intermediate",
+        "effect": "typical"
+      },
+      "TT": {
+        "summary": "Typical novelty-seeking association",
+        "effect": "typical"
+      }
+    },
+    "citations": [
+      {
+        "label": "SNPedia rs1800955",
+        "url": "https://www.snpedia.com/index.php/Rs1800955"
+      }
+    ]
+  },
+  {
+    "rsid": "rs27072",
+    "gene": "SLC6A3/DAT1",
+    "trait": "Dopamine transporter variant (weak evidence)",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {
+        "summary": "Typical dopamine-transporter expression",
+        "effect": "typical"
+      },
+      "CT": {
+        "summary": "Intermediate",
+        "effect": "typical"
+      },
+      "TT": {
+        "summary": "Altered transporter expression association (weak)",
+        "effect": "typical"
+      }
+    },
+    "citations": [
+      {
+        "label": "SNPedia rs27072",
+        "url": "https://www.snpedia.com/index.php/Rs27072"
+      }
+    ]
+  }
+]

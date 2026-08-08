@@ -1,0 +1,110 @@
+[
+  {
+    "rsid": "rs1801260",
+    "gene": "CLOCK (3111T>C)",
+    "trait": "Chronotype tendency",
+    "stakes": "low",
+    "genotypes": {
+      "AA": {"summary": "Typical circadian clock - morning-leaning or neutral chronotype more likely", "effect": "typical"},
+      "AG": {"summary": "One evening-associated allele - intermediate chronotype", "effect": "typical"},
+      "GG": {"summary": "Evening-type associated: later natural bedtime and harder mornings in several studies", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs1801260", "url": "https://www.snpedia.com/index.php/Rs1801260"}]
+  },
+  {
+    "rsid": "rs228697",
+    "gene": "PER3",
+    "trait": "Circadian period variant",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Typical PER3 - no evening-shift allele", "effect": "typical"},
+      "CG": {"summary": "One evening-associated PER3 allele", "effect": "typical"},
+      "GG": {"summary": "Evening-preference associated in chronotype studies", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs228697", "url": "https://www.snpedia.com/index.php/Rs228697"}]
+  },
+  {
+    "rsid": "rs2304672",
+    "gene": "PER2",
+    "trait": "Circadian phase variant",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Typical PER2", "effect": "typical"},
+      "CG": {"summary": "One allele associated with delayed sleep phase in small studies", "effect": "typical"},
+      "GG": {"summary": "Associated with delayed sleep timing (weak evidence)", "effect": "notable"}
+    },
+    "citations": [{"label": "SNPedia rs2304672", "url": "https://www.snpedia.com/index.php/Rs2304672"}]
+  },
+  {
+    "rsid": "rs73598374",
+    "gene": "ADA (G22A)",
+    "trait": "Deep sleep intensity",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Typical adenosine breakdown - normal deep-sleep pressure", "effect": "typical"},
+      "CT": {"summary": "Slower adenosine breakdown: deeper, more intense slow-wave sleep reported", "effect": "notable"},
+      "TT": {"summary": "Rare: markedly deeper slow-wave sleep reported", "effect": "notable"}
+    },
+    "citations": [{"label": "Bachmann 2012, PMID 22131240", "url": "https://pubmed.ncbi.nlm.nih.gov/22131240/"}]
+  },
+  {
+    "rsid": "rs1823125",
+    "gene": "PAX8",
+    "trait": "Sleep duration tendency",
+    "stakes": "low",
+    "genotypes": {
+      "AA": {"summary": "Associated with slightly longer habitual sleep in GWAS (minutes, not hours)", "effect": "typical"},
+      "AG": {"summary": "Intermediate sleep-duration association", "effect": "typical"},
+      "GG": {"summary": "Associated with slightly shorter habitual sleep (small effect)", "effect": "typical"}
+    },
+    "citations": [{"label": "Gottlieb 2015, PMID 25469926", "url": "https://pubmed.ncbi.nlm.nih.gov/25469926/"}]
+  },
+  {
+    "rsid": "rs11046205",
+    "gene": "ABCC9",
+    "trait": "Sleep duration tendency",
+    "stakes": "low",
+    "genotypes": {
+      "AA": {"summary": "Associated with longer habitual sleep (small effect)", "effect": "typical"},
+      "AG": {"summary": "Intermediate", "effect": "typical"},
+      "GG": {"summary": "Associated with slightly shorter habitual sleep (small effect)", "effect": "typical"}
+    },
+    "citations": [{"label": "Allebrandt 2013, PMID 21912395", "url": "https://pubmed.ncbi.nlm.nih.gov/21912395/"}]
+  },
+  {
+    "rsid": "rs10830963",
+    "gene": "MTNR1B",
+    "trait": "Melatonin receptor & morning glucose",
+    "stakes": "low",
+    "genotypes": {
+      "CC": {"summary": "Typical melatonin receptor signaling", "effect": "typical"},
+      "CG": {"summary": "One G copy: prolonged nighttime melatonin signaling and slightly higher fasting glucose - late-night eating may be a bit worse for you", "effect": "notable"},
+      "GG": {"summary": "Extended melatonin signaling into the morning; higher fasting glucose association - avoid eating close to bedtime", "effect": "notable"}
+    },
+    "citations": [{"label": "Prokopenko 2009, PMID 19060907", "url": "https://pubmed.ncbi.nlm.nih.gov/19060907/"}]
+  },
+  {
+    "rsid": "rs2300478",
+    "gene": "MEIS1",
+    "trait": "Restless legs syndrome risk",
+    "stakes": "low",
+    "genotypes": {
+      "TT": {"summary": "Typical - no added restless-legs risk from the strongest known locus", "effect": "typical"},
+      "GT": {"summary": "One risk copy: somewhat higher restless-legs tendency", "effect": "typical"},
+      "GG": {"summary": "Two risk copies: clearly elevated restless-legs syndrome risk (~2x)", "effect": "notable"}
+    },
+    "citations": [{"label": "Winkelmann 2007, PMID 17637780", "url": "https://pubmed.ncbi.nlm.nih.gov/17637780/"}]
+  },
+  {
+    "rsid": "rs3923809",
+    "gene": "BTBD9",
+    "trait": "Restless legs / periodic limb movement",
+    "stakes": "low",
+    "genotypes": {
+      "GG": {"summary": "Typical - no added risk from this locus", "effect": "typical"},
+      "AG": {"summary": "One risk copy for restless-legs/periodic limb movements", "effect": "typical"},
+      "AA": {"summary": "Two risk copies: elevated restless-legs tendency", "effect": "notable"}
+    },
+    "citations": [{"label": "Stefansson 2007, PMID 17634447", "url": "https://pubmed.ncbi.nlm.nih.gov/17634447/"}]
+  }
+]

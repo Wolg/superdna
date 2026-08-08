@@ -1,0 +1,31 @@
+# ── Real genome data: NEVER commit ──────────────────────────────
+# Raw exports from testing providers (any name, any format)
+MyHeritage_raw_dna_data.csv
+*_raw_dna_data.csv
+*_raw_data.txt
+*genome*.txt
+*genome*.csv
+AncestryDNA.txt
+*.vcf
+*.vcf.gz
+*.bam
+*.fastq
+*.fastq.gz
+
+# Generated personal reports and extracted marker data
+reports/
+results*.json
+narrative*.json
+extracted*.json
+
+# Deep-mode database cache (large, machine-local)
+cache/
+
+# ── Tooling ─────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Explicitly allowed: the synthetic sample is NOT real data
+!data/sample_genome.csv

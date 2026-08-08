@@ -1,0 +1,82 @@
+[
+  {
+    "name": "K-superclade",
+    "marker": "M9-region",
+    "rsid": "rs2032658",
+    "derived": "G",
+    "parent": null,
+    "support_only": true
+  },
+  {
+    "name": "R1a",
+    "marker": "M198",
+    "rsid": "rs2020857",
+    "derived": "T",
+    "parent": "K-superclade",
+    "story": "R1a arose ~20,000 years ago and exploded across the Eurasian steppe with Bronze Age pastoralists ~5,000 years ago. It is the dominant paternal lineage of Eastern Europe today - roughly half of Russian, Polish and Ukrainian men - and rode with Indo-Iranian migrations into Central and South Asia."
+  },
+  {
+    "name": "R1a-M417",
+    "marker": "M417",
+    "rsid": "rs17316771",
+    "derived": "A",
+    "parent": "R1a",
+    "story": "The M417 branch marks the great R1a expansion of ~5,000 years ago associated with the Corded Ware horizon - the paternal ancestors of most Slavic, Baltic and many Scandinavian and South Asian lineages alive today."
+  },
+  {
+    "name": "R1b",
+    "marker": "M343",
+    "rsid": "rs9786184",
+    "derived": "A",
+    "parent": "K-superclade",
+    "story": "R1b swept into Western Europe in the Bronze Age and became its dominant paternal lineage - most men in Ireland, Britain, France and Iberia carry it."
+  },
+  {
+    "name": "I1",
+    "marker": "M253",
+    "rsid": "rs9341296",
+    "derived": "T",
+    "parent": null,
+    "story": "I1 descends from Europe's earliest hunter-gatherers and later became the signature Nordic lineage - most common in Sweden, Norway, Denmark and Finland."
+  },
+  {
+    "name": "I2",
+    "marker": "M438-region",
+    "rsid": "rs2032597",
+    "derived": "C",
+    "parent": null,
+    "story": "I2 is the other ancient European hunter-gatherer lineage, today concentrated in the Balkans (Dinaric Alps) and parts of Eastern Europe and Sardinia."
+  },
+  {
+    "name": "N",
+    "marker": "M231",
+    "rsid": "rs9341301",
+    "derived": "C",
+    "parent": "K-superclade",
+    "story": "N travelled from East Asia across Siberia, becoming the lineage of Uralic-speaking peoples - dominant among Finns, Balts, and many Siberian groups."
+  },
+  {
+    "name": "J1",
+    "marker": "M267",
+    "rsid": "rs34126399",
+    "derived": "G",
+    "parent": null,
+    "story": "J1 originated in the Middle East and spread with Semitic-speaking peoples across Arabia, the Levant and North Africa."
+  },
+  {
+    "name": "Q",
+    "marker": "M242",
+    "rsid": "rs13447352",
+    "derived": "C",
+    "parent": "K-superclade",
+    "story": "Q arose in Siberia; one branch crossed Beringia ~15,000+ years ago to become the founding paternal lineage of Indigenous Americans."
+  },
+  {
+    "name": "E-M35",
+    "marker": "M35-region",
+    "rsid": "rs2032604",
+    "derived": "G",
+    "parent": null,
+    "story": "E-M35 spread from the Horn of Africa through North Africa into the Mediterranean, carried in part by the first farmers reaching Southern Europe."
+  }
+]

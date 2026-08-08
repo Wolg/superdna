@@ -1,0 +1,84 @@
+[
+  {
+    "rsid": "rs334",
+    "gene": "HBB (HbS)",
+    "trait": "Sickle cell carrier status",
+    "stakes": "moderate",
+    "genotypes": {
+      "TT": {
+        "summary": "No sickle hemoglobin variant",
+        "effect": "typical"
+      },
+      "AT": {
+        "summary": "Sickle cell trait (carrier): mostly benign; caution at extreme altitude/exertion; relevant for family planning",
+        "effect": "carrier"
+      },
+      "AA": {
+        "summary": "Two HbS copies suggest sickle cell disease - array result must be clinically confirmed",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "OMIM 141900",
+        "url": "https://omim.org/entry/141900"
+      }
+    ]
+  },
+  {
+    "rsid": "rs113993960",
+    "gene": "CFTR (deltaF508)",
+    "trait": "Cystic fibrosis carrier status (most common variant)",
+    "stakes": "moderate",
+    "genotypes": {
+      "II": {
+        "summary": "No deltaF508 deletion (other rarer CF variants not covered by arrays)",
+        "effect": "typical"
+      },
+      "DI": {
+        "summary": "deltaF508 carrier: relevant for family planning if partner is also a carrier",
+        "effect": "carrier"
+      },
+      "DD": {
+        "summary": "Two deltaF508 deletions - must be clinically confirmed",
+        "effect": "notable"
+      }
+    },
+    "citations": [
+      {
+        "label": "Riordan 1989, PMID 2475911",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/2475911/"
+      }
+    ]
+  },
+  {
+    "rsid": "rs80338939",
+    "gene": "GJB2 (35delG)",
+    "trait": "Hereditary deafness carrier status (most common variant)",
+    "stakes": "moderate",
+    "genotypes": {
+      "II": {
+        "summary": "No 35delG deletion (other GJB2 variants not covered by arrays)",
+        "effect": "typical"
+      },
+      "DI": {
+        "summary": "35delG carrier (~1 in 50 Europeans): relevant for family planning if partner is also a carrier",
+        "effect": "carrier"
+      },
+      "DD": {
+        "summary": "Two 35delG copies - must be clinically confirmed",
+        "effect": "notable"
+      },
+      "GG": {
+        "summary": "No 35delG deletion detected",
+        "effect": "typical"
+      }
+    },
+    "citations": [
+      {
+        "label": "SNPedia rs80338939",
+        "url": "https://www.snpedia.com/index.php/Rs80338939"
+      }
+    ]
+  }
+]
