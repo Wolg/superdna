@@ -16,6 +16,69 @@ that works offline.
 *The bundled demo report — a fictional genome. Your own report is built the same way,
 locally, with a personalized narrative.*
 
+## Contents
+
+- [Install and run](#install-and-run) — start here
+  - [As a Claude Code skill](#as-a-claude-code-skill)
+  - [CLI only, without Claude](#cli-only-without-claude)
+  - [Deep mode](#deep-mode-optional)
+- [Supported input, and where to get your file](#supported-input)
+- [Why this exists](#why-this-exists)
+- [What's in the report](#whats-in-the-report)
+- [Privacy model](#privacy-model)
+- [How the analysis works](#how-the-analysis-works)
+- [Honest limitations](#honest-limitations)
+- [Contributing a marker](#contributing-a-marker)
+- [Development](#development)
+- [Roadmap](#roadmap)
+- [Attribution and license](#attribution-and-license)
+
+## Install and run
+
+### As a Claude Code skill
+
+```bash
+git clone https://github.com/Wolg/superdna ~/.claude/skills/superdna
+```
+
+Then tell Claude Code: *"analyze my DNA file ~/Downloads/MyHeritage_raw_dna_data.csv"*.
+Claude parses the file locally with the bundled scripts, asks which (if any) high-stakes
+topics you want included, writes a personalized narrative from the extracted findings,
+and opens your report.
+
+### CLI only, without Claude
+
+Nothing here needs Claude, an account, or an API key. The report you get is the same one,
+minus the personalized narrative passages.
+
+```bash
+git clone https://github.com/Wolg/superdna && cd superdna
+python3 scripts/analyze.py data/sample_genome.csv --out reports/results.json
+python3 scripts/generate_report.py reports/results.json --out reports/report.html
+open reports/report.html          # xdg-open on Linux
+```
+
+Swap `data/sample_genome.csv` for your own raw export when you're ready — the bundled one
+is a fictional genome so you can see the output first. High-stakes topics stay hidden
+unless you ask for them:
+
+```bash
+python3 scripts/analyze.py <your-file> --out reports/results.json \
+  --gated alzheimers,parkinsons,hereditary-cancer
+```
+
+### Deep mode (optional)
+
+A one-time download of ClinVar and PharmGKB (~300MB) builds a local SQLite index and adds
+genotype-matched drug annotations to your report:
+
+```bash
+python3 scripts/setup_deep.py     # then re-run analyze.py
+```
+
+Requires Python 3 and nothing else. Both databases are downloaded *to* your machine; your
+data never travels the other way.
+
 ## Why this exists
 
 If you took a DNA test years ago, you probably got an ethnicity breakdown and not much
@@ -34,7 +97,7 @@ your genome to someone's server. It reads what your test already measured and ex
 with a citation on every claim. It is not a clinically validated health report and does not
 pretend to be — see [honest limitations](#honest-limitations) below.
 
-## What you get
+## What's in the report
 
 | Section | What's in it |
 |---|---|
@@ -47,31 +110,6 @@ pretend to be — see [honest limitations](#honest-limitations) below.
 | **Deep mode** (optional) | One-time ~300MB download builds a local SQLite index of ClinVar (~137k pathogenic variants) + PharmGKB; adds genotype-matched drug annotations with a signal-vs-reassurance classifier so you get 10 cards that matter, not 93 that don't |
 
 ![Karyotype plate, light theme](docs/report-karyotype-light.jpg)
-
-## Quick start
-
-### As a Claude Code skill
-
-```bash
-git clone https://github.com/Wolg/superdna ~/.claude/skills/superdna
-```
-
-Then tell Claude Code: *"analyze my DNA file ~/Downloads/MyHeritage_raw_dna_data.csv"*.
-Claude parses locally via the bundled scripts, asks which (if any) gated topics you want,
-writes a personalized narrative from the extracted findings, and opens your report.
-
-### CLI only (no Claude, maximum privacy)
-
-```bash
-git clone https://github.com/Wolg/superdna && cd superdna
-python3 scripts/analyze.py data/sample_genome.csv --out reports/results.json
-python3 scripts/generate_report.py reports/results.json --out reports/report.html
-open reports/report.html          # xdg-open on Linux
-```
-
-Swap `data/sample_genome.csv` (a bundled fictional genome) for your own raw export.
-Add `--gated alzheimers,parkinsons,hereditary-cancer,deep-health` only if you want
-those topics. Add deep mode with `python3 scripts/setup_deep.py`.
 
 ## Supported input
 
@@ -89,7 +127,7 @@ settings. If you're buying a test today: a **30x whole-genome sequence** (Nebula
 Dante Labs, Sequencing.com) beats any chip — it reads every position instead of a
 preselected ~0.02%.
 
-## Privacy model, precisely
+## Privacy model
 
 - Raw file → parsed by local Python (stdlib only). It never leaves your machine.
 - Using the Claude Code skill: Claude sees **only the extracted findings** (a few hundred
@@ -120,8 +158,6 @@ preselected ~0.02%.
    Claude-written narrative. Every report opens with a methodology section linking its
    public sources, and every card links its citation.
 
-Adding a marker is a pull request that touches one JSON file.
-
 ## Honest limitations
 
 - Consumer chips are unreliable for **rare** variants — false-positive rates up to ~40%
@@ -134,6 +170,40 @@ Adding a marker is a pull request that touches one JSON file.
 - Weak-evidence categories (psychology, some fitness/sleep markers) are labeled as such
   in the data files and rendered with that framing.
 - **Nothing here is medical advice.**
+
+## Contributing a marker
+
+Most contributions touch exactly one file. Pick the category in `data/markers/`, add an
+entry, run the tests, open a pull request:
+
+```json
+{
+  "rsid": "rs1801133",
+  "gene": "MTHFR (C677T)",
+  "trait": "Folate metabolism",
+  "stakes": "low",
+  "genotypes": {
+    "GG": {"summary": "Typical MTHFR activity", "effect": "typical"},
+    "AG": {"summary": "Mildly reduced activity — of little consequence with adequate folate", "effect": "typical"},
+    "AA": {"summary": "Reduced activity — keep dietary folate adequate", "effect": "notable"}
+  },
+  "citations": [{"label": "Frosst 1995, PMID 7647779", "url": "https://pubmed.ncbi.nlm.nih.gov/7647779/"}]
+}
+```
+
+Four house rules, all in service of the report being trustworthy:
+
+- **Write genotypes on the plus strand** as dbSNP reports them. The analyzer tries the
+  complement automatically, so you don't need both, but getting the primary orientation
+  right keeps ambiguous A/T and C/G markers correct.
+- **Every marker cites something** — a PubMed ID, PharmGKB, OMIM. No citation, no merge.
+- **Say when the evidence is thin.** Put "(weak evidence)" in the trait name and hedge the
+  summary. A confident sentence about a shaky association is the main way tools like this
+  mislead people.
+- **Set `stakes` honestly.** Use `"high"` plus a `gate_topic` for anything life-altering
+  (neurodegenerative risk, hereditary cancer); those stay behind the consent gate.
+
+Add `"sex_limit": "female"` or `"male"` for markers that only apply to one sex.
 
 ## Development
 
@@ -158,7 +228,7 @@ tests/
 - **v1.1**: WGS VCF input (build 38, honest hom-ref/no-call semantics), GWAS Catalog in
   deep mode, mtDNA haplogroup tree content, more curated markers.
 
-## Attribution & license
+## Attribution and license
 
 MIT. Marker selection adapted in part from
 [shmlkv/dna-claude-analysis](https://github.com/shmlkv/dna-claude-analysis) (MIT) — thanks!
