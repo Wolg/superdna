@@ -193,7 +193,39 @@
   }
   .card .locus { font-family: var(--mono); font-size: 11.5px; color: var(--faint); }
   .card p { font-size: 14px; color: var(--muted); flex-grow: 1; }
-  .card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 2px; }
+  .provenance {
+    border: 1px solid var(--hairline); border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0; background: var(--card);
+    padding: 18px 22px; margin-bottom: 28px;
+  }
+  .provenance h2 {
+    font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+  }
+  .provenance dl { display: grid; gap: 7px; margin-bottom: 12px; }
+  .provenance dl > div { display: flex; gap: 12px; align-items: baseline; }
+  .provenance dt {
+    font-family: var(--sans); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--faint); flex: 0 0 92px;
+  }
+  .provenance dd { font-size: 13.5px; color: var(--muted); }
+  .provenance dd strong { color: var(--ink); font-weight: 600; }
+  .prov-note { font-size: 13px; color: var(--muted); line-height: 1.55; }
+  @media (max-width: 560px) {
+    .provenance dl > div { flex-direction: column; gap: 2px; }
+  }
+  .card-foot { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+  .card-foot .chip { margin-right: auto; }
+  /* Findings carrying a next step get a quiet border shift, not an alarm. */
+  .card.actionable { border-color: color-mix(in srgb, var(--accent) 38%, var(--hairline)); }
+  .card p.action {
+    font-size: 13px; font-weight: 600; color: var(--ink); flex-grow: 0;
+    background: var(--accent-soft); border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0; padding: 8px 11px; margin: 0;
+  }
+  .card .zyg { color: var(--muted); font-weight: 600; }
+  .ev { font-size: 11px; font-family: var(--mono); color: var(--faint); }
+  .ev-established { color: var(--accent); }
   .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
   .chip i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--faint); }
   .chip.notable i { background: var(--chip-notable); }
@@ -254,6 +286,26 @@
   </div>
   <p class="intro" id="intro"></p>
 </header>
+
+<!-- Written for a clinician who has been handed this page, not as a legal shield.
+     A provenance block gets read; "not medical advice" has been trained out. -->
+<section class="provenance" aria-label="Provenance">
+  <h2>Provenance</h2>
+  <dl>
+    <div><dt>Produced by</dt><dd>superdna __VERSION__, run locally on __GENERATED__</dd></div>
+    <div><dt>Source</dt><dd id="prov-source"></dd></div>
+    <div><dt>Assay</dt><dd id="prov-assay"></dd></div>
+    <div><dt>Status</dt><dd><strong>Not a clinical laboratory result.</strong> No CLIA-certified
+      or otherwise accredited testing was performed, and no sample was re-drawn or verified.</dd></div>
+  </dl>
+  <p class="prov-note">Genotyping arrays interrogate a preselected subset of positions. They do not
+    detect copy-number variation, repeat expansions, or most insertions and deletions, and their
+    positive predictive value for rare variants is poor — a negative call in that class is far more
+    trustworthy than a positive one. Each finding below carries an evidence tier:
+    <span class="ev ev-established">established</span> (clinical guideline or expert-panel review),
+    <span class="ev">suggestive</span> (replicated association, small effect), and
+    <span class="ev">preliminary</span> (single study or unreviewed source).</p>
+</section>
 
 <div class="method" id="methodology">
   <h2>How this report was made</h2>
@@ -361,6 +413,12 @@ window.NARRATIVE = /*__NARRATIVE_JSON__*/null;
   if (N.title) $("title").textContent = N.title;
   $("meta-line").textContent =
     `${(meta.format || "?").toUpperCase()} · ${(meta.called || 0).toLocaleString("en-US")} markers · build 37`;
+  const nCalled = meta.called || 0, nNo = meta.no_calls || 0;
+  $("prov-source").textContent =
+    `${(meta.format || "unknown").toUpperCase()} raw-data export, GRCh37 / build 37 coordinates`;
+  $("prov-assay").textContent =
+    `Consumer genotyping array · ${nCalled.toLocaleString("en-US")} positions called` +
+    (nNo ? ` · ${nNo.toLocaleString("en-US")} no-calls` : "");
   $("intro").textContent = N.intro ||
     "A locally-computed reading of your raw genotype file: where your lineages came from, " +
     "what your common variants suggest, and exactly how confident each claim is.";
@@ -508,7 +566,7 @@ window.NARRATIVE = /*__NARRATIVE_JSON__*/null;
     skin: ["Skin", "UV sensitivity, collagen & skin conditions", "VIII"],
     senses: ["Vision & hearing", "Eye and ear aging loci — screening beats genetics for all of these", "IX"],
     immunity: ["Immunity", "HLA types, cytokine profile & infection resistance", "X"],
-    detox: ["Detoxification", "Phase I/II enzymes, antioxidants & methylation", "XI"],
+    detox: ["Xenobiotic metabolism", "Phase I/II enzymes and antioxidant defence", "XI"],
     longevity: ["Longevity", "Aging, telomere & DNA-repair variants", "XII"],
     hormones: ["Hormones", "Sex-hormone levels & fertility-adjacent loci", "XIII"],
     pharmacogenomics: ["Medications", "How you metabolize common drugs — tell your doctor before it matters", "XIV"],
@@ -521,16 +579,32 @@ window.NARRATIVE = /*__NARRATIVE_JSON__*/null;
     "hereditary-cancer": "Hereditary cancer", "deep-health": "Deep health scan (ClinVar)" };
   const CHIP_LABEL = { notable: "notable", typical: "typical", carrier: "carrier", uninterpreted: "uninterpreted" };
 
+  // One fixed sentence per action value, emitted here rather than written by the
+  // narrative: this is the class of finding where being wrong is expensive, so the
+  // wording is deterministic and identical in every report.
+  const ACTION_TEXT = {
+    prescriber: "Show this result to whoever prescribes for you, before the relevant drug is started.",
+    counselor: "This warrants a conversation with a clinician or genetic counsellor, and a confirmatory test.",
+    planning: "Relevant to family planning only if a partner also carries a variant in the same gene.",
+  };
+  const EVIDENCE_LABEL = { established: "established", suggestive: "suggestive", preliminary: "preliminary" };
+
   function cardHTML(f) {
     const cls = f.effect === "notable" ? "notable" : f.effect === "carrier" ? "carrier" : "";
     const cite = (f.citations && f.citations[0])
       ? `<a class="cite" href="${esc(f.citations[0].url)}">${esc(f.citations[0].label)}</a>` : "";
-    return `<div class="card">
+    const action = ACTION_TEXT[f.action]
+      ? `<p class="action">${esc(ACTION_TEXT[f.action])}</p>` : "";
+    const zyg = f.zygosity ? `<span class="zyg">${esc(f.zygosity)}</span>` : "";
+    const ev = EVIDENCE_LABEL[f.evidence]
+      ? `<span class="ev ev-${esc(f.evidence)}">${esc(EVIDENCE_LABEL[f.evidence])}</span>` : "";
+    return `<div class="card${f.action ? " actionable" : ""}">
       <div class="card-top"><h3>${esc(f.trait)}</h3><span class="genotype">${esc(f.genotype)}</span></div>
-      <span class="locus">${esc(f.gene)} · ${esc(f.rsid)}</span>
+      <span class="locus">${esc(f.gene)} · ${esc(f.rsid)}${zyg ? " · " : ""}${zyg}</span>
       <p>${esc(f.summary)}</p>
+      ${action}
       <div class="card-foot">
-        <span class="chip ${cls}"><i></i>${esc(CHIP_LABEL[f.effect] || f.effect)}</span>${cite}
+        <span class="chip ${cls}"><i></i>${esc(CHIP_LABEL[f.effect] || f.effect)}</span>${ev}${cite}
       </div></div>`;
   }
 

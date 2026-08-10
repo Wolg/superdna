@@ -86,38 +86,38 @@
   {
     "rsid": "rs1801131",
     "gene": "MTHFR (A1298C)",
-    "trait": "Folate cycle - second MTHFR position",
+    "trait": "Folate cycle - second MTHFR position (weak evidence)",
     "stakes": "low",
     "genotypes": {
       "TT": {"summary": "No 1298C variant", "effect": "typical"},
       "GT": {"summary": "One 1298C copy - minimal effect alone", "effect": "typical"},
-      "GG": {"summary": "1298C/C: mildly reduced MTHFR activity - matters mainly when combined with 677T; adequate folate covers it", "effect": "notable"}
+      "GG": {"summary": "1298C/C: mildly reduced enzyme activity in vitro. ACMG recommends against MTHFR testing in routine practice - it has not been shown to change management, and adequate dietary folate covers it.", "effect": "notable"}
     },
-    "citations": [{"label": "SNPedia rs1801131", "url": "https://www.snpedia.com/index.php/Rs1801131"}]
+    "citations": [{"label": "SNPedia rs1801131", "url": "https://www.snpedia.com/index.php/Rs1801131"}, {"label": "ACMG Practice Guideline 2013, PMID 23288205", "url": "https://pubmed.ncbi.nlm.nih.gov/23288205/"}]
   },
   {
     "rsid": "rs1805087",
     "gene": "MTR (A2756G)",
-    "trait": "Methionine synthase - B12-dependent methylation",
+    "trait": "Methionine synthase - B12-dependent methylation (weak evidence)",
     "stakes": "low",
     "genotypes": {
       "AA": {"summary": "Typical methionine synthase", "effect": "typical"},
       "AG": {"summary": "One 2756G copy: slightly altered B12-dependent remethylation", "effect": "typical"},
-      "GG": {"summary": "2756G/G: keep B12 status adequate", "effect": "notable"}
+      "GG": {"summary": "2756G/G: no established clinical consequence. Keep B12 status adequate on general grounds, not because of this genotype.", "effect": "notable"}
     },
-    "citations": [{"label": "SNPedia rs1805087", "url": "https://www.snpedia.com/index.php/Rs1805087"}]
+    "citations": [{"label": "SNPedia rs1805087", "url": "https://www.snpedia.com/index.php/Rs1805087"}, {"label": "ACMG Practice Guideline 2013, PMID 23288205", "url": "https://pubmed.ncbi.nlm.nih.gov/23288205/"}]
   },
   {
     "rsid": "rs1801394",
     "gene": "MTRR (A66G)",
-    "trait": "Methionine synthase reductase",
+    "trait": "Methionine synthase reductase (weak evidence)",
     "stakes": "low",
     "genotypes": {
       "AA": {"summary": "Typical MTRR", "effect": "typical"},
       "AG": {"summary": "One 66G copy - common, minimal isolated effect", "effect": "typical"},
-      "GG": {"summary": "66G/G: less efficient B12 recycling reported - B12 status worth knowing", "effect": "typical"}
+      "GG": {"summary": "66G/G: common worldwide and reported to recycle B12 less efficiently, with no demonstrated clinical effect in isolation.", "effect": "typical"}
     },
-    "citations": [{"label": "SNPedia rs1801394", "url": "https://www.snpedia.com/index.php/Rs1801394"}]
+    "citations": [{"label": "SNPedia rs1801394", "url": "https://www.snpedia.com/index.php/Rs1801394"}, {"label": "ACMG Practice Guideline 2013, PMID 23288205", "url": "https://pubmed.ncbi.nlm.nih.gov/23288205/"}]
   },
   {
     "rsid": "rs1056836",

@@ -53,6 +53,16 @@ class TestGenerateReport(unittest.TestCase):
         self.assertNotIn("__RESULTS_JSON__", html)
         self.assertNotIn("__NARRATIVE_JSON__", html)
         self.assertNotIn("__GENERATED__", html)
+        self.assertNotIn("__VERSION__", html)
+
+    def test_provenance_states_the_page_is_not_a_clinical_result(self):
+        """A clinician handed this page must be able to tell what produced it."""
+        from generate_report import VERSION
+        generate_report(RESULTS, NARRATIVE, self.out)
+        html = open(self.out, encoding="utf-8").read()
+        self.assertIn("Not a clinical laboratory result", html)
+        self.assertIn("CLIA", html)
+        self.assertIn(VERSION, html)
 
     def test_script_closing_sequences_escaped(self):
         generate_report(RESULTS, NARRATIVE, self.out)

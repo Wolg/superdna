@@ -103,7 +103,7 @@ pretend to be — see [honest limitations](#honest-limitations) below.
 |---|---|
 | **Origins** | Y-haplogroup from a curated marker tree (with confidence + evidence shown), continental admixture vs 1000 Genomes, honest "unavailable" when your chip lacks the data |
 | **Karyotype plate** | Every interpreted marker drawn at its true position on your chromosomes (hover for details) |
-| **Traits · Nutrition · Fitness · Sleep · Mind · Pain · Skin · Vision & hearing · Immunity · Detox · Longevity · Hormones** | 140+ curated markers, each with your genotype, a plain-language summary, an evidence-honesty label, and a citation |
+| **Traits · Nutrition · Fitness · Sleep · Mind · Pain · Skin · Vision & hearing · Immunity · Xenobiotic metabolism · Longevity · Hormones** | 140+ curated markers, each with your genotype, a plain-language summary, and a citation. Findings that change what someone should do — drug metabolism, clotting, carrier states — carry one fixed next-step sentence; everything else does not |
 | **Medications** | CYP2C19/CYP2C9/VKORC1/SLCO1B1/TPMT/DPYD-class variants — the section a prescriber might actually care about |
 | **Health & carrier status** | Common-variant predispositions and carrier findings, clearly bounded |
 | **Consent-gated topics** | APOE (Alzheimer's), LRRK2 (Parkinson's), BRCA founder variants, and the deep ClinVar scan render **only** after per-topic opt-in — withheld inside the analyzer, not hidden by CSS |
@@ -178,16 +178,16 @@ entry, run the tests, open a pull request:
 
 ```json
 {
-  "rsid": "rs1801133",
-  "gene": "MTHFR (C677T)",
-  "trait": "Folate metabolism",
+  "rsid": "rs4988235",
+  "gene": "MCM6/LCT",
+  "trait": "Lactose tolerance",
   "stakes": "low",
   "genotypes": {
-    "GG": {"summary": "Typical MTHFR activity", "effect": "typical"},
-    "AG": {"summary": "Mildly reduced activity — of little consequence with adequate folate", "effect": "typical"},
-    "AA": {"summary": "Reduced activity — keep dietary folate adequate", "effect": "notable"}
+    "AA": {"summary": "Lactase persistent — can digest milk as an adult", "effect": "typical"},
+    "AG": {"summary": "Lactase persistent (one copy is sufficient)", "effect": "typical"},
+    "GG": {"summary": "Likely lactose intolerant as an adult (lactase non-persistent)", "effect": "notable"}
   },
-  "citations": [{"label": "Frosst 1995, PMID 7647779", "url": "https://pubmed.ncbi.nlm.nih.gov/7647779/"}]
+  "citations": [{"label": "Enattah 2002, PMID 11788828", "url": "https://pubmed.ncbi.nlm.nih.gov/11788828/"}]
 }
 ```
 
@@ -196,12 +196,23 @@ Four house rules, all in service of the report being trustworthy:
 - **Write genotypes on the plus strand** as dbSNP reports them. The analyzer tries the
   complement automatically, so you don't need both, but getting the primary orientation
   right keeps ambiguous A/T and C/G markers correct.
-- **Every marker cites something** — a PubMed ID, PharmGKB, OMIM. No citation, no merge.
+- **Every marker cites something** — a PubMed ID, PharmGKB, or OMIM for preference. A
+  SNPedia page is accepted as a starting point, but a marker resting only on one is by
+  definition weak evidence and must be labelled as such. (A chunk of the existing corpus
+  is in exactly this position and is being re-cited; new markers should not add to it.)
 - **Say when the evidence is thin.** Put "(weak evidence)" in the trait name and hedge the
   summary. A confident sentence about a shaky association is the main way tools like this
-  mislead people.
+  mislead people. Where a professional body has published a position against a test,
+  cite that alongside the marker rather than dropping the marker.
 - **Set `stakes` honestly.** Use `"high"` plus a `gate_topic` for anything life-altering
   (neurodegenerative risk, hereditary cancer); those stay behind the consent gate.
+- **Add `action` only where there is a real next step**, on the genotype that produces it
+  and never on a typical result. One value, chosen for the single most important thing the
+  person should do: `"prescriber"` (matters when someone writes a prescription — drug
+  metabolism, clotting risk before estrogen or surgery), `"counselor"` (warrants a
+  professional conversation and a confirmatory test), `"planning"` (carrier states relevant
+  to family planning). The report renders one fixed sentence per value; a flag on a
+  reassuring result is how the signal becomes noise.
 
 Add `"sex_limit": "female"` or `"male"` for markers that only apply to one sex.
 

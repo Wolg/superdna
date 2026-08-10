@@ -22,11 +22,13 @@ PHARMGKB_URLS = (
 CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cache")
 
 _KEEP_SIG = ("Pathogenic", "Likely pathogenic", "Pathogenic/Likely pathogenic")
+# Two stars and up. Single-submitter assertions are excluded rather than labelled:
+# stacked on the ~40% array false-positive rate for rare variants, one unreviewed
+# submission produces a "pathogenic" card that no lay reader can weigh correctly.
 _KEEP_REVIEW = (
     "practice guideline",
     "reviewed by expert panel",
     "criteria provided, multiple submitters, no conflicts",
-    "criteria provided, single submitter",
 )
 _KEEP_LEVELS = ("1A", "1B", "2A", "2B")
 
@@ -35,7 +37,7 @@ def load_clinvar(conn, path):
     """Load a variant_summary.txt (optionally .gz) into the clinvar table.
 
     Keeps GRCh37 single-nucleotide variants with an rsID, pathogenic-class
-    significance and at least single-submitter assertion criteria.
+    significance and at least multi-submitter assertion criteria (2 stars).
     """
     conn.execute("DROP TABLE IF EXISTS clinvar")
     conn.execute("""CREATE TABLE clinvar

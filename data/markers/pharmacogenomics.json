@@ -6,8 +6,8 @@
     "stakes": "moderate",
     "genotypes": {
       "GG": {"summary": "No *2 loss-of-function allele", "effect": "typical"},
-      "AG": {"summary": "One no-function copy: reduced clopidogrel activation - relevant if ever prescribed", "effect": "notable"},
-      "AA": {"summary": "Two no-function copies: clopidogrel likely ineffective; alternatives exist - tell your doctor", "effect": "notable"}
+      "AG": {"summary": "One no-function copy: reduced clopidogrel activation - relevant if ever prescribed", "effect": "notable", "action": "prescriber"},
+      "AA": {"summary": "Two no-function copies: clopidogrel likely ineffective; alternatives exist - tell your doctor", "effect": "notable", "action": "prescriber"}
     },
     "citations": [{"label": "Mega 2009, PMID 19106083", "url": "https://pubmed.ncbi.nlm.nih.gov/19106083/"}]
   },
@@ -18,8 +18,8 @@
     "stakes": "moderate",
     "genotypes": {
       "GG": {"summary": "No *3 allele", "effect": "typical"},
-      "AG": {"summary": "One *3 no-function copy", "effect": "notable"},
-      "AA": {"summary": "Two *3 no-function copies", "effect": "notable"}
+      "AG": {"summary": "One *3 no-function copy", "effect": "notable", "action": "prescriber"},
+      "AA": {"summary": "Two *3 no-function copies", "effect": "notable", "action": "prescriber"}
     },
     "citations": [{"label": "PharmGKB CYP2C19", "url": "https://www.pharmgkb.org/gene/PA124"}]
   },
@@ -30,8 +30,8 @@
     "stakes": "moderate",
     "genotypes": {
       "CC": {"summary": "No *17 - typical CYP2C19 induction", "effect": "typical"},
-      "CT": {"summary": "One *17 copy: faster metabolism of some PPIs/SSRIs", "effect": "notable"},
-      "TT": {"summary": "Ultrarapid CYP2C19: standard doses of some drugs may underperform", "effect": "notable"}
+      "CT": {"summary": "One *17 copy: faster metabolism of some PPIs/SSRIs", "effect": "notable", "action": "prescriber"},
+      "TT": {"summary": "Ultrarapid CYP2C19: standard doses of some drugs may underperform", "effect": "notable", "action": "prescriber"}
     },
     "citations": [{"label": "Sim 2006, PMID 16413245", "url": "https://pubmed.ncbi.nlm.nih.gov/16413245/"}]
   },
@@ -42,8 +42,8 @@
     "stakes": "moderate",
     "genotypes": {
       "CC": {"summary": "No *2 allele", "effect": "typical"},
-      "CT": {"summary": "One reduced-function copy: slower warfarin/NSAID clearance", "effect": "notable"},
-      "TT": {"summary": "Two reduced-function copies: markedly slower clearance of warfarin-class drugs", "effect": "notable"}
+      "CT": {"summary": "One reduced-function copy: slower warfarin/NSAID clearance", "effect": "notable", "action": "prescriber"},
+      "TT": {"summary": "Two reduced-function copies: markedly slower clearance of warfarin-class drugs", "effect": "notable", "action": "prescriber"}
     },
     "citations": [{"label": "Aithal 1999, PMID 10073515", "url": "https://pubmed.ncbi.nlm.nih.gov/10073515/"}]
   },
@@ -54,8 +54,8 @@
     "stakes": "moderate",
     "genotypes": {
       "AA": {"summary": "No *3 allele", "effect": "typical"},
-      "AC": {"summary": "One strongly-reduced-function copy", "effect": "notable"},
-      "CC": {"summary": "Two strongly-reduced-function copies: much slower warfarin metabolism", "effect": "notable"}
+      "AC": {"summary": "One strongly-reduced-function copy", "effect": "notable", "action": "prescriber"},
+      "CC": {"summary": "Two strongly-reduced-function copies: much slower warfarin metabolism", "effect": "notable", "action": "prescriber"}
     },
     "citations": [{"label": "Aithal 1999, PMID 10073515", "url": "https://pubmed.ncbi.nlm.nih.gov/10073515/"}]
   },
@@ -66,8 +66,8 @@
     "stakes": "moderate",
     "genotypes": {
       "GG": {"summary": "Typical warfarin dose requirement", "effect": "typical"},
-      "AG": {"summary": "Intermediate warfarin sensitivity - lower dose usually needed", "effect": "notable"},
-      "AA": {"summary": "High warfarin sensitivity - substantially lower dose usually needed", "effect": "notable"}
+      "AG": {"summary": "Intermediate warfarin sensitivity - lower dose usually needed", "effect": "notable", "action": "prescriber"},
+      "AA": {"summary": "High warfarin sensitivity - substantially lower dose usually needed", "effect": "notable", "action": "prescriber"}
     },
     "citations": [{"label": "Rieder 2005, PMID 15930419", "url": "https://pubmed.ncbi.nlm.nih.gov/15930419/"}]
   },
@@ -78,8 +78,8 @@
     "stakes": "moderate",
     "genotypes": {
       "GG": {"summary": "Typical warfarin dose requirement", "effect": "typical"},
-      "AG": {"summary": "Intermediate warfarin sensitivity - lower dose usually needed", "effect": "notable"},
-      "AA": {"summary": "High warfarin sensitivity - substantially lower dose usually needed", "effect": "notable"}
+      "AG": {"summary": "Intermediate warfarin sensitivity - lower dose usually needed", "effect": "notable", "action": "prescriber"},
+      "AA": {"summary": "High warfarin sensitivity - substantially lower dose usually needed", "effect": "notable", "action": "prescriber"}
     },
     "citations": [{"label": "Rieder 2005, PMID 15930419", "url": "https://pubmed.ncbi.nlm.nih.gov/15930419/"}]
   },
@@ -90,8 +90,8 @@
     "stakes": "moderate",
     "genotypes": {
       "TT": {"summary": "Typical statin transport", "effect": "typical"},
-      "CT": {"summary": "One *5 copy: ~4x simvastatin myopathy risk - other statins/doses available", "effect": "notable"},
-      "CC": {"summary": "Two *5 copies: ~17x simvastatin myopathy risk at high dose - important if ever prescribed", "effect": "notable"}
+      "CT": {"summary": "One *5 copy: ~4x simvastatin myopathy risk - other statins/doses available", "effect": "notable", "action": "prescriber"},
+      "CC": {"summary": "Two *5 copies: ~17x simvastatin myopathy risk at high dose - important if ever prescribed", "effect": "notable", "action": "prescriber"}
     },
     "citations": [{"label": "SEARCH 2008, PMID 18650507", "url": "https://pubmed.ncbi.nlm.nih.gov/18650507/"}]
   },
@@ -102,8 +102,8 @@
     "stakes": "moderate",
     "genotypes": {
       "CC": {"summary": "No *4 allele detected (note: full CYP2D6 status needs gene-copy testing arrays cannot do)", "effect": "typical"},
-      "CT": {"summary": "One *4 no-function copy - intermediate metabolism likely", "effect": "notable"},
-      "TT": {"summary": "Likely CYP2D6 poor metabolizer: codeine won't work well; several drug doses need review", "effect": "notable"}
+      "CT": {"summary": "One *4 no-function copy - intermediate metabolism likely", "effect": "notable", "action": "prescriber"},
+      "TT": {"summary": "Likely CYP2D6 poor metabolizer: codeine won't work well; several drug doses need review", "effect": "notable", "action": "prescriber"}
     },
     "citations": [{"label": "PharmGKB CYP2D6", "url": "https://www.pharmgkb.org/gene/PA128"}]
   },
@@ -114,8 +114,8 @@
     "stakes": "moderate",
     "genotypes": {
       "TT": {"summary": "Typical TPMT activity", "effect": "typical"},
-      "CT": {"summary": "One reduced-activity copy: thiopurine doses (azathioprine etc.) usually lowered", "effect": "notable"},
-      "CC": {"summary": "Low TPMT activity: standard thiopurine doses can be dangerous - critical if ever prescribed", "effect": "notable"}
+      "CT": {"summary": "One reduced-activity copy: thiopurine doses (azathioprine etc.) usually lowered", "effect": "notable", "action": "prescriber"},
+      "CC": {"summary": "Low TPMT activity: standard thiopurine doses can be dangerous - critical if ever prescribed", "effect": "notable", "action": "prescriber"}
     },
     "citations": [{"label": "Tai 1996, PMID 8644731", "url": "https://pubmed.ncbi.nlm.nih.gov/8644731/"}]
   },
@@ -126,8 +126,8 @@
     "stakes": "moderate",
     "genotypes": {
       "CC": {"summary": "No *2A allele - typical DPD enzyme from this variant", "effect": "typical"},
-      "CT": {"summary": "One no-function copy: severe fluoropyrimidine toxicity risk - dose reduction guideline exists", "effect": "notable"},
-      "TT": {"summary": "DPD deficiency: standard 5-FU/capecitabine doses are dangerous", "effect": "notable"}
+      "CT": {"summary": "One no-function copy: severe fluoropyrimidine toxicity risk - dose reduction guideline exists", "effect": "notable", "action": "prescriber"},
+      "TT": {"summary": "DPD deficiency: standard 5-FU/capecitabine doses are dangerous", "effect": "notable", "action": "prescriber"}
     },
     "citations": [{"label": "CPIC 2018, PMID 29152729", "url": "https://pubmed.ncbi.nlm.nih.gov/29152729/"}]
   },
@@ -138,8 +138,8 @@
     "stakes": "moderate",
     "genotypes": {
       "TT": {"summary": "No HLA-B*57:01 tag - abacavir hypersensitivity unlikely", "effect": "typical"},
-      "GT": {"summary": "Likely HLA-B*57:01 carrier: abacavir (HIV drug) contraindicated without confirmation", "effect": "notable"},
-      "GG": {"summary": "Likely HLA-B*57:01: abacavir contraindicated; also associated with slower HIV progression", "effect": "notable"}
+      "GT": {"summary": "Likely HLA-B*57:01 carrier: abacavir (HIV drug) contraindicated without confirmation", "effect": "notable", "action": "prescriber"},
+      "GG": {"summary": "Likely HLA-B*57:01: abacavir contraindicated; also associated with slower HIV progression", "effect": "notable", "action": "prescriber"}
     },
     "citations": [{"label": "Mallal 2008, PMID 18256392", "url": "https://pubmed.ncbi.nlm.nih.gov/18256392/"}]
   }
