@@ -52,6 +52,19 @@ CLINVAR_TSV = "\t".join([
                "3", "300", "300", "G", "A", "-",
                "no assertion criteria provided", "1", "-", "-", "-",
                "3", "12", "300", "G", "A", "-", "-", "-", "-", "-", "-"]),
+    # pathogenic, single submitter only (1 star) -> dropped: one unreviewed assertion
+    # stacked on a ~40% array false-positive rate is not a claim worth rendering
+    "\t".join(["5", "single nucleotide variant", "n5", "CFTR", "Pathogenic", "1", "-",
+               "113993960", "-", "-", "-", "Cystic fibrosis", "-", "-", "GRCh37", "-",
+               "7", "117199646", "117199646", "C", "T", "-",
+               "criteria provided, single submitter", "1", "-", "-", "-",
+               "3", "13", "117199646", "C", "T", "-", "-", "-", "-", "-", "-"]),
+    # pathogenic, expert panel (3 star) -> kept, maps to the strongest evidence tier
+    "\t".join(["6", "single nucleotide variant", "n6", "LDLR", "Pathogenic", "1", "-",
+               "121908025", "-", "-", "-", "Familial hypercholesterolemia", "-", "-",
+               "GRCh37", "-", "19", "11216269", "11216269", "G", "A", "-",
+               "reviewed by expert panel", "8", "-", "-", "-",
+               "3", "14", "11216269", "G", "A", "-", "-", "-", "-", "-", "-"]),
 ])
 
 PGX_ANN = "\t".join([
@@ -93,6 +106,7 @@ GENOME_CSV = """\
 RSID,CHROMOSOME,POSITION,RESULT
 "rs334","11","5248232","AT"
 "rs4244285","10","96541616","AG"
+"rs121908025","19","11216269","AA"
 "rs999999","1","1","CC"
 """
 
@@ -119,9 +133,25 @@ class TestLoaders(unittest.TestCase):
     def test_clinvar_filtering(self):
         tmp = tempfile.mkdtemp()
         db, n_clinvar, _ = build_db(tmp)
-        self.assertEqual(n_clinvar, 1)
-        rows = sqlite3.connect(db).execute("SELECT rsid, gene, alt, condition FROM clinvar").fetchall()
-        self.assertEqual(rows, [("rs334", "HBB", "A", "Sickle cell disease")])
+        self.assertEqual(n_clinvar, 2)
+        rows = sqlite3.connect(db).execute(
+            "SELECT rsid, gene, alt, condition FROM clinvar ORDER BY rsid").fetchall()
+        self.assertEqual(rows, [
+            ("rs121908025", "LDLR", "A", "Familial hypercholesterolemia"),
+            ("rs334", "HBB", "A", "Sickle cell disease"),
+        ])
+
+    def test_clinvar_drops_single_submitter_assertions(self):
+        """1-star assertions are excluded at index build, not labelled at render.
+
+        A lone unreviewed submitter combined with a ~40% array false-positive rate
+        produces a card no lay reader can weigh; filtering beats labelling here.
+        """
+        tmp = tempfile.mkdtemp()
+        db, _, _ = build_db(tmp)
+        rows = sqlite3.connect(db).execute(
+            "SELECT rsid FROM clinvar WHERE rsid = 'rs113993960'").fetchall()
+        self.assertEqual(rows, [])
 
     def test_pgx_keeps_high_level_only(self):
         tmp = tempfile.mkdtemp()
@@ -182,18 +212,47 @@ class TestDeepAnalysis(unittest.TestCase):
         self.assertNotIn("deep_health", r["findings"])
         self.assertIn("deep-health", r["gated_available"])
 
-    def test_deep_health_with_consent_flags_alt_carrier(self):
-        tmp = tempfile.mkdtemp()
+    def _deep_hits(self, tmp):
         db, _, _ = build_db(tmp)
         genome = self.make_genome(tmp)
         markers = os.path.join(tmp, "empty_markers")
         os.mkdir(markers)
         r = analyze_genome(genome, markers, gated_topics={"deep-health"}, deep_db=db)
-        hits = r["findings"]["deep_health"]
-        self.assertEqual(len(hits), 1)
-        self.assertEqual(hits[0]["rsid"], "rs334")
-        self.assertIn("Sickle cell disease", hits[0]["summary"])
-        self.assertEqual(hits[0]["genotype"], "AT")
+        return {h["rsid"]: h for h in r["findings"]["deep_health"]}
+
+    def test_deep_health_with_consent_matches_alt_allele(self):
+        hits = self._deep_hits(tempfile.mkdtemp())
+        self.assertEqual(set(hits), {"rs334", "rs121908025"})
+        self.assertIn("Sickle cell disease", hits["rs334"]["summary"])
+        self.assertEqual(hits["rs334"]["genotype"], "AT")
+
+    def test_one_copy_is_not_reported_as_having_the_condition(self):
+        """A heterozygous ClinVar hit must not read as a diagnosis.
+
+        For a recessive condition one copy means carrier; for a dominant one it can
+        be the finding itself. ClinVar's variant_summary gives no inheritance mode,
+        so the report states the count and refuses to infer which case applies.
+        """
+        hit = self._deep_hits(tempfile.mkdtemp())["rs334"]
+        self.assertEqual(hit["zygosity"], "one copy")
+        self.assertIn("One copy", hit["summary"])
+        self.assertIn("carrier", hit["summary"].lower())
+        self.assertNotIn("you have", hit["summary"].lower())
+
+    def test_two_copies_reported_as_such(self):
+        hit = self._deep_hits(tempfile.mkdtemp())["rs121908025"]
+        self.assertEqual(hit["zygosity"], "two copies")
+        self.assertIn("Two copies", hit["summary"])
+
+    def test_review_status_maps_to_evidence_tier(self):
+        """The star rating is indexed at build time; it must reach the finding."""
+        hits = self._deep_hits(tempfile.mkdtemp())
+        self.assertEqual(hits["rs121908025"]["evidence"], "established")  # expert panel
+        self.assertEqual(hits["rs334"]["evidence"], "suggestive")         # multi-submitter
+
+    def test_array_false_positive_caveat_survives(self):
+        hit = self._deep_hits(tempfile.mkdtemp())["rs334"]
+        self.assertIn("confirmation", hit["summary"].lower())
 
     def test_partial_or_empty_deep_db_is_skipped_gracefully(self):
         """A half-built deep.sqlite (e.g. download in progress) must not crash analysis."""

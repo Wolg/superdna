@@ -1,4 +1,5 @@
 """Tests for scripts/analyze.py — curated-marker interpretation with consent gating."""
+import glob
 import json
 import os
 import sys
@@ -93,6 +94,34 @@ class TestAnalyze(unittest.TestCase):
         self.assertEqual(lactose["genotype"], "TT")
         self.assertEqual(lactose["summary"], "Likely lactose tolerant")
         self.assertEqual(lactose["citations"][0]["label"], "PMID 11788828")
+
+    def test_action_absent_on_a_typical_result(self):
+        """A next-step prompt on a reassuring result is how a flag becomes noise."""
+        r = analyze_genome(self.genome, self.markers_dir)
+        lactose = [f for f in r["findings"]["nutrition"] if f["rsid"] == "rs4988235"][0]
+        self.assertEqual(lactose["effect"], "typical")
+        self.assertIsNone(lactose["action"])
+
+    def test_action_reaches_the_finding(self):
+        markers = json.loads(json.dumps(MARKERS))
+        markers["nutrition"][0]["genotypes"]["TT"] = {
+            "summary": "x", "effect": "notable", "action": "prescriber"}
+        with open(os.path.join(self.markers_dir, "nutrition.json"), "w") as f:
+            json.dump(markers["nutrition"], f)
+        r = analyze_genome(self.genome, self.markers_dir)
+        lactose = [f for f in r["findings"]["nutrition"] if f["rsid"] == "rs4988235"][0]
+        self.assertEqual(lactose["action"], "prescriber")
+
+    def test_curated_markers_never_flag_a_typical_genotype(self):
+        """Invariant over the shipped corpus, not the fixture."""
+        real = os.path.join(os.path.dirname(__file__), "..", "data", "markers")
+        for path in glob.glob(os.path.join(real, "*.json")):
+            for marker in json.load(open(path, encoding="utf-8")):
+                for gt, entry in marker["genotypes"].items():
+                    if entry.get("action"):
+                        self.assertIn(entry["action"], {"prescriber", "counselor", "planning"})
+                        self.assertNotEqual(entry["effect"], "typical",
+                                            f"{marker.get('rsid')} {gt}")
 
     def test_marker_not_on_chip_reported_not_covered(self):
         r = analyze_genome(self.genome, self.markers_dir)

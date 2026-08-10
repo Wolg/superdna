@@ -11,11 +11,13 @@
       },
       "AT": {
         "summary": "Sickle cell trait (carrier): mostly benign; caution at extreme altitude/exertion; relevant for family planning",
-        "effect": "carrier"
+        "effect": "carrier",
+        "action": "planning"
       },
       "AA": {
         "summary": "Two HbS copies suggest sickle cell disease - array result must be clinically confirmed",
-        "effect": "notable"
+        "effect": "notable",
+        "action": "counselor"
       }
     },
     "citations": [
@@ -37,11 +39,13 @@
       },
       "DI": {
         "summary": "deltaF508 carrier: relevant for family planning if partner is also a carrier",
-        "effect": "carrier"
+        "effect": "carrier",
+        "action": "planning"
       },
       "DD": {
         "summary": "Two deltaF508 deletions - must be clinically confirmed",
-        "effect": "notable"
+        "effect": "notable",
+        "action": "counselor"
       }
     },
     "citations": [
@@ -63,11 +67,13 @@
       },
       "DI": {
         "summary": "35delG carrier (~1 in 50 Europeans): relevant for family planning if partner is also a carrier",
-        "effect": "carrier"
+        "effect": "carrier",
+        "action": "planning"
       },
       "DD": {
         "summary": "Two 35delG copies - must be clinically confirmed",
-        "effect": "notable"
+        "effect": "notable",
+        "action": "counselor"
       },
       "GG": {
         "summary": "No 35delG deletion detected",

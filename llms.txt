@@ -26,7 +26,7 @@ Everything is Python 3 standard library. There are no runtime dependencies and n
 
 ## Data
 
-- [data/markers](https://github.com/Wolg/superdna/tree/main/data/markers): the curated core, one JSON file per category. Each marker records its rsID, gene, plus-strand genotype table, an evidence-honesty label, a stakes level, and at least one citation. Contributing a marker means editing one of these files.
+- [data/markers](https://github.com/Wolg/superdna/tree/main/data/markers): the curated core, one JSON file per category. Each marker records its rsID, gene, plus-strand genotype table, a stakes level, and at least one citation; genotypes that imply a real next step also carry an `action` value, and thin evidence is declared in the trait name. Contributing a marker means editing one of these files.
 - [data/sample_genome.csv](https://github.com/Wolg/superdna/blob/main/data/sample_genome.csv): a synthetic genome for testing. No real person's data is in this repository.
 
 ## Optional

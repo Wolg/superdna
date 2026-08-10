@@ -95,8 +95,23 @@ them — no invented genotypes, no diagnoses):
 ```
 
 Tone: warm, precise, honest about uncertainty. Weak-evidence categories
-(psychology, some fitness) must be framed as such. Mention actionable items
-(pharmacogenomics) without alarmism. Reference actual genotypes the user can verify.
+(psychology, xenobiotic metabolism, some fitness) must be framed as such.
+Reference actual genotypes the user can verify.
+
+Three hard rules — the first two are where a generated sentence does real damage:
+
+- **Findings with an `action` field are not yours to narrate.** The report already
+  renders one fixed sentence per action value. Do not restate, expand on, or soften
+  them. Naming the drug a finding pertains to is fine and often unavoidable — what you
+  must never do is state or imply a **dose, a substitution, or a course of action**
+  ("usually means a lower dose", "ask about an alternative", "take a B-complex").
+  Describe what was found; the next step is the template's to say, not yours.
+- **Never combine markers into a composite risk claim.** Synthesis across ancestry
+  and traits is the best thing in the report; synthesis across risk loci is not
+  supported by the evidence at any of these effect sizes. No "your cardiovascular
+  picture", no stacking 9p21 with TCF7L2 with Factor V Leiden, no risk multipliers.
+- **Deep-mode ClinVar hits state a copy count, not a diagnosis.** One copy is not
+  "you have" the condition. Leave those cards to speak for themselves.
 
 ### 5. Generate and open the report
 

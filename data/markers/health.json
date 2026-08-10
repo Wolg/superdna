@@ -11,11 +11,13 @@
       },
       "CT": {
         "summary": "Factor V Leiden carrier: ~5-7x venous clot risk - relevant for surgery, long flights, estrogen therapy",
-        "effect": "notable"
+        "effect": "notable",
+        "action": "prescriber"
       },
       "TT": {
         "summary": "Two Leiden copies: substantially elevated clot risk - worth discussing with a doctor",
-        "effect": "notable"
+        "effect": "notable",
+        "action": "prescriber"
       }
     },
     "citations": [
@@ -37,11 +39,13 @@
       },
       "AG": {
         "summary": "Carrier: ~2-3x venous clot risk",
-        "effect": "notable"
+        "effect": "notable",
+        "action": "prescriber"
       },
       "AA": {
         "summary": "Two copies: elevated clot risk - worth discussing with a doctor",
-        "effect": "notable"
+        "effect": "notable",
+        "action": "prescriber"
       }
     },
     "citations": [
@@ -67,7 +71,8 @@
       },
       "AA": {
         "summary": "Two C282Y copies: hemochromatosis risk (incomplete penetrance) - a ferritin blood test settles it",
-        "effect": "notable"
+        "effect": "notable",
+        "action": "counselor"
       }
     },
     "citations": [

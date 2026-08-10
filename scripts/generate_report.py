@@ -6,6 +6,10 @@ import time
 
 _TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "template", "report_template.html")
 
+# Stamped into the report's provenance block so a page can be traced to the code
+# that produced it.
+VERSION = "1.1.0-dev"
+
 
 def _js_json(obj):
     """JSON safe to embed inside a <script> block."""
@@ -18,6 +22,7 @@ def generate_report(results, narrative, out_path, template_path=_TEMPLATE):
     html = html.replace("/*__RESULTS_JSON__*/null", _js_json(results))
     html = html.replace("/*__NARRATIVE_JSON__*/null", _js_json(narrative or {}))
     html = html.replace("__GENERATED__", time.strftime("%B %d, %Y"))
+    html = html.replace("__VERSION__", VERSION)
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(html)
     return out_path

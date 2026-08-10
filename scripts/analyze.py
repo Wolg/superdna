@@ -11,6 +11,36 @@ import os
 
 COMPLEMENT = str.maketrans("ACGT", "TGCA")
 
+# ClinVar review status -> evidence tier. setup_deep.py already excludes anything
+# below two stars at index build, so only these reach a finding.
+_REVIEW_TIER = {
+    "practice guideline": "established",
+    "reviewed by expert panel": "established",
+    "criteria provided, multiple submitters, no conflicts": "suggestive",
+}
+
+
+def _zygosity(genotype, alt):
+    """Copy count for a ClinVar alt allele, plus the sentence that explains it.
+
+    ClinVar's variant_summary carries no inheritance mode, so one copy cannot be
+    resolved to "carrier" or "affected" here: for a recessive condition it means
+    carrier, for a dominant one it can be the finding itself. State the count and
+    say plainly that which case applies needs a professional to determine.
+    """
+    copies = genotype.count(alt)
+    if len(genotype) == 1:
+        return "one copy (hemizygous)", (
+            "One copy, on a chromosome you carry a single copy of.")
+    if copies >= 2:
+        return "two copies", (
+            "Two copies detected. For a recessive condition that is the affected "
+            "genotype; confirm before drawing any conclusion.")
+    return "one copy", (
+        "One copy detected. For a recessive condition one copy means carrier, not "
+        "affected; for a dominant one it can be the finding itself. Which applies "
+        "here needs a clinician or genetic counsellor to determine.")
+
 
 def _interp_for(marker, genotype):
     """Direct genotype lookup, then strand-complement fallback.
@@ -78,6 +108,7 @@ def analyze_genome(genome, markers_dir, gated_topics=frozenset(), deep_db=None,
                 "genotype": genotype,
                 "summary": interp["summary"] if interp else "Genotype not in curated table",
                 "effect": interp["effect"] if interp else "uninterpreted",
+                "action": interp.get("action") if interp else None,
                 "citations": marker.get("citations", []),
             }
             findings.setdefault(category, []).append(finding)
@@ -134,11 +165,12 @@ def _deep_annotate(genome, deep_db, gated_topics, findings, gated_available,
     if "deep-health" not in gated_topics:
         gated_available.add("deep-health")
     else:
-        for rsid, gene, condition, significance, alt in conn.execute(
-                "SELECT rsid, gene, condition, significance, alt FROM clinvar"):
+        for rsid, gene, condition, significance, review, alt in conn.execute(
+                "SELECT rsid, gene, condition, significance, review, alt FROM clinvar"):
             genotype = genome.genotype(rsid)
             if not genotype or not alt or alt not in genotype:
                 continue
+            zygosity, zyg_note = _zygosity(genotype, alt)
             findings.setdefault("deep_health", []).append({
                 "rsid": rsid,
                 "chrom": genome.chromosome(rsid),
@@ -147,8 +179,11 @@ def _deep_annotate(genome, deep_db, gated_topics, findings, gated_available,
                 "trait": f"{gene}: ClinVar {significance.lower()}",
                 "stakes": "high",
                 "genotype": genotype,
-                "summary": f"{condition}. Array result — up to ~40% of rare-variant array calls "
-                           "are false positives; clinical confirmation required before any conclusion.",
+                "zygosity": zygosity,
+                "evidence": _REVIEW_TIER.get(review, "suggestive"),
+                "summary": f"{condition}. {zyg_note} Up to ~40% of rare-variant array calls "
+                           "are false positives; clinical confirmation is required before "
+                           "any conclusion.",
                 "effect": "notable",
                 "citations": [{"label": f"ClinVar {rsid}",
                                "url": f"https://www.ncbi.nlm.nih.gov/clinvar/?term={rsid}"}],
