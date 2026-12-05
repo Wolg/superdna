@@ -95,6 +95,8 @@
   }
   .subline { color: var(--muted); font-size: 15px; }
   .subline .mono { font-family: var(--mono); font-size: 13px; }
+  .rules-note { font-size: 13px; color: var(--muted); margin: 10px 0 0; max-width: 64ch; }
+  .rules-note[hidden] { display: none; }
   .intro {
     font-family: var(--serif); font-size: 19px; line-height: 1.65;
     margin-top: 28px; max-width: 62ch;
@@ -285,6 +287,9 @@
     <span class="mono" id="meta-line"></span>
   </div>
   <p class="intro" id="intro"></p>
+  <p class="rules-note" id="rules-note" hidden>The summaries on this page were written by
+    fixed rules from your findings, not by a person or an AI. Each finding's own text comes
+    from the curated marker set.</p>
 </header>
 
 <!-- Written for a clinician who has been handed this page, not as a legal shield.
@@ -419,6 +424,7 @@ window.NARRATIVE = /*__NARRATIVE_JSON__*/null;
   $("prov-assay").textContent =
     `Consumer genotyping array · ${nCalled.toLocaleString("en-US")} positions called` +
     (nNo ? ` · ${nNo.toLocaleString("en-US")} no-calls` : "");
+  if ((N.generated_by_rules || []).length) $("rules-note").hidden = false;
   $("intro").textContent = N.intro ||
     "A locally-computed reading of your raw genotype file: where your lineages came from, " +
     "what your common variants suggest, and exactly how confident each claim is.";

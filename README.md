@@ -54,7 +54,10 @@ and opens your report.
 ### CLI only, without Claude
 
 Nothing here needs Claude, an account, or an API key. The report you get is the same one,
-minus the personalized narrative passages.
+except that the opening paragraph and the short summary at the top of each section are
+written by fixed rules from your findings instead of by Claude. They count and name what
+stands out ("Of 10 markers read here, 2 stand out: lactose tolerance and vitamin D
+levels") without interpreting it, and the report says that they were generated.
 
 ```bash
 git clone https://github.com/Wolg/superdna && cd superdna

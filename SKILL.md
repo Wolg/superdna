@@ -94,6 +94,11 @@ them — no invented genotypes, no diagnoses):
 }
 ```
 
+Every field is optional. Any slot you leave empty, including a category you skip, is
+filled by a fixed rule-based summary (`scripts/summaries.py`) that counts and names the
+notable findings, and the report discloses that. Write the slots where you can add real
+synthesis rather than restating counts.
+
 Tone: warm, precise, honest about uncertainty. Weak-evidence categories
 (psychology, xenobiotic metabolism, some fitness) must be framed as such.
 Reference actual genotypes the user can verify.
