@@ -1,0 +1,566 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>superdna sheet</title>
+<style>
+/* Structure shared by every skin. A skin's stylesheet, injected below, sets the
+   variables and adds its own furniture; it never has to restate the layout. */
+:root {
+  --bg: #121317; --panel: #1a1c21; --edge: #2f3239; --fg: #cfc4ab; --hi: #f0e7d2;
+  --dim: #8a8272; --accent: #c9a961; --warn: #d9a441;
+  --font: Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--font); }
+.wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; position: relative; }
+header { padding: 0 0 20px; }
+h1 { font-size: 16px; margin: 0 0 8px; font-weight: 400; color: var(--accent); }
+.sub { color: var(--dim); font: 12.5px/1.6 var(--mono); }
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+nav button {
+  font: inherit; font-size: 13px; color: var(--dim); background: none; cursor: pointer;
+  border: 1px solid transparent; padding: 7px 12px;
+}
+nav button:hover { color: var(--fg); }
+nav button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { margin: 22px 0 0; min-height: 340px; }
+section[hidden] { display: none; }
+h2 { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; font-weight: 400; }
+.note { color: var(--dim); font-size: 13.5px; margin: 0 0 22px; max-width: 74ch; }
+
+/* ── emblem ── */
+.emblem { border: 1px solid var(--edge); background: var(--panel); padding: 16px 20px; margin: 0 0 24px; }
+.emblem-heading { font: 11.5px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+.emblem-name { font-size: 19px; color: var(--hi); margin: 2px 0 4px; }
+.emblem p { margin: 0; color: var(--dim); font-size: 13px; }
+
+/* ── stats ── */
+.group { margin: 0 0 24px; }
+.group h3 { font-size: 11.5px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--dim); font-weight: 400; margin: 0 0 8px; border-bottom: 1px solid var(--edge); padding-bottom: 6px; }
+.stat { border-bottom: 1px solid var(--edge); }
+.stat summary { display: flex; align-items: center; gap: 14px; cursor: pointer; padding: 9px 4px; list-style: none; }
+.stat summary::-webkit-details-marker { display: none; }
+.stat summary:focus-visible { outline: 1px solid var(--accent); }
+.stat-name { flex: 0 0 9.5em; color: var(--hi); }
+.meter { flex: 1 1 auto; min-width: 90px; }
+.meter-track { height: 4px; background: var(--edge); position: relative; }
+.meter-track i { position: absolute; inset: 0 auto 0 0; background: var(--accent); display: block; }
+.meter-segments { display: flex; gap: 3px; flex: 0 0 auto; }
+.meter-segments i { width: 13px; height: 15px; background: var(--edge); display: block; }
+.meter-segments i.on { background: var(--accent); }
+.meter-box { flex: 0 0 auto; min-width: 0; }
+.stat-val { flex: 0 0 3.2em; text-align: right; color: var(--hi); font: 14px var(--mono); }
+.stat-mod { flex: 0 0 2.6em; text-align: center; color: var(--accent); font: 13px var(--mono); }
+.tag { flex: 0 0 17em; text-align: right; white-space: nowrap; font: 11.5px var(--mono); color: var(--dim); margin-left: auto; }
+.tag.rolled { color: var(--warn); }
+.receipts { padding: 4px 0 16px 12px; font-size: 13px; color: var(--dim); }
+.receipts table { border-collapse: collapse; width: 100%; font: 12.5px var(--mono); }
+.receipts td { padding: 2px 12px 2px 0; color: var(--dim); vertical-align: top; }
+.receipts td.g { color: var(--fg); }
+.receipts td.d { text-align: right; width: 3.5em; }
+.receipts td.up { color: var(--accent); }
+.receipts td.down { color: var(--warn); }
+.feeds { font: 11.5px var(--mono); margin: 0 0 6px; }
+.legend { color: var(--dim); font-size: 13px; max-width: 74ch; }
+.legend b { color: var(--fg); font-weight: 400; }
+
+/* ── perks & data ── */
+.perk { border-left: 2px solid var(--accent); padding: 8px 0 8px 14px; margin: 0 0 14px; }
+.perk h4 { font-size: 15px; margin: 0; color: var(--hi); font-weight: 400; }
+.perk .locus { color: var(--dim); font: 11.5px var(--mono); }
+.perk p { margin: 5px 0 0; max-width: 78ch; }
+.perk-cat { font-size: 11.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); font-weight: 400; margin: 26px 0 12px; }
+.weak { color: var(--warn); letter-spacing: 0.04em; }
+table.data { border-collapse: collapse; width: 100%; font: 12.5px var(--mono); }
+table.data th { text-align: left; color: var(--dim); font-weight: 400; border-bottom: 1px solid var(--edge); padding: 5px 12px 5px 0; }
+table.data td { padding: 3px 12px 3px 0; border-bottom: 1px solid var(--edge); color: var(--dim); }
+table.data td.g { color: var(--hi); }
+table.data td.t { color: var(--fg); }
+.scroll { overflow-x: auto; }
+
+/* ── med ── deliberately plain in every skin: the game stops here. */
+.cover { border: 1px solid var(--warn); background: var(--panel); padding: 24px; text-align: center; }
+.cover h3 { margin: 0 0 10px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--warn); font-weight: 400; }
+.cover p { color: var(--dim); margin: 0 0 6px; }
+.cover button { font: inherit; margin-top: 16px; padding: 9px 22px; cursor: pointer; color: var(--bg); background: var(--warn); border: 0; }
+.cover button:focus-visible { outline: 2px solid var(--hi); outline-offset: 2px; }
+.card { border: 1px solid var(--edge); padding: 14px 16px; margin: 0 0 10px; }
+.card-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.card h3 { font-size: 15px; margin: 0; color: var(--hi); font-weight: 400; }
+.genotype { color: var(--hi); font: 13px var(--mono); }
+.locus { color: var(--dim); font: 11.5px var(--mono); }
+.card p { margin: 7px 0 0; max-width: 78ch; }
+.action { color: var(--warn); border-left: 2px solid var(--warn); padding-left: 12px; }
+.card-foot { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 14px; font: 11.5px var(--mono); color: var(--dim); }
+.card-foot a { color: var(--dim); }
+.chip.notable { color: var(--hi); }
+.chip.carrier { color: var(--warn); }
+.withheld { border: 1px dashed var(--dim); padding: 14px 16px; margin: 18px 0 0; color: var(--dim); }
+.med-group { margin: 0 0 28px; }
+
+/* ── origin ── */
+.line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.node { border: 1px solid var(--edge); padding: 4px 11px; color: var(--dim); font: 12.5px var(--mono); }
+.node.leaf { border-color: var(--accent); color: var(--hi); }
+.sep { color: var(--edge); }
+.conf { color: var(--dim); font: 11.5px var(--mono); }
+.story { max-width: 78ch; }
+.evidence { color: var(--dim); font-size: 13px; max-width: 78ch; }
+.admix-bar { display: flex; height: 22px; border: 1px solid var(--edge); margin: 14px 0 9px; }
+.admix-labels { display: flex; flex-wrap: wrap; gap: 18px; font: 12.5px var(--mono); color: var(--dim); }
+.admix-labels i { display: inline-block; width: 9px; height: 9px; margin-right: 7px; }
+
+footer { margin: 34px 0 0; border-top: 1px solid var(--edge); padding: 18px 0 0; color: var(--dim); font-size: 12.5px; }
+footer h2 { color: var(--dim); }
+footer strong { color: var(--warn); }
+footer dt { color: var(--dim); float: left; width: 9em; clear: left; }
+footer dd { margin: 0 0 3px 9em; }
+footer p { max-width: 84ch; }
+a { color: var(--accent); }
+
+@media (max-width: 620px) {
+  .stat summary { flex-wrap: wrap; }
+  .stat-name { flex-basis: 100%; }
+  .tag { margin-left: 0; flex-basis: auto; text-align: left; }
+}
+</style>
+<style id="skin-css">
+/*__SKIN_CSS__*/
+</style>
+
+<div class="wrap">
+
+<header>
+  <h1 id="sheet-title">superdna</h1>
+  <div class="sub" id="sub-meta"></div>
+  <div class="sub">compiled __GENERATED__ &middot; build __VERSION__ &middot; computed locally, no network</div>
+</header>
+
+<nav id="tabs" role="tablist" aria-label="Sheet sections">
+  <button role="tab" id="tab-btn-stats" aria-controls="tab-stats" aria-selected="true">Stats</button>
+  <button role="tab" id="tab-btn-perks" aria-controls="tab-perks" aria-selected="false">Perks</button>
+  <button role="tab" id="tab-btn-data" aria-controls="tab-data" aria-selected="false">Data</button>
+  <button role="tab" id="tab-btn-med" aria-controls="tab-med" aria-selected="false">Med</button>
+  <button role="tab" id="tab-btn-origin" aria-controls="tab-origin" aria-selected="false">Origin</button>
+</nav>
+
+<main>
+  <section id="tab-stats" role="tabpanel" aria-labelledby="tab-btn-stats" tabindex="0">
+    <div id="emblem-root"></div>
+    <h2 id="stats-heading">Stats</h2>
+    <p class="note" id="stats-note"></p>
+    <div id="stats-root"></div>
+    <p class="legend" id="stats-legend"></p>
+  </section>
+
+  <section id="tab-perks" role="tabpanel" aria-labelledby="tab-btn-perks" tabindex="0" hidden>
+    <h2 id="perks-heading">Perks</h2>
+    <p class="note">Every marker in your low-stakes categories that came back notable rather than
+      typical. "Notable" means your genotype is uncommon or consequential, not that it is good.</p>
+    <div id="perks-root"></div>
+  </section>
+
+  <section id="tab-data" role="tabpanel" aria-labelledby="tab-btn-data" tabindex="0" hidden>
+    <h2 id="data-heading">Genotypes</h2>
+    <p class="note">Every low-stakes marker called on your chip. <span id="data-count"></span></p>
+    <div class="scroll"><table class="data" id="data-root"></table></div>
+    <p class="note" style="margin-top:20px" id="data-notcovered"></p>
+  </section>
+
+  <section id="tab-med" role="tabpanel" aria-labelledby="tab-btn-med" tabindex="0" hidden>
+    <h2>Medical record</h2>
+    <div id="med-cover"></div>
+    <div id="med-root" hidden tabindex="-1"></div>
+  </section>
+
+  <section id="tab-origin" role="tabpanel" aria-labelledby="tab-btn-origin" tabindex="0" hidden>
+    <h2 id="origin-heading">Lineage</h2>
+    <p class="note">Your paternal line assigned by walking a Y-chromosome haplogroup tree, and
+      your ancestry composition at continental scale. Reported as measured: nothing on this
+      sheet is assigned from it, and no race, house or faction is read into it.</p>
+    <div id="y-hap"></div>
+    <div id="mt-hap"></div>
+    <div id="admixture"></div>
+    <p class="note" id="admix-note" style="margin-top:16px"></p>
+  </section>
+</main>
+
+<footer>
+  <h2>Provenance</h2>
+  <dl>
+    <div><dt>Produced by</dt><dd>superdna __VERSION__, run locally on __GENERATED__</dd></div>
+    <div><dt>Source</dt><dd id="prov-source"></dd></div>
+    <div><dt>Assay</dt><dd id="prov-assay"></dd></div>
+    <div><dt>Status</dt><dd><strong>Not a clinical laboratory result.</strong> No CLIA-certified
+      or otherwise accredited testing was performed, and no sample was re-drawn or verified.</dd></div>
+  </dl>
+  <p>Genotyping arrays interrogate a preselected subset of positions. They do not detect
+    copy-number variation, repeat expansions, or most insertions and deletions, and their positive
+    predictive value for rare variants is poor — a negative call in that class is far more
+    trustworthy than a positive one. The scores on this page are a game device and carry no
+    clinical meaning whatsoever. Nothing here is medical advice, and any concerning finding must be
+    confirmed with a clinical-grade test.</p>
+</footer>
+
+</div>
+
+<script>
+window.RESULTS = /*__RESULTS_JSON__*/null;
+window.NARRATIVE = /*__NARRATIVE_JSON__*/null;
+window.STATS = /*__STATS_JSON__*/null;
+
+(function () {
+  "use strict";
+  const R = window.RESULTS || {};
+  const S = window.STATS || {};
+  const SKIN = S.skin || {};
+  const WORDS = SKIN.words || {};
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g,
+    (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+  const safeUrl = (u) => (/^https?:\/\//i.test(String(u || "")) ? String(u) : "");
+  const meta = R.meta || {};
+
+  // Categories shown as perks and genotypes. psychology appears here but never
+  // scores — the evidence is too weak to put a number on. Anything not on this list
+  // falls through to MED, so a category added later lands in the collapsed,
+  // un-gamified tab rather than in the game.
+  const OPEN_CATEGORIES = ["traits", "nutrition", "fitness", "sleep", "senses", "skin",
+    "pain", "immunity", "detox", "longevity", "hormones", "psychology"];
+  const WEAK_CATEGORIES = ["psychology"];
+  const CAT_LABEL = {
+    traits: "Traits", nutrition: "Nutrition", fitness: "Fitness", sleep: "Sleep",
+    senses: "Vision & hearing", skin: "Skin", pain: "Pain", immunity: "Immunity",
+    detox: "Xenobiotic metabolism", longevity: "Longevity", hormones: "Hormones",
+    psychology: "Mind", health: "Health", pharmacogenomics: "Medications",
+    carrier: "Carrier status", deep_health: "Deep health scan (ClinVar)",
+    deep_pgx: "Extended drug response",
+  };
+  // Split by stakes as well as category: a moderate-stakes marker filed under an open
+  // category (an MS or celiac HLA tag under immunity or nutrition) is a medical
+  // finding and goes behind the reveal with the rest. Only low-stakes findings are
+  // ever shown on the sheet, matching what sheets.py lets score.
+  // A position flagged anywhere (a deep-mode drug-response hit on a marker that is
+  // also a curated trait, say) is withheld from the open sheet everywhere.
+  const RAW_FINDINGS = R.findings || {};
+  const flagged = new Set();
+  Object.keys(RAW_FINDINGS).forEach((c) => (RAW_FINDINGS[c] || []).forEach((f) => {
+    if (f && f.rsid && ((f.stakes || "low") !== "low" || f.action)) flagged.add(f.rsid);
+  }));
+  const isLow = (f) => (f.stakes || "low") === "low" && !f.action && !flagged.has(f.rsid);
+  const findings = {}, medFindings = {};
+  Object.keys(RAW_FINDINGS).forEach((c) => {
+    const list = RAW_FINDINGS[c] || [];
+    if (OPEN_CATEGORIES.indexOf(c) < 0) { medFindings[c] = list; return; }
+    findings[c] = list.filter(isLow);
+    const rest = list.filter((f) => !isLow(f));
+    if (rest.length) medFindings[c] = rest;
+  });
+  const medCategories = Object.keys(medFindings);
+
+  /* ── skin words and header ── */
+  document.title = SKIN.title || "superdna sheet";
+  $("sheet-title").textContent = SKIN.title || "superdna sheet";
+  const tabWords = WORDS.tabs || {};
+  ["stats", "perks", "data", "med", "origin"].forEach((k) => {
+    if (tabWords[k]) $("tab-btn-" + k).textContent = tabWords[k];
+  });
+  if (WORDS.stats_heading) $("stats-heading").textContent = WORDS.stats_heading;
+  if (tabWords.perks) $("perks-heading").textContent = tabWords.perks;
+  if (WORDS.origin_heading) $("origin-heading").textContent = WORDS.origin_heading;
+  const nCalled = num(meta.called), nNo = num(meta.no_calls);
+  $("sub-meta").textContent =
+    `${String(meta.format || "unknown").toUpperCase()} · ${nCalled.toLocaleString("en-US")} positions` +
+    (nNo ? ` · ${nNo.toLocaleString("en-US")} no-calls` : "");
+  $("prov-source").textContent =
+    `${String(meta.format || "unknown").toUpperCase()} raw-data export, GRCh37 / build 37 coordinates`;
+  $("prov-assay").textContent =
+    `Consumer genotyping array · ${nCalled.toLocaleString("en-US")} positions called` +
+    (nNo ? ` · ${nNo.toLocaleString("en-US")} no-calls` : "");
+
+  /* ── tabs ── */
+  (function tabs() {
+    const buttons = Array.prototype.slice.call($("tabs").querySelectorAll("button"));
+    function select(btn) {
+      buttons.forEach((b) => {
+        const on = b === btn;
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        $(b.getAttribute("aria-controls")).hidden = !on;
+      });
+    }
+    buttons.forEach((b, i) => {
+      b.addEventListener("click", () => select(b));
+      b.addEventListener("keydown", (e) => {
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        const next = buttons[(i + d + buttons.length) % buttons.length];
+        select(next);
+        next.focus();
+      });
+    });
+  })();
+
+  /* ── emblem ── */
+  (function renderEmblem() {
+    const e = S.emblem;
+    if (!e) return;
+    const named = (e.stats || []).map((k) => ((S.stats || {})[k] || {}).label || k);
+    $("emblem-root").innerHTML = `<div class="emblem">
+      <div class="emblem-heading">${esc(SKIN.emblem_heading || "")}</div>
+      <div class="emblem-name">${esc(e.name)}</div>
+      <p>${esc(SKIN.emblem_blurb || "")} From: ${esc(named.join(", "))}.</p></div>`;
+  })();
+
+  /* ── stats ── */
+  (function renderStats() {
+    const stats = S.stats || {};
+    const receipts = S.receipts || {};
+    const scale = S.scale || { floor: 0, ceil: 10 };
+    const floor = num(scale.floor), ceil = num(scale.ceil);
+    const span = Math.max(1, ceil - floor);
+    const unit = SKIN.unit || "";
+    const statWord = WORDS.stat || "stat";
+    const keys = Object.keys(stats);
+    const nDerived = keys.filter((k) => stats[k].mode === "derived").length;
+    const nRolled = keys.length - nDerived;
+    $("stats-note").textContent =
+      `A game scoring device, not a measurement. ${nDerived} ${WORDS.stats || "stats"} are ` +
+      `computed from your low-stakes markers and ${nRolled} have no genetic basis at all, so ` +
+      `they are rolled and labelled as rolled. Which markers feed which ${statWord} is an ` +
+      `arbitrary convention chosen to make a game work. Health, drug-response, carrier and ` +
+      `ancestry markers are never scored.`;
+    $("stats-legend").innerHTML =
+      `<b>◆ derived</b> — computed from the markers listed under each ${esc(statWord)}. The ` +
+      `score is a displacement from the middle of the range, damped when few markers carry any ` +
+      `signal, so a thin result reads as thin rather than as a verdict.<br>` +
+      `<b>◇ rolled</b> — no marker supports this ${esc(statWord)}, so it is a stable roll ` +
+      `seeded from your results. The same file always rolls the same sheet. It encodes nothing.`;
+
+    function meter(value) {
+      const pct = Math.max(0, Math.min(100, (value - floor) / span * 100));
+      if (SKIN.meter === "segments" && span <= 20) {
+        return `<span class="meter meter-segments" aria-hidden="true">` +
+          Array.from({ length: span + 1 }, (_, i) =>
+            `<i class="${floor + i <= value ? "on" : ""}"></i>`).join("") + `</span>`;
+      }
+      if (SKIN.meter === "box") return `<span class="meter meter-box" aria-hidden="true"></span>`;
+      return `<span class="meter meter-track" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></span>`;
+    }
+
+    $("stats-root").innerHTML = (S.groups || []).map((group) => {
+      const rows = (group.stats || []).map((key) => {
+        const s = stats[key];
+        if (!s) return "";
+        const value = num(s.value);
+        const rolled = s.mode === "rolled";
+        const tag = rolled
+          ? '<span class="tag rolled">◇ rolled</span>'
+          : `<span class="tag">◆ ${num(s.markers)} markers · ${num(s.signal)} signal</span>`;
+        const mod = SKIN.modifier
+          ? `<span class="stat-mod">${Math.floor((value - 10) / 2) >= 0 ? "+" : "−"}${Math.abs(Math.floor((value - 10) / 2))}</span>`
+          : "";
+        const head = `<summary aria-label="${esc(s.label || key)}: ${value}${esc(unit)} of ${ceil}${esc(unit)}${rolled ? ", rolled" : ""}">
+            <span class="stat-name">${esc(s.label || key)}</span>
+            ${meter(value)}
+            <span class="stat-val">${value}${esc(unit)}</span>${mod}${tag}
+          </summary>`;
+        if (rolled) {
+          return `<details class="stat">${head}<div class="receipts">
+            No marker in your file supports this ${esc(statWord)}. The number above is a stable
+            roll seeded from your results, shown so the sheet is complete — not because anything
+            measured it.</div></details>`;
+        }
+        const body = (receipts[key] || []).map((r) => {
+          const called = r.genotype !== null && r.genotype !== undefined;
+          const d = num(r.delta);
+          const cls = d > 0 ? "up" : d < 0 ? "down" : "";
+          const delta = !called ? "n/a" : d > 0 ? `+${d}` : String(d);
+          return `<tr>
+            <td class="g">${esc(r.gene || r.rsid)}</td>
+            <td>${esc(r.trait || "")}</td>
+            <td>${esc(r.rsid)}</td>
+            <td class="g">${called ? esc(r.genotype) : "—"}</td>
+            <td class="d ${cls}">${esc(delta)}</td></tr>`;
+        }).join("");
+        return `<details class="stat">${head}<div class="receipts">
+          <div class="feeds">Fed by: ${esc((s.aptitudes || []).join("; "))}</div>
+          <table>${body}</table>
+          <div class="tag" style="margin-top:9px">“n/a” marks a marker your chip does not carry.
+          It shrinks the pool rather than counting as zero.</div></div></details>`;
+      }).join("");
+      const label = group.label ? `<h3>${esc(group.label)}</h3>` : "";
+      return `<div class="group">${label}${rows}</div>`;
+    }).join("");
+  })();
+
+  /* ── perks ── */
+  (function renderPerks() {
+    const html = OPEN_CATEGORIES.map((cat) => {
+      const list = (findings[cat] || []).filter((f) => f.effect === "notable");
+      if (!list.length) return "";
+      const weak = WEAK_CATEGORIES.indexOf(cat) >= 0
+        ? ' <span class="weak">weak evidence — read lightly</span>' : "";
+      return `<h3 class="perk-cat">${esc(CAT_LABEL[cat] || cat)}${weak}</h3>` +
+        list.map((f) => `<div class="perk">
+          <h4>${esc(f.trait)}</h4>
+          <span class="locus">${esc(f.gene)} · ${esc(f.rsid)} · <span class="genotype">${esc(f.genotype)}</span></span>
+          <p>${esc(f.summary)}</p></div>`).join("");
+    }).join("");
+    $("perks-root").innerHTML = html ||
+      '<p class="note">Nothing in your low-stakes categories came back notable. That is a common result.</p>';
+  })();
+
+  /* ── data ── */
+  (function renderData() {
+    let n = 0;
+    const rows = OPEN_CATEGORIES.map((cat) => (findings[cat] || []).map((f) => {
+      n++;
+      return `<tr>
+        <td>${esc(CAT_LABEL[cat] || cat)}</td>
+        <td class="t">${esc(f.trait)}</td>
+        <td>${esc(f.gene)}</td>
+        <td>${esc(f.rsid)}</td>
+        <td class="g">${esc(f.genotype)}</td>
+        <td>${esc(f.effect)}</td></tr>`;
+    }).join("")).join("");
+    $("data-root").innerHTML =
+      `<thead><tr><th>Category</th><th>Trait</th><th>Gene</th><th>rsID</th>
+        <th>Genotype</th><th>Call</th></tr></thead><tbody>${rows}</tbody>`;
+    $("data-count").textContent = `${n} markers listed.`;
+    const nc = R.not_covered || [];
+    $("data-notcovered").textContent = nc.length
+      ? `${nc.length} curated markers are not present on this chip — different providers select ` +
+        `different positions: ${nc.join("  ")}`
+      : "";
+  })();
+
+  /* ── med ── */
+  (function renderMed() {
+    // One fixed sentence per action value, identical to the main report. This is the
+    // class of finding where being wrong is expensive, so the wording is deterministic
+    // and is not restated, softened or themed by any skin.
+    const ACTION_TEXT = {
+      prescriber: "Show this result to whoever prescribes for you, before the relevant drug is started.",
+      counselor: "This warrants a conversation with a clinician or genetic counsellor, and a confirmatory test.",
+      planning: "Relevant to family planning only if a partner also carries a variant in the same gene.",
+    };
+    const EVIDENCE_LABEL = { established: "established", suggestive: "suggestive", preliminary: "preliminary" };
+    const CHIP_LABEL = { notable: "notable", typical: "typical", carrier: "carrier", uninterpreted: "uninterpreted" };
+    const gatedTopics = { alzheimers: "Alzheimer's (APOE)", parkinsons: "Parkinson's (LRRK2)",
+      "hereditary-cancer": "Hereditary cancer", "deep-health": "Deep health scan (ClinVar)" };
+    const SHORT = { health: "health", pharmacogenomics: "drug-response", carrier: "carrier",
+      deep_health: "deep-scan", deep_pgx: "extended drug-response" };
+
+    function cardHTML(f) {
+      const cls = f.effect === "notable" ? "notable" : f.effect === "carrier" ? "carrier" : "";
+      const url = safeUrl(f.citations && f.citations[0] && f.citations[0].url);
+      const cite = url ? `<a href="${esc(url)}">${esc(f.citations[0].label)}</a>` : "";
+      const action = ACTION_TEXT[f.action] ? `<p class="action">${esc(ACTION_TEXT[f.action])}</p>` : "";
+      const zyg = f.zygosity ? ` · ${esc(f.zygosity)}` : "";
+      const ev = EVIDENCE_LABEL[f.evidence] ? `<span>${esc(EVIDENCE_LABEL[f.evidence])}</span>` : "";
+      return `<div class="card">
+        <div class="card-top"><h3>${esc(f.trait)}</h3><span class="genotype">${esc(f.genotype)}</span></div>
+        <span class="locus">${esc(f.gene)} · ${esc(f.rsid)}${zyg}</span>
+        <p>${esc(f.summary)}</p>
+        ${action}
+        <div class="card-foot"><span class="chip ${cls}">${esc(CHIP_LABEL[f.effect] || f.effect)}</span>${ev}${cite}</div>
+      </div>`;
+    }
+
+    const counts = medCategories
+      .map((c) => `${(medFindings[c] || []).length} ${SHORT[c] || CAT_LABEL[c] || c}`)
+      .join(" · ");
+    const total = medCategories.reduce((a, c) => a + (medFindings[c] || []).length, 0);
+    const withheld = R.gated_available || [];
+
+    if (!total && !withheld.length) {
+      $("med-cover").innerHTML =
+        '<p class="note">No health, drug-response or carrier findings are present in this analysis.</p>';
+      return;
+    }
+
+    $("med-cover").innerHTML = `<div class="cover">
+      <h3>Medical record</h3>
+      <p>${esc(counts || "no findings")}</p>
+      <p>Not part of the game. Contains findings about you.</p>
+      <button id="med-reveal">Reveal section</button>
+    </div>`;
+
+    let body = medCategories.map((cat) => {
+      const list = medFindings[cat] || [];
+      if (!list.length) return "";
+      return `<div class="med-group">
+        <h2>${esc(CAT_LABEL[cat] || cat)}</h2>
+        ${list.map(cardHTML).join("")}
+        ${cat === "deep_pgx" && (R.deep_pgx_normals || []).length ? `<p class="note">
+          CPIC-referenced positions with <b>no unusual response indicated</b>:
+          ${esc((R.deep_pgx_normals || []).join(", "))}.</p>` : ""}
+      </div>`;
+    }).join("");
+    if (withheld.length) {
+      body += `<div class="withheld">🔒 ${withheld.length} high-stakes
+        ${withheld.length === 1 ? "topic" : "topics"}
+        (${withheld.map((t) => esc(gatedTopics[t] || t)).join(", ")}) analyzed but
+        <b>withheld at your choice</b>. Re-run the skill and opt in if you ever want them.</div>`;
+    }
+    $("med-root").innerHTML = body;
+    $("med-reveal").addEventListener("click", () => {
+      $("med-cover").hidden = true;
+      $("med-root").hidden = false;
+      $("med-root").focus();
+    });
+  })();
+
+  /* ── origin ── */
+  (function renderOrigin() {
+    const origins = R.origins || {};
+    const y = origins.y_haplogroup || {};
+    if (!y.haplogroup) {
+      $("y-hap").innerHTML = `<p class="note">Paternal lineage: ${esc(y.reason || "unavailable")}.</p>`;
+    } else {
+      const chain = (y.chain || []).slice().reverse();
+      $("y-hap").innerHTML = `
+        <div class="line">
+          ${chain.map((n, i) => {
+            const leaf = i === chain.length - 1;
+            return `<span class="node${leaf ? " leaf" : ""}">${esc(n)}</span>${leaf ? "" : '<span class="sep">→</span>'}`;
+          }).join("")}
+          <span class="conf">${esc(y.confidence)} confidence</span>
+        </div>
+        <p class="story">${esc(y.story)}</p>
+        <p class="evidence">Evidence: derived state at ${esc((y.chain || []).filter((n) => !(y.support || []).includes(n)).join(", "))}
+          ${y.support && y.support.length ? "with superclade support (" + esc(y.support.join(", ")) + ")" : ""};
+          ${esc(String((y.ancestral_confirmed || []).length))} sibling haplogroups confirmed ancestral${
+          y.conflicts && y.conflicts.length ? "; CONFLICTS: " + esc(y.conflicts.join(", ")) : ""}.</p>`;
+    }
+
+    const m = origins.mt_haplogroup || {};
+    $("mt-hap").innerHTML = m.haplogroup
+      ? `<div class="line"><span class="node leaf">mt-${esc(m.haplogroup)}</span></div>
+         <p class="story">${esc(m.story || "")}</p>`
+      : `<p class="note">Maternal lineage: ${esc(m.reason || "unavailable")}.</p>`;
+
+    const adm = origins.admixture || {};
+    const props = adm.proportions || {};
+    const POPS = { EUR: ["European", "#c9a961"], AFR: ["African", "#b0784a"],
+      EAS: ["East Asian", "#7c9bb0"], SAS: ["South Asian", "#9d7fa8"],
+      AMR: ["Admixed American", "#a8794f"] };
+    const order = Object.keys(POPS).filter((p) => num(props[p]) > 0);
+    if (order.length) {
+      const bar = order.map((p) =>
+        `<div style="flex:${num(props[p])} 0 0;background:${POPS[p][1]}"></div>`).join("");
+      const keys = order.map((p) =>
+        `<span><i style="background:${POPS[p][1]}"></i>${esc(POPS[p][0])} ${(num(props[p]) * 100).toFixed(1)}%</span>`).join("");
+      $("admixture").innerHTML =
+        `<div class="admix-bar" role="img" aria-label="Ancestry composition">${bar}</div>
+         <div class="admix-labels">${keys}</div>`;
+      $("admix-note").textContent =
+        `${num(adm.markers_used)} ancestry-informative markers against 1000 Genomes reference ` +
+        `frequencies. ${adm.note || ""}`;
+    }
+  })();
+})();
+</script>

@@ -526,8 +526,15 @@ window.NARRATIVE = /*__NARRATIVE_JSON__*/null;
 
   (function admixture() {
     const adm = origins.admixture || {};
-    const props = adm.proportions || {};
-    $("aim-count").textContent = String(adm.markers_used || 0);
+    // Coerced to numbers before they go anywhere near markup: these values come from
+    // a results file, and a string in one would otherwise be written into a style
+    // attribute verbatim.
+    const props = {};
+    Object.entries(adm.proportions || {}).forEach(([k, v]) => {
+      const n = Number(v);
+      if (Number.isFinite(n) && n > 0) props[k] = n;
+    });
+    $("aim-count").textContent = String(Number(adm.markers_used) || 0);
     const POPS = { EUR: ["European", "var(--c1)"], AFR: ["African", "var(--c2)"],
       EAS: ["East Asian", "var(--c3)"], SAS: ["South Asian", "var(--c4)"],
       AMR: ["Admixed American", "var(--c5)"] };
@@ -591,7 +598,7 @@ window.NARRATIVE = /*__NARRATIVE_JSON__*/null;
 
   function cardHTML(f) {
     const cls = f.effect === "notable" ? "notable" : f.effect === "carrier" ? "carrier" : "";
-    const cite = (f.citations && f.citations[0])
+    const cite = (f.citations && f.citations[0] && /^https?:\/\//i.test(f.citations[0].url || ""))
       ? `<a class="cite" href="${esc(f.citations[0].url)}">${esc(f.citations[0].label)}</a>` : "";
     const action = ACTION_TEXT[f.action]
       ? `<p class="action">${esc(ACTION_TEXT[f.action])}</p>` : "";

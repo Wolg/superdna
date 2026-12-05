@@ -1,0 +1,26 @@
+/* Green phosphor field terminal: mono, scanlines, segmented meters. */
+:root {
+  --bg: #050a07; --panel: #08130d; --edge: #17402b; --fg: #6ee7a0; --hi: #c9ffe0;
+  --dim: #3f9a6b; --accent: #6ee7a0; --warn: #ffc061;
+  --font: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+body { font-size: 14px; text-shadow: 0 0 6px rgba(110, 231, 160, 0.28); -webkit-font-smoothing: antialiased; }
+body::before, body::after { content: ""; position: fixed; inset: 0; pointer-events: none; }
+body::before { z-index: 9; background: radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%); }
+body::after { z-index: 10; background: repeating-linear-gradient(rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.22) 2px 4px); }
+header { border: 1px solid var(--dim); background: var(--panel); padding: 14px 16px; }
+h1 { color: var(--hi); text-transform: uppercase; letter-spacing: 0.14em; font-size: 17px; }
+.sub::before { content: "> "; }
+.sub { text-transform: uppercase; }
+nav { gap: 6px; }
+nav button { border-color: var(--edge); letter-spacing: 0.1em; text-transform: uppercase; text-shadow: inherit; }
+nav button[aria-selected="true"] { color: var(--bg); background: var(--fg); border-color: var(--fg); text-shadow: none; }
+main { border: 1px solid var(--dim); background: var(--panel); padding: 20px 16px; margin-top: 0; }
+.stat-name { text-transform: uppercase; letter-spacing: 0.1em; }
+.meter-segments i.on { box-shadow: 0 0 5px rgba(110, 231, 160, 0.55); }
+.emblem-name { letter-spacing: 0.2em; }
+.cover button, nav button[aria-selected="true"] { text-shadow: none; }
+@media (prefers-reduced-motion: no-preference) {
+  h1::after { content: "_"; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+}

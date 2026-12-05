@@ -1,0 +1,35 @@
+{
+  "name": "fantasy",
+  "title": "superdna character sheet",
+  "words": {
+    "stat": "skill", "stats": "skills",
+    "tabs": { "stats": "Skills", "perks": "Perks", "data": "Data", "med": "Med", "origin": "Bloodline" },
+    "stats_heading": "Skills", "origin_heading": "Bloodline"
+  },
+  "scale": { "floor": 5, "ceil": 100, "mid": 50 },
+  "spread": 45,
+  "meter": "track",
+  "rolled_range": [35, 65],
+  "groups": [
+    { "key": "warrior", "label": "The Warrior", "stats": ["might", "bulwark", "marksmanship"] },
+    { "key": "mage", "label": "The Mage", "stats": ["mending", "warding", "glamour", "runecraft"] },
+    { "key": "rogue", "label": "The Rogue", "stats": ["herbalism", "evasion", "persuasion"] }
+  ],
+  "stats": {
+    "might":        { "label": "Might",        "from": ["might"] },
+    "bulwark":      { "label": "Bulwark",      "from": ["hide"] },
+    "marksmanship": { "label": "Marksmanship", "from": ["senses"] },
+    "mending":      { "label": "Mending",      "from": ["immunity"] },
+    "warding":      { "label": "Warding",      "from": ["vitality"] },
+    "glamour":      { "label": "Glamour",      "rolled": true },
+    "runecraft":    { "label": "Runecraft",    "rolled": true },
+    "herbalism":    { "label": "Herbalism",    "from": ["metabolism"] },
+    "evasion":      { "label": "Evasion",      "from": ["rhythm"] },
+    "persuasion":   { "label": "Persuasion",   "rolled": true }
+  },
+  "emblem": {
+    "heading": "Guiding star", "by": "group",
+    "blurb": "Rises over your strongest path, judged on derived skills only.",
+    "names": { "warrior": "The Anvil", "mage": "The Lantern", "rogue": "The Key" }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "terminal",
+  "title": "superdna field terminal",
+  "words": {
+    "stat": "attribute", "stats": "attributes",
+    "tabs": { "stats": "STATS", "perks": "PERKS", "data": "DATA", "med": "MED", "origin": "ORIGIN" },
+    "stats_heading": "Attributes", "origin_heading": "Lineage"
+  },
+  "scale": { "floor": 1, "ceil": 10, "mid": 5 },
+  "spread": 5,
+  "meter": "segments",
+  "rolled_range": [3, 8],
+  "groups": [
+    { "key": "core", "label": "", "stats": ["might", "senses", "grit", "reflex", "nerve", "wits", "luck"] }
+  ],
+  "stats": {
+    "might":  { "label": "Might",  "from": ["might"] },
+    "senses": { "label": "Senses", "from": ["senses", "hide"] },
+    "grit":   { "label": "Grit",   "from": ["immunity", "vitality", "metabolism"] },
+    "reflex": { "label": "Reflex", "from": ["rhythm"] },
+    "nerve":  { "label": "Nerve",  "rolled": true },
+    "wits":   { "label": "Wits",   "rolled": true },
+    "luck":   { "label": "Luck",   "rolled": true }
+  },
+  "emblem": {
+    "heading": "Field designation", "by": "stat",
+    "blurb": "Assigned from your strongest derived attribute.",
+    "names": { "might": "HAULER", "senses": "SCOUT", "grit": "SURVIVOR", "reflex": "RUNNER" }
+  }
+}

@@ -25,10 +25,12 @@ locally, with a personalized narrative.*
 - [Supported input, and where to get your file](#supported-input)
 - [Why this exists](#why-this-exists)
 - [What's in the report](#whats-in-the-report)
+- [Game-styled sheets](#game-styled-sheets)
 - [Privacy model](#privacy-model)
 - [How the analysis works](#how-the-analysis-works)
 - [Honest limitations](#honest-limitations)
 - [Contributing a marker](#contributing-a-marker)
+- [Contributing a skin](#contributing-a-skin)
 - [Development](#development)
 - [Roadmap](#roadmap)
 - [Attribution and license](#attribution-and-license)
@@ -110,6 +112,48 @@ pretend to be — see [honest limitations](#honest-limitations) below.
 | **Deep mode** (optional) | One-time ~300MB download builds a local SQLite index of ClinVar (~137k pathogenic variants) + PharmGKB; adds genotype-matched drug annotations with a signal-vs-reassurance classifier so you get 10 cards that matter, not 93 that don't |
 
 ![Karyotype plate, light theme](docs/report-karyotype-light.jpg)
+
+## Game-styled sheets
+
+The same analysis can also be drawn as a game character sheet. These are generated only
+when you ask for one, and four skins ship with the project:
+
+| Skin | Look | Stats |
+|---|---|---|
+| `terminal` | green phosphor field terminal | seven attributes on 1–10, and a field designation |
+| `fantasy` | candlelit ledger | ten skills in three paths on 5–100, and a guiding star |
+| `tabletop` | pen-and-paper record | six ability scores on 3–18 with modifiers, and a class |
+| `starship` | bridge diagnostic | nine ship systems as percentages, and a duty station |
+
+```bash
+python3 scripts/generate_report.py reports/results.json \
+  --theme tabletop --out reports/tabletop.html
+```
+
+Most stats are computed from your low-stakes markers, and each one expands to show
+every genotype that fed it, including the markers your chip turned out not to carry.
+The rest, such as charisma, luck and comms, have no genetic basis anyone could honestly
+claim, so they are rolled from a hash of your results and labelled as rolled. The same
+file always rolls the same sheet. Scores are damped toward the middle when few markers
+carry any signal, so a thin result reads as thin rather than as a verdict.
+
+Every skin scores from the same place. `data/aptitudes.json` routes each marker into
+one of seven aptitudes, and a skin only decides what those aptitudes are called and
+how they are grouped, so two skins never disagree about what a genotype means.
+
+Health, drug-response and carrier findings are never scored and never become perks,
+and neither are the handful of disease-association markers that sit in otherwise
+low-stakes categories, such as the multiple-sclerosis and celiac HLA tags. All of them
+live in a medical tab that starts collapsed and renders them the same way the main
+report does, so showing someone your character sheet does not show them your medical
+findings.
+
+Markers whose main signal is ancestry, such as the ancestry panel, EDAR, ALDH2, lactase
+persistence, the Duffy antigen and MC1R, are never scored either, and they do not seed
+the rolls, so no sheet rewards one population's common genotype over another's. The
+markers that do score still differ somewhat in frequency between populations, as
+nearly every variant does, so treat the numbers as a game rather than a comparison.
+Your lineage is reported as measured rather than translated into a fantasy race.
 
 ## Supported input
 
@@ -216,6 +260,27 @@ Four house rules, all in service of the report being trustworthy:
 
 Add `"sex_limit": "female"` or `"male"` for markers that only apply to one sex.
 
+## Contributing a skin
+
+A skin is two files in `template/skins/`: a JSON definition and a stylesheet. Copy one
+of the existing four and change it. The JSON names the stats, groups them, sets the
+scale, and says which of the seven aptitudes feed each derived stat:
+
+```json
+"stats": {
+  "str": { "label": "Strength", "from": ["might"] },
+  "cha": { "label": "Charisma", "rolled": true }
+}
+```
+
+Every aptitude (`might`, `hide`, `senses`, `immunity`, `vitality`, `metabolism`,
+`rhythm`) must feed exactly one derived stat, and the tests check that. A skin cannot
+change which markers score or what a genotype is worth, so the safety rules hold for
+any skin. The stylesheet sets the page's colour variables and adds its own decoration;
+the layout, the medical tab and all escaping live in `template/sheet_template.html` and
+are shared. Please make skins your own rather than copying a particular game's names
+or artwork.
+
 ## Development
 
 ```bash
@@ -230,8 +295,10 @@ scripts/                  # parse, analyze, haplogroup, admixture, setup_deep, g
 data/markers/*.json       # the curated core — add markers here (citation required)
 data/haplotree_y.json     # Y-haplogroup tree (Ensembl-verified derived alleles)
 data/aim_panel.json       # admixture panel (1000G frequencies, rebuild via build_aim_panel.py)
+data/aptitudes.json       # marker -> aptitude routing shared by every game-styled skin
 template/report_template.html
-tests/
+template/sheet_template.html, template/skins/   # game-styled sheets
+tests/                    # tests/dom_run.js runs page scripts under node when available
 ```
 
 ## Roadmap

@@ -121,7 +121,44 @@ python3 "$SKILL_DIR/scripts/generate_report.py" "$SKILL_DIR/reports/results.json
 open "$SKILL_DIR/reports/report.html"        # macOS; use xdg-open on Linux
 ```
 
-### 6. Offer deep mode (optional)
+### 6. Game-styled sheets (only if asked)
+
+Alternate views of the same analysis exist as skins. Generate one from the results you
+already have when the user asks for a game-styled or character-sheet version:
+
+| They ask for | Skin | Sheet |
+|---|---|---|
+| a terminal, retro computer or post-apocalyptic look | `terminal` | seven attributes, green CRT |
+| a fantasy RPG or character sheet | `fantasy` | ten skills in three paths, a guiding star |
+| a tabletop, pen-and-paper or d20 sheet | `tabletop` | six ability scores, a class |
+| a sci-fi or spaceship version | `starship` | ship systems, a duty station |
+
+If they name a specific video game, pick the closest skin and say which one you used;
+the skins are original and do not reproduce any game's names or artwork. List
+`$SKILL_DIR/template/skins/` if you need to know which skins exist.
+
+```bash
+python3 "$SKILL_DIR/scripts/generate_report.py" "$SKILL_DIR/reports/results.json" \
+  --theme tabletop --out "$SKILL_DIR/reports/tabletop.html"
+```
+
+You don't pass a narrative and nothing is re-analysed. Every string in those pages is
+built from the results file, so there is nothing for you to write. They are second
+views, not replacements. Never offer one instead of the main report, and don't suggest
+them unprompted.
+
+Two things to say when handing one over, because these pages are meant to be shown to
+people in a way the monograph is not: the scores are a game device computed only from
+low-stakes markers, and the medical tab holds their real health, drug-response and
+carrier findings behind a reveal, so a screenshot does not leak them by default.
+
+If the user asks for a sheet based on their ancestry, such as a fantasy race, a house
+or a faction, say plainly that the sheet does not do that. Ancestry is reported as
+measured and is never translated into a game identity, and ancestry-informative
+markers do not affect any score. Offer the emblem instead (the star, class or station),
+which comes from their derived stats.
+
+### 7. Offer deep mode (optional)
 
 If `$SKILL_DIR/cache/deep.sqlite` does not exist (check with `test -f`), offer once:
 "Want deeper coverage? A one-time ~300MB download of ClinVar and PharmGKB
