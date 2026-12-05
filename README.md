@@ -11,6 +11,9 @@ Everything runs on your machine with plain Python — the file you download from
 testing company never goes anywhere, and the finished report is a single HTML file
 that works offline.
 
+**[See the live demo](https://superdna.wolg.dev)**: the full report and all four game
+skins, built from a fictional genome, so you can see what you'd get before installing.
+
 ![Report hero, dark theme](docs/report-hero-dark.jpg)
 
 *The bundled demo report — a fictional genome. Your own report is built the same way,
