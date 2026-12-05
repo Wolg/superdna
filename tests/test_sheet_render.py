@@ -187,6 +187,8 @@ class TestRenderedMonograph(unittest.TestCase):
                                  capture_output=True, text=True, timeout=30)
             self.assertEqual(run.returncode, 0, run.stderr)
             dom = json.loads(run.stdout)
+            self.assertFalse(dom["rules-note"]["hidden"], "rule-written summaries not disclosed")
+            self.assertTrue(dom["intro"]["textContent"].startswith("This report reads"))
             for el, state in dom.items():
                 if isinstance(state, dict):
                     self.assertNotIn("<img", state["innerHTML"], el)

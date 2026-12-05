@@ -9,6 +9,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import sheets  # noqa: E402
+import summaries  # noqa: E402
 
 _TEMPLATE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "template")
 _TEMPLATE = os.path.join(_TEMPLATE_DIR, "report_template.html")
@@ -44,6 +45,10 @@ def generate_report(results, narrative, out_path, template_path=_TEMPLATE, stats
                     css=""):
     with open(template_path, encoding="utf-8") as f:
         html = f.read()
+    if os.path.abspath(template_path) == os.path.abspath(_TEMPLATE):
+        # The monograph always has every narrative slot filled: by Claude when it
+        # wrote one, otherwise by fixed rules (see summaries.py).
+        narrative = summaries.complete(results, narrative)
     # One pass over the template, so a placeholder that happens to appear inside the
     # user's own data (a narrative quoting one, say) is never substituted a second time.
     values = {
