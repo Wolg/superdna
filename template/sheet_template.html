@@ -242,8 +242,14 @@ window.STATS = /*__STATS_JSON__*/null;
   // category (an MS or celiac HLA tag under immunity or nutrition) is a medical
   // finding and goes behind the reveal with the rest. Only low-stakes findings are
   // ever shown on the sheet, matching what sheets.py lets score.
-  const isLow = (f) => (f.stakes || "low") === "low";
+  // A position flagged anywhere (a deep-mode drug-response hit on a marker that is
+  // also a curated trait, say) is withheld from the open sheet everywhere.
   const RAW_FINDINGS = R.findings || {};
+  const flagged = new Set();
+  Object.keys(RAW_FINDINGS).forEach((c) => (RAW_FINDINGS[c] || []).forEach((f) => {
+    if (f && f.rsid && ((f.stakes || "low") !== "low" || f.action)) flagged.add(f.rsid);
+  }));
+  const isLow = (f) => (f.stakes || "low") === "low" && !f.action && !flagged.has(f.rsid);
   const findings = {}, medFindings = {};
   Object.keys(RAW_FINDINGS).forEach((c) => {
     const list = RAW_FINDINGS[c] || [];

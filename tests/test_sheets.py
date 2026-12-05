@@ -128,6 +128,13 @@ class TestEverySkin(unittest.TestCase):
             "flat scale": lambda k: k.__setitem__("scale", {"floor": 5, "mid": 5, "ceil": 5}),
             "stats not a dict": lambda k: k.__setitem__("stats", []),
             "group stats not a list": lambda k: k["groups"][0].__setitem__("stats", "might"),
+            "emblem names a list": lambda k: k["emblem"].__setitem__(
+                "names", ["might", "senses", "grit", "reflex"]),
+            "emblem names a string": lambda k: k["emblem"].__setitem__("names", "might"),
+            "emblem name empty": lambda k: k["emblem"]["names"].__setitem__("might", ""),
+            "infinite spread": lambda k: k.__setitem__("spread", float("inf")),
+            "infinite ceiling": lambda k: k["scale"].__setitem__("ceil", float("inf")),
+            "nan midpoint": lambda k: k["scale"].__setitem__("mid", float("nan")),
         }
         for label, breakage in breakages.items():
             skin = copy.deepcopy(self.skins["terminal"])
@@ -317,6 +324,19 @@ class TestEngine(unittest.TestCase):
         findings = {"traits": [{"rsid": "rsA", "genotype": "CC"}]}
         raw, _ = sheets.tally(_results(findings), mapping, ("a",), markers_dir=MARKERS)
         self.assertEqual(raw["a"]["signal"], 0)
+
+    def test_a_position_flagged_anywhere_never_scores_or_gets_a_receipt(self):
+        # ABCG2 is a low-stakes gout-tendency trait and also a deep-mode
+        # drug-response hit; the second must keep the first off the sheet.
+        mapping = {"rs2231142": {"aptitude": "a", "d": {"GT": 1}}}
+        findings = {
+            "nutrition": [{"rsid": "rs2231142", "genotype": "GT", "stakes": "low"}],
+            "deep_pgx": [{"rsid": "rs2231142", "genotype": "GT", "stakes": "moderate"}],
+        }
+        raw, receipts = sheets.tally(_results(findings), mapping, ("a",), markers_dir=MARKERS)
+        self.assertEqual(raw["a"]["signal"], 0)
+        self.assertEqual(receipts["a"], [])
+        self.assertEqual(sheets.scored_findings(_results(findings), MARKERS), {})
 
     def test_moderate_stakes_findings_never_score_or_get_a_receipt(self):
         # rs3135388 is an MS-risk HLA tag filed under immunity, a scored category.

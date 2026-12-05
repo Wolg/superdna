@@ -61,6 +61,13 @@ class TestGenerateReport(unittest.TestCase):
         html = open(self.out, encoding="utf-8").read()
         self.assertIn("quoting /*__STATS_JSON__*/null and __VERSION__", html)
 
+    def test_an_html_comment_opener_in_data_cannot_change_script_parsing(self):
+        narrative = dict(NARRATIVE, intro="<!-- <script>")
+        generate_report(RESULTS, narrative, self.out)
+        html = open(self.out, encoding="utf-8").read()
+        self.assertNotIn("<!-- <script>", html)
+        self.assertIn("<\\u0021-- <script>", html)
+
     def test_provenance_states_the_page_is_not_a_clinical_result(self):
         """A clinician handed this page must be able to tell what produced it."""
         from generate_report import VERSION

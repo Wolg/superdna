@@ -144,7 +144,7 @@ how they are grouped, so two skins never disagree about what a genotype means.
 Health, drug-response and carrier findings are never scored and never become perks,
 and neither are the handful of disease-association markers that sit in otherwise
 low-stakes categories, such as the multiple-sclerosis and celiac HLA tags. All of them
-live in a medical tab that starts collapsed and renders them exactly as the main
+live in a medical tab that starts collapsed and renders them the same way the main
 report does, so showing someone your character sheet does not show them your medical
 findings.
 

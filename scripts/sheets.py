@@ -26,6 +26,7 @@ the genotype and trait of a disease locus on the shareable part of the page.
 """
 import hashlib
 import json
+import math
 import os
 
 # Low-stakes categories only. Aggregating these is the synthesis-across-traits that
@@ -136,7 +137,7 @@ def scored_findings(results, markers_dir=MARKERS_DIR):
     The exclusions apply to the roll seed as much as to the derived scores: a rolled
     stat that flips with an ancestry marker is ancestry-derived all the same.
     """
-    excluded = excluded_rsids(markers_dir)
+    excluded = excluded_rsids(markers_dir) | flagged_rsids(results)
     out = {}
     for category in SCORED_CATEGORIES:
         for finding in results.get("findings", {}).get(category, []):
@@ -145,6 +146,23 @@ def scored_findings(results, markers_dir=MARKERS_DIR):
                     and finding.get("stakes", "low") == "low"):
                 out[rsid] = finding
     return out
+
+
+def flagged_rsids(results):
+    """rsids that carry a medical finding anywhere in the results.
+
+    One position can be both a low-stakes curated trait and, say, a deep-mode
+    drug-response finding (ABCG2 is gout tendency and allopurinol dosing). Judging
+    findings one at a time would put that genotype on the open sheet, so a position
+    flagged once is withheld everywhere. The sheet template applies the same rule.
+    """
+    flagged = set()
+    for findings in results.get("findings", {}).values():
+        for f in findings if isinstance(findings, list) else []:
+            if isinstance(f, dict) and f.get("rsid") and (
+                    f.get("stakes", "low") != "low" or f.get("action")):
+                flagged.add(f["rsid"])
+    return flagged
 
 
 def round_half_away(value):
@@ -161,7 +179,7 @@ def tally(results, mapping, attributes, markers_dir=MARKERS_DIR, key="aptitude")
     """
     findings = scored_findings(results, markers_dir)
     labels = marker_labels(markers_dir)
-    excluded = excluded_rsids(markers_dir)
+    excluded = excluded_rsids(markers_dir) | flagged_rsids(results)
 
     receipts = {name: [] for name in attributes}
     raw = {name: {"up": 0, "down": 0, "markers": 0} for name in attributes}
@@ -249,7 +267,7 @@ def validate_skin(skin):
 
 
 def _is_num(v):
-    return isinstance(v, (int, float)) and not isinstance(v, bool)
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
 
 
 def _validate_skin(skin):
@@ -305,7 +323,11 @@ def _validate_skin(skin):
     if emblem:
         keys = [g["key"] for g in skin.get("groups", [])] if emblem.get("by") == "group" \
             else [k for k, v in stats.items() if not v.get("rolled")]
-        missing = [k for k in keys if k not in emblem.get("names", {})]
+        names = emblem.get("names")
+        if not isinstance(names, dict) or not all(
+                isinstance(v, str) and v for v in names.values()):
+            return problems + ["emblem names must map each candidate to a non-empty string"]
+        missing = [k for k in keys if k not in names]
         if emblem.get("by") not in ("group", "stat") or missing:
             problems.append("emblem needs by=group|stat and a name for every candidate")
     return problems

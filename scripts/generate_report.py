@@ -18,7 +18,7 @@ SHEET_TEMPLATE = os.path.join(_TEMPLATE_DIR, "sheet_template.html")
 # The monograph is the report. Every skin in template/skins is a game-styled view of
 # the same results, generated only when the user asks for one, and all of them share
 # SHEET_TEMPLATE so the medical tab and the escaping exist in one place.
-SKINS = tuple(sheets.skin_names())
+SKINS = tuple(n for n in sheets.skin_names() if n != "monograph")
 THEMES = {"monograph": _TEMPLATE, **{name: SHEET_TEMPLATE for name in SKINS}}
 
 # Stamped into the report's provenance block so a page can be traced to the code
@@ -28,7 +28,8 @@ VERSION = "1.1.0-dev"
 
 def _js_json(obj):
     """JSON safe to embed inside a <script> block."""
-    return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
+    return (json.dumps(obj, ensure_ascii=False)
+            .replace("</", "<\\/").replace("<!--", "<\\u0021--"))
 
 
 def skin_css(name, skins_dir=sheets.SKINS_DIR):

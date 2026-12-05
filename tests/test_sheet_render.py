@@ -39,6 +39,15 @@ RESULTS = {
              "genotype": "AG", "summary": "One *15:01 tag", "effect": "notable",
              "citations": [{"label": "bad link", "url": "javascript:alert(1)"}]},
         ],
+        "nutrition": [
+            {"rsid": "rs2231142", "gene": "ABCG2 (Q141K)", "trait": "Uric acid & gout tendency",
+             "stakes": "low", "genotype": "GT", "summary": "Higher uric acid", "effect": "notable"},
+        ],
+        "deep_pgx": [
+            {"rsid": "rs2231142", "gene": "ABCG2", "trait": "Allopurinol dosing",
+             "stakes": "moderate", "genotype": "GT", "summary": "Dose adjustment",
+             "effect": "notable", "action": "prescriber"},
+        ],
         "pharmacogenomics": [
             {"rsid": "rs4244285", "gene": "CYP2C19*2", "trait": "CYP2C19", "stakes": "moderate",
              "genotype": "AG", "summary": "Reduced function", "effect": "notable",
@@ -112,10 +121,13 @@ class TestRenderedSkins(unittest.TestCase):
                 self.assertIn("Show this result to whoever prescribes for you",
                               dom["med-root"]["innerHTML"])
 
-    def test_an_ancestry_marker_gets_no_receipt(self):
-        for _, dom in self.dom.items():
-            with self.subTest(skin=_):
-                self.assertNotIn("rs3827760", dom["stats-root"]["innerHTML"])
+    def test_a_position_flagged_anywhere_stays_off_the_open_sheet(self):
+        for name, dom in self.dom.items():
+            with self.subTest(skin=name):
+                for el in OPEN_IDS:
+                    self.assertNotIn("rs2231142", dom.get(el, {}).get("innerHTML", ""), el)
+                self.assertIn("Uric acid &amp; gout tendency", dom["med-root"]["innerHTML"])
+                self.assertIn("Allopurinol dosing", dom["med-root"]["innerHTML"])
 
     def test_user_text_is_escaped_everywhere(self):
         for _, dom in self.dom.items():
