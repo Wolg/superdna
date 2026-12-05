@@ -121,7 +121,37 @@ python3 "$SKILL_DIR/scripts/generate_report.py" "$SKILL_DIR/reports/results.json
 open "$SKILL_DIR/reports/report.html"        # macOS; use xdg-open on Linux
 ```
 
-### 6. Offer deep mode (optional)
+### 6. Game-styled sheets (only if asked)
+
+Two alternate views of the same analysis exist. Generate one from the results you
+already have when the user asks for it by name:
+
+| They ask for | Theme | Sheet |
+|---|---|---|
+| "the Fallout one", "the terminal report", "the Pip-Boy version" | `terminal` | seven attributes, green CRT |
+| "the Skyrim one", "the character sheet", "the RPG one" | `skyrim` | ten skills in three schools, a Guardian Stone |
+
+```bash
+python3 "$SKILL_DIR/scripts/generate_report.py" "$SKILL_DIR/reports/results.json" \
+  --theme skyrim --out "$SKILL_DIR/reports/skyrim.html"
+```
+
+No narrative argument and no re-analysis: every string in those pages is built by the
+template from the results file, so there is nothing for you to write. They are second
+views, not replacements — never offer one instead of the main report, and do not
+suggest them unprompted.
+
+Two things to say when handing one over, because these pages are meant to be shown to
+people in a way the monograph is not: the scores are a game device computed only from
+low-stakes markers, and the medical tab holds their real health, drug-response and
+carrier findings behind a reveal, so a screenshot does not leak them by default.
+
+If the user asks for a sheet based on their ancestry — a Skyrim race, a house, a
+faction — say plainly that the sheet does not do that: ancestry is reported as
+measured and never translated into a fantasy identity. Offer the Guardian Stone
+instead, which comes from their skills.
+
+### 7. Offer deep mode (optional)
 
 If `$SKILL_DIR/cache/deep.sqlite` does not exist (check with `test -f`), offer once:
 "Want deeper coverage? A one-time ~300MB download of ClinVar and PharmGKB

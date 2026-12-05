@@ -25,6 +25,7 @@ locally, with a personalized narrative.*
 - [Supported input, and where to get your file](#supported-input)
 - [Why this exists](#why-this-exists)
 - [What's in the report](#whats-in-the-report)
+- [Game-styled sheets](#game-styled-sheets)
 - [Privacy model](#privacy-model)
 - [How the analysis works](#how-the-analysis-works)
 - [Honest limitations](#honest-limitations)
@@ -110,6 +111,41 @@ pretend to be — see [honest limitations](#honest-limitations) below.
 | **Deep mode** (optional) | One-time ~300MB download builds a local SQLite index of ClinVar (~137k pathogenic variants) + PharmGKB; adds genotype-matched drug annotations with a signal-vs-reassurance classifier so you get 10 cards that matter, not 93 that don't |
 
 ![Karyotype plate, light theme](docs/report-karyotype-light.jpg)
+
+## Game-styled sheets
+
+There are two alternate views of the same analysis, generated only when you ask for
+them. `--theme terminal` is a green-CRT terminal with seven attributes, and
+`--theme skyrim` is a character sheet with ten skills grouped into the warrior, mage
+and thief schools, plus a Guardian Stone.
+
+```bash
+python3 scripts/generate_report.py reports/results.json \
+  --theme skyrim --out reports/skyrim.html
+```
+
+Most of the skills and attributes are computed from your low-stakes markers, and each
+one expands to show every genotype that fed it, including the markers your chip turned
+out not to carry. The rest — charisma, luck, speech and the like — have no genetic
+basis anyone could honestly claim, so they are rolled from a hash of your results and
+labelled as rolled; the same file always rolls the same character. Scores are damped
+toward the middle when few markers carry any signal, so a thin result reads as thin
+rather than as a verdict.
+
+Health, drug-response and carrier findings are never scored and never become perks,
+and neither are the handful of disease-association markers that sit in otherwise
+low-stakes categories, such as the multiple-sclerosis and celiac HLA tags. All of them
+live in a medical tab that starts collapsed and renders them exactly as the main
+report does, so showing someone your character sheet does not show them your medical
+findings.
+
+Markers whose main signal is ancestry, such as the ancestry panel, EDAR, ALDH2, lactase
+persistence, the Duffy antigen and MC1R, are never scored either, so no sheet rewards
+one population's common genotype over another's. The markers that do score still
+differ somewhat in frequency between populations, as nearly every variant does, so
+treat the numbers as a game rather than a comparison. The Guardian Stone comes from
+your skills, and your lineage is reported as measured rather than translated into a
+fantasy race.
 
 ## Supported input
 
