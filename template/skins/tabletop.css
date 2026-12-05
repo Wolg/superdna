@@ -1,0 +1,22 @@
+/* Pen-and-paper record: parchment, ink, boxed ability scores with modifiers. */
+:root {
+  --bg: #f3ead7; --panel: #fbf6ea; --edge: #c9b896; --fg: #3a2f22; --hi: #1f1810;
+  --dim: #7a6a52; --accent: #8c2f1f; --warn: #9a5b00;
+  --font: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+body { background: var(--bg) radial-gradient(ellipse at 50% 30%, rgba(255,255,255,0.5), rgba(0,0,0,0) 70%); }
+header { border-bottom: 3px double var(--fg); }
+h1 { font-size: 24px; font-variant: small-caps; letter-spacing: 0.06em; color: var(--hi); }
+nav button { border: 1px solid var(--edge); background: var(--panel); border-radius: 3px; }
+nav button[aria-selected="true"] { background: var(--fg); color: var(--panel); border-color: var(--fg); }
+h2 { color: var(--hi); font-variant: small-caps; text-transform: none; letter-spacing: 0.04em; font-size: 17px; }
+.group { border: 2px solid var(--fg); border-radius: 6px; padding: 8px 14px 4px; background: var(--panel); }
+.group h3 { color: var(--hi); font-variant: small-caps; text-transform: none; letter-spacing: 0.08em; font-size: 14px; }
+.stat:last-child { border-bottom: 0; }
+.stat-name { font-variant: small-caps; font-size: 17px; letter-spacing: 0.04em; }
+.stat-val { flex-basis: 2.6em; text-align: center; font-size: 20px; border: 2px solid var(--fg); border-radius: 6px; padding: 2px 0; }
+.stat-mod { border: 1px solid var(--fg); border-radius: 50%; padding: 4px 0; font-weight: 600; }
+.emblem { border: 2px solid var(--fg); border-radius: 6px; }
+.emblem-name { font-variant: small-caps; font-size: 24px; }
+.card, .cover { background: var(--panel); }
+.cover button { color: var(--panel); }

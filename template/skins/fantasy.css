@@ -1,0 +1,19 @@
+/* Candlelit ledger: dark slate, gold serif capitals, a cold vignette. */
+:root {
+  --bg: #121317; --panel: #1a1c21; --edge: #2f3239; --fg: #cfc4ab; --hi: #f0e7d2;
+  --dim: #8a8272; --accent: #c9a961; --warn: #d9a441;
+  --font: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0%, rgba(150,170,200,0.06), rgba(0,0,0,0) 60%),
+              radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.5) 100%);
+}
+header { text-align: center; border-bottom: 1px solid var(--edge); }
+h1 { font-size: 15px; letter-spacing: 0.42em; text-transform: uppercase; }
+nav { justify-content: center; gap: 22px; }
+nav button { letter-spacing: 0.24em; text-transform: uppercase; font-size: 12.5px; border: 0; border-bottom: 1px solid transparent; }
+.emblem { text-align: center; }
+.emblem-name { font-size: 21px; letter-spacing: 0.08em; }
+.emblem-name::before, .emblem-name::after { content: " ✶ "; color: var(--accent); font-size: 13px; }
+.meter-track { height: 3px; }

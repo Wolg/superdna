@@ -1,0 +1,31 @@
+{
+  "name": "tabletop",
+  "title": "superdna adventurer's record",
+  "words": {
+    "stat": "ability", "stats": "abilities",
+    "tabs": { "stats": "Abilities", "perks": "Features", "data": "Genotypes", "med": "Medical", "origin": "Lineage" },
+    "stats_heading": "Ability scores", "origin_heading": "Lineage"
+  },
+  "scale": { "floor": 3, "ceil": 18, "mid": 10 },
+  "spread": 8,
+  "meter": "box",
+  "modifier": true,
+  "rolled_range": [8, 13],
+  "groups": [
+    { "key": "body", "label": "Body", "stats": ["str", "dex", "con"] },
+    { "key": "mind", "label": "Mind", "stats": ["int", "wis", "cha"] }
+  ],
+  "stats": {
+    "str": { "label": "Strength",     "from": ["might"] },
+    "dex": { "label": "Dexterity",    "from": ["rhythm"] },
+    "con": { "label": "Constitution", "from": ["immunity", "vitality", "hide"] },
+    "int": { "label": "Intelligence", "rolled": true },
+    "wis": { "label": "Wisdom",       "from": ["senses", "metabolism"] },
+    "cha": { "label": "Charisma",     "rolled": true }
+  },
+  "emblem": {
+    "heading": "Class", "by": "stat",
+    "blurb": "Your highest derived ability picks the class. Intelligence and Charisma are rolled, so they never do.",
+    "names": { "str": "Fighter", "dex": "Rogue", "con": "Barbarian", "wis": "Ranger" }
+  }
+}

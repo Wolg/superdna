@@ -1,0 +1,35 @@
+{
+  "name": "starship",
+  "title": "superdna vessel diagnostic",
+  "unit": "%",
+  "words": {
+    "stat": "system", "stats": "systems",
+    "tabs": { "stats": "Systems", "perks": "Anomalies", "data": "Telemetry", "med": "Sickbay", "origin": "Registry" },
+    "stats_heading": "Ship systems", "origin_heading": "Registry"
+  },
+  "scale": { "floor": 0, "ceil": 100, "mid": 50 },
+  "spread": 45,
+  "meter": "track",
+  "rolled_range": [40, 70],
+  "groups": [
+    { "key": "propulsion", "label": "Propulsion", "stats": ["thrusters", "helm"] },
+    { "key": "life", "label": "Life support", "stats": ["shields", "hull", "plating", "reactor"] },
+    { "key": "science", "label": "Science", "stats": ["sensors", "comms", "computer"] }
+  ],
+  "stats": {
+    "thrusters": { "label": "Thrusters",      "from": ["might"] },
+    "helm":      { "label": "Helm timing",    "from": ["rhythm"] },
+    "shields":   { "label": "Shields",        "from": ["immunity"] },
+    "hull":      { "label": "Hull integrity", "from": ["vitality"] },
+    "plating":   { "label": "Outer plating",  "from": ["hide"] },
+    "reactor":   { "label": "Reactor",        "from": ["metabolism"] },
+    "sensors":   { "label": "Sensor array",   "from": ["senses"] },
+    "comms":     { "label": "Comms",          "rolled": true },
+    "computer":  { "label": "Computer core",  "rolled": true }
+  },
+  "emblem": {
+    "heading": "Duty station", "by": "group",
+    "blurb": "Assigned to the department whose derived systems run strongest.",
+    "names": { "propulsion": "Pilot", "life": "Chief engineer", "science": "Science officer" }
+  }
+}
