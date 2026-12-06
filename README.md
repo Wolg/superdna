@@ -206,8 +206,9 @@ around, so each provider's own help page is linked in case the steps below have 
   manager can download it. It works from a computer or an Android phone, not an iPhone.
   You get a `.zip`. ([MyHeritage help](https://www.myheritage.com/help/en/articles/12851869-how-do-i-download-my-raw-dna-data-file-from-myheritage))
 - **23andMe.** Open **Settings**, find **23andMe Data**, and request a download of your
-  raw data. You'll get an email when the file is ready, which can take from an hour to a
-  few days. You get a `.zip`. ([23andMe help](https://customercare.23andme.com/hc/en-us/articles/115004310067-Navigating-Your-Raw-Data))
+  raw data. 23andMe emails you when the file is ready. That can be quick, but it can also
+  take several days or, by some accounts, a few weeks, so request it early. You get a
+  `.zip`. ([23andMe help](https://customercare.23andme.com/hc/en-us/articles/115004310067-Navigating-Your-Raw-Data))
 - **AncestryDNA.** Open **DNA**, then your test's **Settings**, and choose **Download DNA
   Data**. Ancestry emails you a confirmation link, which expires after a few days, and
   the link starts the download. You get a `.zip`. ([Ancestry help](https://help-redir.ancestry.com/hc/en-ca/articles/53933317283603-Downloading-DNA-Data))
