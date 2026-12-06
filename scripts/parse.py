@@ -5,9 +5,16 @@ All formats normalize to rsID -> (chromosome, position, genotype) with:
   - alleles uppercased and sorted (heterozygous AG == GA)
   - hemizygous Y/MT calls collapsed to a single allele
   - no-calls ("--", "0 0") counted but not stored
+
+The file can be passed exactly as the provider delivers it: plain text, a .zip
+(MyHeritage, 23andMe, AncestryDNA) or a .gz (FamilyTreeDNA). Compression is
+recognised by its magic bytes, not the file name.
 """
 import csv
+import gzip
 import io
+import zipfile
+import zlib
 
 ANCESTRY_CHROM = {"23": "X", "24": "Y", "25": "X", "26": "MT"}
 SNIFF_LINES = 40
@@ -110,15 +117,111 @@ def _data_lines(f):
         yield line
 
 
+class UnreadableFile(ValueError):
+    """The file could not be read as text at all: damaged, locked, binary or absurd.
+
+    Its message is written for the person who chose the file, so callers can show
+    it as it is. A readable file in an unknown format raises a plain ValueError.
+    """
+
+
+# Real raw exports are 15-40 MB of short lines. These limits are far above that and
+# exist so that a hostile or broken download (a tiny .gz that expands to gigabytes, a
+# single enormous line) fails fast instead of exhausting memory, which matters most in
+# the browser version.
+MAX_LINE = 4096
+MAX_CHARS = 300 * 1024 * 1024
+
+
+def _open_text(path):
+    """Line-by-line text over the raw data, unwrapping a .zip or .gz download."""
+    with open(path, "rb") as f:
+        magic = f.read(4)
+    if magic[:2] == b"\x1f\x8b":
+        return _Lines(gzip.open(path, "rt", encoding="utf-8-sig", errors="replace"))
+    if magic == b"PK\x03\x04":
+        z = zipfile.ZipFile(path)
+        try:
+            members = [m for m in z.infolist() if not m.is_dir()
+                       and not m.filename.startswith("__MACOSX/")
+                       and m.filename.lower().endswith((".csv", ".txt", ".tsv"))]
+            if not members:
+                raise UnreadableFile("the .zip holds no .csv or .txt file")
+            # A provider's download holds one raw file; take the largest in case of
+            # extras such as a readme.
+            member = max(members, key=lambda m: m.file_size)
+            if member.flag_bits & 0x1:
+                raise UnreadableFile("the .zip is password-protected; download it again "
+                                 "from your testing company")
+            if member.file_size > MAX_CHARS:
+                raise UnreadableFile("the file inside the .zip is far larger than any raw "
+                                 "DNA export")
+            raw = z.open(member)
+        except BaseException:
+            z.close()
+            raise
+        return _Lines(io.TextIOWrapper(raw, encoding="utf-8-sig", errors="replace"), z)
+    return _Lines(open(path, encoding="utf-8-sig", errors="replace"))
+
+
+class _Lines:
+    """Bounded line iteration over a text stream, closing what it came from.
+
+    Lines are read with a length limit, so even a single multi-gigabyte line costs at
+    most MAX_LINE characters before it is refused. NUL characters mean binary data,
+    such as a tar archive inside a .gz, which must not be read as a genome.
+    """
+
+    def __init__(self, stream, *closers):
+        self._stream, self._closers, self._total = stream, closers, 0
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        line = self._stream.readline(MAX_LINE + 1)
+        if not line:
+            raise StopIteration
+        if len(line) > MAX_LINE:
+            raise UnreadableFile("a line is far longer than any raw DNA export has")
+        if "\x00" in line:
+            raise UnreadableFile("the file holds binary data, not a raw DNA export "
+                             "(is it an archive inside an archive?)")
+        self._total += len(line)
+        if self._total > MAX_CHARS:
+            raise UnreadableFile("the file is far larger than any raw DNA export")
+        return line
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self._stream.close()
+        for closer in self._closers:
+            closer.close()
+
+
 def parse_genome(path):
-    with open(path, encoding="utf-8", errors="replace") as f:
+    """Parse a raw export; ValueError if it is not one or a compressed copy is damaged."""
+    try:
+        return _parse(path)
+    except (OSError, EOFError, zipfile.BadZipFile, zlib.error, csv.Error,
+            NotImplementedError) as exc:
+        if isinstance(exc, FileNotFoundError):
+            raise
+        raise UnreadableFile("the file looks damaged; download it again from your "
+                             "testing company") from exc
+
+
+def _parse(path):
+    with _open_text(path) as f:
         head = [next(f, "") for _ in range(SNIFF_LINES)]
     fmt = _detect_format(head)
 
     markers = {}
     no_calls = 0
     y_total = 0
-    with open(path, encoding="utf-8", errors="replace") as f:
+    with _open_text(path) as f:
         for rsid, chrom, pos, raw in _iter_rows(fmt, f):
             chrom = chrom.strip().strip('"').upper()
             if chrom == "Y":

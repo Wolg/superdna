@@ -168,5 +168,157 @@ class TestErrors(unittest.TestCase):
         self.assertEqual(g.genotype("rs4477212"), "AA")
 
 
+
+class TestCompressedDownloads(unittest.TestCase):
+    """Providers deliver .zip (MyHeritage, 23andMe, AncestryDNA) or .gz (FamilyTreeDNA)."""
+
+    SAMPLE = os.path.join(os.path.dirname(__file__), "..", "data", "sample_genome.csv")
+
+    def setUp(self):
+        import tempfile
+        self.tmp = tempfile.mkdtemp()
+        self.plain = parse_genome(self.SAMPLE)
+
+    def tearDown(self):
+        import shutil
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def _path(self, name):
+        return os.path.join(self.tmp, name)
+
+    def _same_as_plain(self, genome):
+        self.assertEqual(genome.format, self.plain.format)
+        self.assertEqual(genome._markers, self.plain._markers)
+
+    def test_a_zip_download_parses_without_unzipping(self):
+        import zipfile
+        with zipfile.ZipFile(self._path("dna.zip"), "w") as z:
+            z.write(self.SAMPLE, "MyHeritage_raw_dna_data.csv")
+        self._same_as_plain(parse_genome(self._path("dna.zip")))
+
+    def test_a_gz_download_parses_without_unpacking(self):
+        import gzip
+        with open(self.SAMPLE, "rb") as src, gzip.open(self._path("dna.csv.gz"), "wb") as dst:
+            dst.write(src.read())
+        self._same_as_plain(parse_genome(self._path("dna.csv.gz")))
+
+    def test_compression_is_detected_by_content_not_name(self):
+        import zipfile
+        with zipfile.ZipFile(self._path("no_extension"), "w") as z:
+            z.write(self.SAMPLE, "genome.txt")
+        self._same_as_plain(parse_genome(self._path("no_extension")))
+
+    def test_the_largest_raw_file_in_a_zip_is_used(self):
+        import zipfile
+        with zipfile.ZipFile(self._path("dna.zip"), "w") as z:
+            z.writestr("README.txt", "Thanks for testing with us.\n")
+            # macOS metadata, made the largest member so the filter has to work.
+            z.writestr("__MACOSX/._genome.csv", "x" * 200_000)
+            z.write(self.SAMPLE, "genome.csv")
+        self._same_as_plain(parse_genome(self._path("dna.zip")))
+
+    def test_a_damaged_download_raises_a_plain_value_error(self):
+        with open(self.SAMPLE, "rb") as f:
+            data = f.read()
+        import zipfile
+        with zipfile.ZipFile(self._path("dna.zip"), "w") as z:
+            z.writestr("genome.csv", data)
+        with open(self._path("dna.zip"), "rb") as f:
+            head = f.read(200)
+        with open(self._path("broken.zip"), "wb") as f:
+            f.write(head)
+        with open(self._path("broken.gz"), "wb") as f:
+            f.write(b"\x1f\x8b\x08\x00" + b"\x00" * 20)
+        for name in ("broken.zip", "broken.gz"):
+            with self.subTest(file=name):
+                with self.assertRaises(ValueError):
+                    parse_genome(self._path(name))
+
+    def test_a_zip_with_no_raw_file_is_refused(self):
+        import zipfile
+        with zipfile.ZipFile(self._path("photos.zip"), "w") as z:
+            z.writestr("photo.jpg", b"\xff\xd8")
+        with self.assertRaises(ValueError):
+            parse_genome(self._path("photos.zip"))
+
+    # ── hostile or broken downloads ────────────────────────────────────────────
+
+    def test_a_gzip_bomb_line_is_refused_quickly(self):
+        import gzip
+        with gzip.open(self._path("bomb.gz"), "wb") as f:
+            f.write(b"#" + b"A" * (8 * 1024 * 1024) + b"\n")
+        self.assertLess(os.path.getsize(self._path("bomb.gz")), 50_000)
+        with self.assertRaisesRegex(ValueError, "longer than any raw DNA export"):
+            parse_genome(self._path("bomb.gz"))
+
+    def test_an_archive_that_expands_past_the_cap_is_refused(self):
+        import gzip
+        import parse
+        with open(self.SAMPLE, "rb") as src, gzip.open(self._path("big.gz"), "wb") as dst:
+            data = src.read()
+            for _ in range(50):
+                dst.write(data)
+        saved = parse.MAX_CHARS
+        parse.MAX_CHARS = len(data) * 10
+        try:
+            with self.assertRaisesRegex(ValueError, "far larger"):
+                parse_genome(self._path("big.gz"))
+        finally:
+            parse.MAX_CHARS = saved
+
+    def test_a_tarball_of_two_genomes_is_refused_not_merged(self):
+        import tarfile
+        with tarfile.open(self._path("two.tar.gz"), "w:gz") as t:
+            t.add(self.SAMPLE, "alice.csv")
+            t.add(self.SAMPLE, "bob.csv")
+        with self.assertRaisesRegex(ValueError, "binary data"):
+            parse_genome(self._path("two.tar.gz"))
+
+    def test_a_password_protected_zip_is_refused_cleanly(self):
+        import zipfile
+        with zipfile.ZipFile(self._path("locked.zip"), "w") as z:
+            z.write(self.SAMPLE, "genome.csv")
+        # zipfile clears the encryption bit when writing, so set it in the bytes: the
+        # general-purpose flag sits 6 bytes into the local header and 8 bytes into the
+        # central directory entry.
+        data = bytearray(open(self._path("locked.zip"), "rb").read())
+        local = data.find(b"PK\x03\x04")
+        central = data.find(b"PK\x01\x02")
+        data[local + 6] |= 0x1
+        data[central + 8] |= 0x1
+        open(self._path("locked.zip"), "wb").write(bytes(data))
+        self.assertTrue(zipfile.ZipFile(self._path("locked.zip")).infolist()[0].flag_bits & 0x1)
+        with self.assertRaisesRegex(ValueError, "password-protected"):
+            parse_genome(self._path("locked.zip"))
+
+    def test_an_enormous_csv_field_is_refused_cleanly(self):
+        import gzip
+        with open(self.SAMPLE, "rb") as f:
+            data = f.read()
+        with gzip.open(self._path("wide.csv.gz"), "wb") as dst:
+            dst.write(data + b'"rs1","1","1","' + b"A" * 140_000 + b'"\n')
+        with self.assertRaises(ValueError):
+            parse_genome(self._path("wide.csv.gz"))
+
+    def test_damage_and_unknown_formats_are_told_apart(self):
+        from parse import UnreadableFile
+        with open(self._path("broken.gz"), "wb") as f:
+            f.write(b"\x1f\x8b\x08\x00" + b"\x00" * 20)
+        with self.assertRaises(UnreadableFile):
+            parse_genome(self._path("broken.gz"))
+        with open(self._path("notes.txt"), "w") as f:
+            f.write("shopping list\nmilk\n")
+        with self.assertRaises(ValueError) as caught:
+            parse_genome(self._path("notes.txt"))
+        self.assertNotIsInstance(caught.exception, UnreadableFile)
+
+    def test_a_byte_order_mark_does_not_hide_the_format(self):
+        with open(self.SAMPLE, encoding="utf-8") as f:
+            text = f.read()
+        with open(self._path("bom.csv"), "w", encoding="utf-8-sig") as f:
+            f.write(text)
+        self._same_as_plain(parse_genome(self._path("bom.csv")))
+
+
 if __name__ == "__main__":
     unittest.main()

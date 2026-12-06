@@ -180,7 +180,10 @@ the analyzer picks the database up automatically.
 
 ## Troubleshooting
 
-- **"Unrecognized DNA file format"** — the export may be zipped; unzip first.
+- **"Unrecognized DNA file format"** — a `.zip` or `.gz` straight from the provider is
+  read as it is, so check it's the raw data download and not, say, a match list or a
+  family-tree export. If the user hasn't downloaded their raw data yet, point them to
+  "Getting your raw data file" in the README, which has the steps for each provider.
 - **Female users**: no Y haplogroup is normal; the report says so gracefully.
 - **MyHeritage files**: no mtDNA markers (provider strips them) — expected.
 - Tests: `python3 -m unittest discover -s tests` must pass before committing changes.
