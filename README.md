@@ -26,6 +26,7 @@ locally, with a personalized narrative.*
   - [CLI only, without Claude](#cli-only-without-claude)
   - [Deep mode](#deep-mode-optional)
 - [Supported input, and where to get your file](#supported-input)
+  - [Getting your raw data file](#getting-your-raw-data-file)
 - [Why this exists](#why-this-exists)
 - [What's in the report](#whats-in-the-report)
 - [Game-styled sheets](#game-styled-sheets)
@@ -192,8 +193,34 @@ friends, not a measurement of anyone.
 | LivingDNA | TXT raw export | ✅ |
 | WGS VCF (Nebula, Dante, …) | VCF | 🔜 v1.1 |
 
-Don't have your raw data yet? Every provider above lets you download it from account
-settings. If you're buying a test today: a **30x whole-genome sequence** (Nebula Genomics,
+You can use the file exactly as it downloads: superDNA reads the `.zip` or `.gz` your
+provider sends, so there's no need to unpack it first.
+
+### Getting your raw data file
+
+Every major testing company lets you download your raw data for free. Menus move
+around, so each provider's own help page is linked in case the steps below have changed.
+
+- **MyHeritage.** Open the DNA menu, choose **Manage DNA kits**, click the three dots
+  next to your kit and choose **Download**. Results have to be ready, and only the kit's
+  manager can download it. It works from a computer or an Android phone, not an iPhone.
+  You get a `.zip`. ([MyHeritage help](https://www.myheritage.com/help/en/articles/12851869-how-do-i-download-my-raw-dna-data-file-from-myheritage))
+- **23andMe.** Open **Settings**, find **23andMe Data**, and request a download of your
+  raw data. You'll get an email when the file is ready, which can take from an hour to a
+  few days. You get a `.zip`. ([23andMe help](https://customercare.23andme.com/hc/en-us/articles/115004310067-Navigating-Your-Raw-Data))
+- **AncestryDNA.** Open **DNA**, then your test's **Settings**, and choose **Download DNA
+  Data**. Ancestry emails you a confirmation link, which expires after a few days, and
+  the link starts the download. You get a `.zip`. ([Ancestry help](https://help-redir.ancestry.com/hc/en-ca/articles/53933317283603-Downloading-DNA-Data))
+- **FamilyTreeDNA.** Under **Autosomal DNA** (Family Finder), open **Download Raw Data**
+  and choose the **Build 37 concatenated** file. You get a `.csv.gz`, which superDNA
+  reads as it is, so you don't need a tool to unpack it. ([FamilyTreeDNA guide](https://www.familytreedna.com/learn/user-guide/family-finder-myftdna/download-raw-data-page))
+- **Living DNA.** Sign in at my.livingdna.com, open your profile, accept the consent
+  notice for raw data, and download the **autosomal** raw data. ([Living DNA help](https://support.livingdna.com/hc/en-us/articles/360011384960))
+
+Keep the file somewhere private. Once it is on your computer, the company's security no
+longer covers it, and it is the most personal file you own.
+
+If you're buying a test today: a **30x whole-genome sequence** (Nebula Genomics,
 Dante Labs, Sequencing.com) beats any chip — it reads every position instead of a
 preselected ~0.02%.
 

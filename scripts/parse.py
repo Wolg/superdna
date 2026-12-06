@@ -5,9 +5,16 @@ All formats normalize to rsID -> (chromosome, position, genotype) with:
   - alleles uppercased and sorted (heterozygous AG == GA)
   - hemizygous Y/MT calls collapsed to a single allele
   - no-calls ("--", "0 0") counted but not stored
+
+The file can be passed exactly as the provider delivers it: plain text, a .zip
+(MyHeritage, 23andMe, AncestryDNA) or a .gz (FamilyTreeDNA). Compression is
+recognised by its magic bytes, not the file name.
 """
 import csv
+import gzip
 import io
+import zipfile
+import zlib
 
 ANCESTRY_CHROM = {"23": "X", "24": "Y", "25": "X", "26": "MT"}
 SNIFF_LINES = 40
@@ -110,15 +117,67 @@ def _data_lines(f):
         yield line
 
 
+def _open_text(path):
+    """A text stream over the raw data, unwrapping a .zip or .gz download."""
+    with open(path, "rb") as f:
+        magic = f.read(4)
+    if magic[:2] == b"\x1f\x8b":
+        return gzip.open(path, "rt", encoding="utf-8", errors="replace")
+    if magic == b"PK\x03\x04":
+        z = zipfile.ZipFile(path)
+        members = [m for m in z.infolist() if not m.is_dir()
+                   and not m.filename.startswith("__MACOSX/")
+                   and m.filename.lower().endswith((".csv", ".txt", ".tsv"))]
+        if not members:
+            z.close()
+            raise ValueError("the .zip holds no .csv or .txt file")
+        # A provider's download holds one raw file; take the largest in case of extras
+        # such as a readme.
+        member = max(members, key=lambda m: m.file_size)
+        raw = z.open(member)
+        return _ClosingText(io.TextIOWrapper(raw, encoding="utf-8", errors="replace"), z)
+    return open(path, encoding="utf-8", errors="replace")
+
+
+class _ClosingText:
+    """A text stream that also closes the zip archive it came from."""
+
+    def __init__(self, stream, archive):
+        self._stream, self._archive = stream, archive
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        return next(self._stream)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self._stream.close()
+        self._archive.close()
+
+
 def parse_genome(path):
-    with open(path, encoding="utf-8", errors="replace") as f:
+    """Parse a raw export; ValueError if it is not one or a compressed copy is damaged."""
+    try:
+        return _parse(path)
+    except (OSError, EOFError, zipfile.BadZipFile, zlib.error) as exc:
+        if isinstance(exc, FileNotFoundError):
+            raise
+        raise ValueError(f"could not read the file ({exc})") from exc
+
+
+def _parse(path):
+    with _open_text(path) as f:
         head = [next(f, "") for _ in range(SNIFF_LINES)]
     fmt = _detect_format(head)
 
     markers = {}
     no_calls = 0
     y_total = 0
-    with open(path, encoding="utf-8", errors="replace") as f:
+    with _open_text(path) as f:
         for rsid, chrom, pos, raw in _iter_rows(fmt, f):
             chrom = chrom.strip().strip('"').upper()
             if chrom == "Y":

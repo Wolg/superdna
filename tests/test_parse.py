@@ -170,3 +170,75 @@ class TestErrors(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestCompressedDownloads(unittest.TestCase):
+    """Providers deliver .zip (MyHeritage, 23andMe, AncestryDNA) or .gz (FamilyTreeDNA)."""
+
+    SAMPLE = os.path.join(os.path.dirname(__file__), "..", "data", "sample_genome.csv")
+
+    def setUp(self):
+        import tempfile
+        self.tmp = tempfile.mkdtemp()
+        self.plain = parse_genome(self.SAMPLE)
+
+    def tearDown(self):
+        import shutil
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def _path(self, name):
+        return os.path.join(self.tmp, name)
+
+    def _same_as_plain(self, genome):
+        self.assertEqual(genome.format, self.plain.format)
+        self.assertEqual(genome._markers, self.plain._markers)
+
+    def test_a_zip_download_parses_without_unzipping(self):
+        import zipfile
+        with zipfile.ZipFile(self._path("dna.zip"), "w") as z:
+            z.write(self.SAMPLE, "MyHeritage_raw_dna_data.csv")
+        self._same_as_plain(parse_genome(self._path("dna.zip")))
+
+    def test_a_gz_download_parses_without_unpacking(self):
+        import gzip
+        with open(self.SAMPLE, "rb") as src, gzip.open(self._path("dna.csv.gz"), "wb") as dst:
+            dst.write(src.read())
+        self._same_as_plain(parse_genome(self._path("dna.csv.gz")))
+
+    def test_compression_is_detected_by_content_not_name(self):
+        import zipfile
+        with zipfile.ZipFile(self._path("no_extension"), "w") as z:
+            z.write(self.SAMPLE, "genome.txt")
+        self._same_as_plain(parse_genome(self._path("no_extension")))
+
+    def test_the_largest_raw_file_in_a_zip_is_used(self):
+        import zipfile
+        with zipfile.ZipFile(self._path("dna.zip"), "w") as z:
+            z.writestr("README.txt", "Thanks for testing with us.\n")
+            z.writestr("__MACOSX/._genome.csv", "junk")
+            z.write(self.SAMPLE, "genome.csv")
+        self._same_as_plain(parse_genome(self._path("dna.zip")))
+
+    def test_a_damaged_download_raises_a_plain_value_error(self):
+        with open(self.SAMPLE, "rb") as f:
+            data = f.read()
+        import zipfile
+        with zipfile.ZipFile(self._path("dna.zip"), "w") as z:
+            z.writestr("genome.csv", data)
+        with open(self._path("dna.zip"), "rb") as f:
+            head = f.read(200)
+        with open(self._path("broken.zip"), "wb") as f:
+            f.write(head)
+        with open(self._path("broken.gz"), "wb") as f:
+            f.write(b"\x1f\x8b\x08\x00" + b"\x00" * 20)
+        for name in ("broken.zip", "broken.gz"):
+            with self.subTest(file=name):
+                with self.assertRaises(ValueError):
+                    parse_genome(self._path(name))
+
+    def test_a_zip_with_no_raw_file_is_refused(self):
+        import zipfile
+        with zipfile.ZipFile(self._path("photos.zip"), "w") as z:
+            z.writestr("photo.jpg", b"\xff\xd8")
+        with self.assertRaises(ValueError):
+            parse_genome(self._path("photos.zip"))

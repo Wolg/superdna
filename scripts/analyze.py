@@ -276,12 +276,12 @@ def main(argv=None):
     if not os.path.exists(args.genome_file):
         fail(f"file not found: {args.genome_file}")
     if os.path.getsize(args.genome_file) == 0:
-        fail(f"{args.genome_file} is empty — if your download is a .zip, unzip it first")
+        fail(f"{args.genome_file} is empty — download it again from your testing company")
     try:
         genome = parse_genome(args.genome_file)
     except ValueError:
         fail(f"unrecognized DNA file format. Supported raw exports: {SUPPORTED_FORMATS}. "
-             "If your download is a .zip, unzip it first.")
+             "A .zip or .gz straight from the provider is fine.")
 
     deep_db = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cache", "deep.sqlite")
     results = analyze_genome(genome, args.markers, gated_topics=gated, deep_db=deep_db,
