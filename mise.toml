@@ -1,0 +1,55 @@
+# Optional: tool versions and short commands for working on superDNA with mise
+# (https://mise.jdx.dev). Nothing here is required; every task is a plain python3
+# command that also works without mise.
+
+[tools]
+python = "3.13"
+# Only the page-rendering tests use Node; they skip when it is missing.
+node = "22"
+
+[tasks.test]
+description = "Run the test suite"
+run = "python -m unittest discover -s tests"
+
+[tasks.analyze]
+description = "Analyze a raw DNA file into reports/results.json"
+usage = '''
+arg "<file>" help="Raw data export as downloaded: .csv, .txt, .zip or .gz"
+flag "--gated <topics>" help="High-stakes topics to opt in to, comma-separated (alzheimers,parkinsons,hereditary-cancer)"
+'''
+run = '''
+python scripts/analyze.py "${usage_file?}" --out reports/results.json ${usage_gated:+--gated "$usage_gated"} > /dev/null
+echo "results written to reports/results.json"
+'''
+
+[tasks.report]
+description = "Build the HTML report (or a game sheet) from reports/results.json"
+usage = '''
+flag "--theme <theme>" help="monograph, or a game skin" default="monograph" {
+  choices "monograph" "terminal" "fantasy" "tabletop" "starship"
+}
+'''
+run = '''
+out="reports/report.html"
+if [ "${usage_theme?}" != "monograph" ]; then out="reports/${usage_theme}.html"; fi
+python scripts/generate_report.py reports/results.json --theme "$usage_theme" --out "$out"
+'''
+
+[tasks.demo]
+description = "Build the report from the fictional sample genome"
+run = '''
+python scripts/analyze.py data/sample_genome.csv --out reports/demo-results.json > /dev/null
+python scripts/generate_report.py reports/demo-results.json --out reports/demo.html
+'''
+
+[tasks.duel]
+description = "Write an offline duel page from two battle cards"
+usage = '''
+arg "<card_a>" help="First battle card code (SDNA1.…)"
+arg "<card_b>" help="Second battle card code"
+'''
+run = 'python scripts/duel.py "${usage_card_a?}" "${usage_card_b?}" --out reports/duel.html'
+
+[tasks.setup-deep]
+description = "Download ClinVar and PharmGKB for deep mode (about 300 MB, one time)"
+run = "python scripts/setup_deep.py"

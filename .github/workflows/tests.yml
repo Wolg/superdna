@@ -28,3 +28,20 @@ jobs:
           node-version: "22"
       - name: Run the test suite (standard library only)
         run: python -m unittest discover -s tests -v
+
+  mise:
+    name: mise tasks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v5
+      - name: Run the tasks in mise.toml against the fictional sample genome
+        run: |
+          mise run test
+          mise run demo
+          test -s reports/demo.html
+          mise run analyze data/sample_genome.csv
+          mise run report
+          mise run report --theme tabletop
+          test -s reports/report.html
+          test -s reports/tabletop.html

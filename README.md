@@ -24,6 +24,7 @@ locally, with a personalized narrative.*
 - [Install and run](#install-and-run) — start here
   - [As a Claude Code skill](#as-a-claude-code-skill)
   - [CLI only, without Claude](#cli-only-without-claude)
+  - [With mise](#with-mise-optional)
   - [Deep mode](#deep-mode-optional)
 - [Supported input, and where to get your file](#supported-input)
   - [Getting your raw data file](#getting-your-raw-data-file)
@@ -76,6 +77,23 @@ unless you ask for them:
 python3 scripts/analyze.py <your-file> --out reports/results.json \
   --gated alzheimers,parkinsons,hereditary-cancer
 ```
+
+### With mise (optional)
+
+If you use [mise](https://mise.jdx.dev), the repo's `mise.toml` pins Python (and Node,
+which only the page-rendering tests use) and gives the common commands short names:
+
+```bash
+mise install                          # Python 3.13 and Node 22 for this folder
+mise run demo                         # report from the fictional sample genome
+mise run analyze ~/Downloads/your_file.zip
+mise run report                       # reports/report.html
+mise run report --theme tabletop      # or terminal, fantasy, starship
+mise run test
+```
+
+`mise tasks` lists them all. Each one is a plain `python3` command underneath, so nothing
+depends on mise.
 
 ### Deep mode (optional)
 
