@@ -1,6 +1,6 @@
-# superdna 🧬
+# superDNA 🧬
 
-**Read the rest of your DNA test, on your own machine.** superdna is a
+**Read the rest of your DNA test, on your own machine.** superDNA is a
 [Claude Code](https://claude.com/claude-code) skill (with a plain-Python CLI underneath)
 that takes the raw data file your testing company already lets you download and builds a
 single-file HTML report from it: deep ancestry with the migration story behind your paternal
@@ -101,7 +101,7 @@ those paid reports. They're sitting in the raw data file your provider lets you 
 today. What you were being sold was the interpretation — and interpretation comes from
 public science: ClinVar, PharmGKB, the GWAS Catalog, 1000 Genomes, dbSNP.
 
-superdna brings that public science to your file, on your own machine, instead of shipping
+superDNA brings that public science to your file, on your own machine, instead of shipping
 your genome to someone's server. It reads what your test already measured and explains it,
 with a citation on every claim. It is not a clinically validated health report and does not
 pretend to be — see [honest limitations](#honest-limitations) below.

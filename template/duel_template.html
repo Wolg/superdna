@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; form-action 'none'; base-uri 'none'; object-src 'none'">
-<title>superdna duel</title>
+<title>superDNA duel</title>
+<meta name="description" content="A DNA duel between friends: two superDNA character sheets, best of five rounds of dice.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="superDNA">
+<meta property="og:title" content="You've been challenged to a DNA duel">
+<meta property="og:description" content="Two superDNA character sheets, best of five rounds of dice. Make your own battle card to fight back.">
+<meta property="og:image" content="https://superdna.wolg.dev/img/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root {
   --paper: #F9F8F4; --card: #FFFFFF; --ink: #22271F; --muted: #5F6459; --hairline: #E3E1D8;
@@ -81,7 +90,7 @@ textarea { width: 100%; min-height: 76px; font: 13px/1.4 var(--mono); padding: 1
 <body>
 <div class="wrap">
 <header class="bar">
-  <a class="mark" href="https://superdna.wolg.dev/">superdna</a>
+  <a class="mark" href="https://superdna.wolg.dev/">superDNA</a>
   <span class="fine">duel</span>
 </header>
 
@@ -112,7 +121,7 @@ textarea { width: 100%; min-height: 76px; font: 13px/1.4 var(--mono); padding: 1
   <section class="enter" id="enter">
     <h2 id="enter-title">Enter two battle cards</h2>
     <ol id="steps">
-      <li>Each of you builds a game sheet with superdna, using the same skin: in the
+      <li>Each of you builds a game sheet with superDNA, using the same skin: in the
         <a href="https://superdna.wolg.dev/try/">browser version</a> or the installed one.</li>
       <li>On the sheet, choose "Make a battle card", pick a nickname, and copy the code.</li>
       <li>Paste both codes here.</li>
@@ -173,7 +182,7 @@ window.DUEL_CARDS = /*__DUEL_CARDS__*/null;
     code = String(code || "").trim();
     if (!code) throw new Error("A card code is empty.");
     if (code.length > MAX.code || code.indexOf(PREFIX) !== 0) {
-      throw new Error("That isn't a superdna battle card. Card codes start with " + PREFIX);
+      throw new Error("That isn't a superDNA battle card. Card codes start with " + PREFIX);
     }
     let c;
     try { c = JSON.parse(b64urlDecode(code.slice(PREFIX.length))); }

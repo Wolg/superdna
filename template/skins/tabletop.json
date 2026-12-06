@@ -1,6 +1,6 @@
 {
   "name": "tabletop",
-  "title": "superdna adventurer's record",
+  "title": "superDNA adventurer's record",
   "words": {
     "stat": "ability", "stats": "abilities",
     "tabs": { "stats": "Abilities", "perks": "Features", "data": "Genotypes", "med": "Medical", "origin": "Lineage" },

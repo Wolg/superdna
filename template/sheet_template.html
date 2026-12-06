@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>superdna sheet</title>
+<title>superDNA sheet</title>
 <style>
 /* Structure shared by every skin. A skin's stylesheet, injected below, sets the
    variables and adds its own furniture; it never has to restate the layout. */
@@ -150,7 +150,7 @@ a { color: var(--accent); }
 <div class="wrap">
 
 <header>
-  <h1 id="sheet-title">superdna</h1>
+  <h1 id="sheet-title">superDNA</h1>
   <div class="sub" id="sub-meta"></div>
   <div class="sub">compiled __GENERATED__ &middot; build __VERSION__ &middot; computed locally, no network</div>
 </header>
@@ -230,7 +230,7 @@ a { color: var(--accent); }
 <footer>
   <h2>Provenance</h2>
   <dl>
-    <div><dt>Produced by</dt><dd>superdna __VERSION__, run locally on __GENERATED__</dd></div>
+    <div><dt>Produced by</dt><dd>superDNA __VERSION__, run locally on __GENERATED__</dd></div>
     <div><dt>Source</dt><dd id="prov-source"></dd></div>
     <div><dt>Assay</dt><dd id="prov-assay"></dd></div>
     <div><dt>Status</dt><dd><strong>Not a clinical laboratory result.</strong> No CLIA-certified
@@ -302,8 +302,8 @@ window.STATS = /*__STATS_JSON__*/null;
   const medCategories = Object.keys(medFindings);
 
   /* ── skin words and header ── */
-  document.title = SKIN.title || "superdna sheet";
-  $("sheet-title").textContent = SKIN.title || "superdna sheet";
+  document.title = SKIN.title || "superDNA sheet";
+  $("sheet-title").textContent = SKIN.title || "superDNA sheet";
   const tabWords = WORDS.tabs || {};
   ["stats", "perks", "data", "med", "origin"].forEach((k) => {
     if (tabWords[k]) $("tab-btn-" + k).textContent = tabWords[k];
@@ -399,7 +399,7 @@ window.STATS = /*__STATS_JSON__*/null;
         const rolled = s.mode === "rolled";
         const tag = rolled
           ? '<span class="tag rolled">◇ rolled</span>'
-          : `<span class="tag">◆ ${num(s.markers)} markers · ${num(s.signal)} signal</span>`;
+          : `<span class="tag">◆ ${num(s.markers)} ${num(s.markers) === 1 ? "marker" : "markers"} · ${num(s.signal)} signal</span>`;
         const mod = SKIN.modifier
           ? `<span class="stat-mod">${Math.floor((value - 10) / 2) >= 0 ? "+" : "−"}${Math.abs(Math.floor((value - 10) / 2))}</span>`
           : "";

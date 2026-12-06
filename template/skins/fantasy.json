@@ -1,6 +1,6 @@
 {
   "name": "fantasy",
-  "title": "superdna character sheet",
+  "title": "superDNA character sheet",
   "words": {
     "stat": "skill", "stats": "skills",
     "tabs": { "stats": "Skills", "perks": "Perks", "data": "Data", "med": "Med", "origin": "Bloodline" },
