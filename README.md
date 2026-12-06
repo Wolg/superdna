@@ -29,6 +29,7 @@ locally, with a personalized narrative.*
 - [Why this exists](#why-this-exists)
 - [What's in the report](#whats-in-the-report)
 - [Game-styled sheets](#game-styled-sheets)
+  - [Duels with friends](#duels-with-friends)
 - [Privacy model](#privacy-model)
 - [How the analysis works](#how-the-analysis-works)
 - [Honest limitations](#honest-limitations)
@@ -160,6 +161,25 @@ the rolls, so no sheet rewards one population's common genotype over another's. 
 markers that do score still differ somewhat in frequency between populations, as
 nearly every variant does, so treat the numbers as a game rather than a comparison.
 Your lineage is reported as measured rather than translated into a fantasy race.
+
+### Duels with friends
+
+Two people with sheets of the same skin can fight. Under "Duel a friend", each sheet's
+"Make a battle card" button produces a short code holding a nickname, the skin, the
+emblem, and each stat's name and number. It holds no genotypes, no rsIDs and nothing
+from the medical tab. Send your card as a link, your friend adds theirs, and the duel
+page plays best of five rounds. Each round both players roll a d20 and add a bonus of at most ±4 from
+the stat in play, so the dice decide most of it. The dice are seeded from both cards,
+so both of you see the same fight, and a rematch reseeds them.
+
+Duels run at [superdna.wolg.dev/duel](https://superdna.wolg.dev/duel/), or offline:
+
+```bash
+python3 scripts/duel.py SDNA1.… SDNA1.… --out reports/duel.html
+```
+
+Cards are not signed, so anyone can edit their numbers. Treat it as a game between
+friends, not a measurement of anyone.
 
 ## Supported input
 

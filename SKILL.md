@@ -163,6 +163,13 @@ measured and is never translated into a game identity, and ancestry-informative
 markers do not affect any score. Offer the emblem instead (the star, class or station),
 which comes from their derived stats.
 
+If the user wants to duel a friend, tell them to open their sheet, use "Duel a friend"
+to make a battle card, and send the challenge link. To run a duel offline from two card
+codes, use `python3 "$SKILL_DIR/scripts/duel.py" CODE_A CODE_B --out
+"$SKILL_DIR/reports/duel.html"`. Both cards must come from the same skin. If they ask who
+"has better DNA", say the duel is decided mostly by dice and the stats come only from
+low-stakes markers, so it says nothing about whose genome is better.
+
 ### 7. Offer deep mode (optional)
 
 If `$SKILL_DIR/cache/deep.sqlite` does not exist (check with `test -f`), offer once:

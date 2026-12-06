@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>superdna duel</title>
+<style>
+:root {
+  --paper: #F9F8F4; --card: #FFFFFF; --ink: #22271F; --muted: #5F6459; --hairline: #E3E1D8;
+  --accent: #1F7A54; --accent-soft: #E7F1EB; --red: #A3271B; --gold: #9A6B00;
+  --serif: 'Iowan Old Style', 'Palatino Nova', 'Palatino Linotype', Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, 'Cascadia Code', Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--sans); }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 24px 72px; }
+.bar { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
+.mark { font: 600 18px var(--serif); color: var(--ink); text-decoration: none; }
+h1 { font: 500 clamp(32px, 5vw, 48px)/1.1 var(--serif); margin: 18px 0 10px; letter-spacing: -0.01em; }
+.lede { font: 19px/1.55 var(--serif); color: var(--muted); margin: 0 0 26px; max-width: 60ch; }
+h2 { font: 500 24px/1.3 var(--serif); margin: 0 0 10px; }
+[hidden] { display: none !important; }
+
+.error { color: var(--red); background: #FBEDEB; border: 1px solid #EFC9C4; border-radius: 10px; padding: 12px 16px; margin: 0 0 22px; }
+
+/* ── the two fighters ── */
+.versus { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 18px; align-items: start; margin: 8px 0 30px; }
+.vs { font: 500 28px var(--serif); color: var(--muted); align-self: center; }
+.fighter { background: var(--card); border: 1px solid var(--hairline); border-radius: 12px; padding: 18px 20px; }
+.fighter.won { border: 2px solid var(--accent); }
+.fighter h3 { font: 500 24px/1.2 var(--serif); margin: 0; overflow-wrap: anywhere; }
+.fighter .emblem { color: var(--muted); margin: 2px 0 12px; font-size: 15px; }
+.fighter table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.fighter td { padding: 3px 0; border-top: 1px solid var(--hairline); }
+.fighter td.v { text-align: right; font: 14px var(--mono); }
+.fighter td.m { text-align: right; width: 3em; font: 13px var(--mono); color: var(--muted); }
+.fighter .rolled { color: var(--gold); font-size: 12.5px; }
+.waiting { border-style: dashed; color: var(--muted); }
+
+/* ── rounds ── */
+.rounds { list-style: none; margin: 0 0 24px; padding: 0; }
+.rounds li { background: var(--card); border: 1px solid var(--hairline); border-radius: 10px; padding: 12px 16px; margin: 0 0 10px; }
+.rounds .stat { font-weight: 600; }
+.rounds .roll { font: 14px var(--mono); color: var(--muted); }
+.rounds .taker { color: var(--accent); font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  .rounds li { animation: land 380ms ease-out both; }
+  .rounds li:nth-child(2) { animation-delay: 420ms; }
+  .rounds li:nth-child(3) { animation-delay: 840ms; }
+  .rounds li:nth-child(4) { animation-delay: 1260ms; }
+  .rounds li:nth-child(5) { animation-delay: 1680ms; }
+  .verdict { animation: land 380ms ease-out both; animation-delay: var(--verdict-delay, 0ms); }
+  @keyframes land { from { opacity: 0; transform: translateY(6px); } }
+}
+.verdict { font: 500 30px/1.2 var(--serif); margin: 0 0 6px; }
+.fine { color: var(--muted); font-size: 15px; max-width: 64ch; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+.btn { display: inline-block; padding: 10px 16px; border-radius: 8px; font: 600 15.5px var(--sans); text-decoration: none; cursor: pointer; border: 1px solid var(--hairline); background: var(--card); color: var(--ink); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ── entering cards ── */
+.enter { background: var(--card); border: 1px solid var(--hairline); border-radius: 12px; padding: 20px 22px; margin: 0 0 24px; }
+.enter ol { margin: 6px 0 16px; padding-left: 22px; }
+.enter li { margin: 4px 0; }
+label.code { display: block; font-weight: 600; margin: 12px 0 6px; }
+textarea { width: 100%; min-height: 76px; font: 13px/1.4 var(--mono); padding: 10px 12px; border: 1px solid var(--hairline); border-radius: 8px; background: var(--paper); resize: vertical; }
+.rules { margin: 34px 0 0; border-top: 1px solid var(--hairline); padding-top: 22px; }
+.rules p { color: var(--muted); max-width: 70ch; }
+
+@media (max-width: 680px) {
+  .versus { grid-template-columns: 1fr; }
+  .vs { justify-self: center; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="mark" href="https://superdna.wolg.dev/">superdna</a>
+  <span class="fine">duel</span>
+</header>
+
+<main>
+  <h1 id="title">DNA duel</h1>
+  <p class="lede" id="lede">Two friends, two character sheets, best of five rounds of dice. Stats come only
+    from low-stakes markers, and the dice do most of the work.</p>
+
+  <p class="error" id="error" role="alert" hidden></p>
+
+  <div class="versus" id="versus" hidden>
+    <section class="fighter" id="fighter-a"></section>
+    <div class="vs" aria-hidden="true">vs</div>
+    <section class="fighter" id="fighter-b"></section>
+  </div>
+
+  <section id="fight" hidden aria-live="polite">
+    <ol class="rounds" id="rounds"></ol>
+    <p class="verdict" id="verdict"></p>
+    <p class="fine" id="verdict-note"></p>
+    <div class="actions">
+      <button class="btn primary" type="button" id="rematch">Rematch</button>
+      <button class="btn" type="button" id="copy-link">Copy link to this duel</button>
+    </div>
+    <p class="fine" id="copy-status" role="status"></p>
+  </section>
+
+  <section class="enter" id="enter">
+    <h2 id="enter-title">Enter two battle cards</h2>
+    <ol id="steps">
+      <li>Each of you builds a game sheet with superdna, using the same skin: in the
+        <a href="https://superdna.wolg.dev/try/">browser version</a> or the installed one.</li>
+      <li>On the sheet, choose "Make a battle card", pick a nickname, and copy the code.</li>
+      <li>Paste both codes here.</li>
+    </ol>
+    <label class="code" for="code-a" id="label-a">First card</label>
+    <textarea id="code-a" spellcheck="false" autocomplete="off" placeholder="SDNA1.…"></textarea>
+    <label class="code" for="code-b" id="label-b">Second card</label>
+    <textarea id="code-b" spellcheck="false" autocomplete="off" placeholder="SDNA1.…"></textarea>
+    <div class="actions"><button class="btn primary" type="button" id="go">Fight</button></div>
+  </section>
+
+  <section class="rules">
+    <h2>How a duel works</h2>
+    <p>Best of five rounds: the first to win three takes the duel. Each round picks one stat from your sheets, and both of
+      you roll a 20-sided die and add a bonus from that stat, between −4 and +4. A tied round is
+      rolled again. The dice are seeded from both cards, so you both see the same fight, and a
+      rematch reseeds them.</p>
+    <p>A battle card holds a nickname, the sheet's skin, its emblem and its stat numbers. It
+      holds no genotypes, no rsIDs and nothing from the medical tab. Cards are not signed, so
+      treat this as a game between friends, not a measurement of anyone.</p>
+  </section>
+</main>
+</div>
+
+<script>
+window.DUEL_CARDS = /*__DUEL_CARDS__*/null;
+</script>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const PREFIX = "SDNA1.";
+  const MAX = { name: 24, label: 28, key: 32, skin: 32, emblem: 40, stats: 12, code: 4000,
+    number: 10000, rematch: 99999 };
+  const FIELDS = ["v", "k", "n", "e", "f", "c", "s"];
+  // Control and formatting characters (bidi overrides, zero-width marks) could make a
+  // name rewrite the line it sits in, so a card that carries any is refused.
+  const HIDDEN = /[\p{Cc}\p{Cf}]/u;
+
+  /* ── card codes ── */
+  function b64urlDecode(s) {
+    const b64 = s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4);
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  }
+
+  function b64urlEncode(text) {
+    let bin = "";
+    new TextEncoder().encode(text).forEach((b) => { bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  // Everything a card says is checked here before anything is drawn from it. A card
+  // that fails any check is refused whole rather than partly trusted.
+  function decodeCard(code) {
+    code = String(code || "").trim();
+    if (!code) throw new Error("A card code is empty.");
+    if (code.length > MAX.code || code.indexOf(PREFIX) !== 0) {
+      throw new Error("That isn't a superdna battle card. Card codes start with " + PREFIX);
+    }
+    let c;
+    try { c = JSON.parse(b64urlDecode(code.slice(PREFIX.length))); }
+    catch (e) { throw new Error("A card code is damaged. Copy it again in full."); }
+    const int = (v) => Number.isInteger(v) && Math.abs(v) <= MAX.number;
+    const str = (v, max) => typeof v === "string" && v.length > 0 && v.length <= max
+      && !HIDDEN.test(v);
+    if (!c || typeof c !== "object" || Array.isArray(c)
+        || Object.keys(c).some((k) => FIELDS.indexOf(k) < 0)
+        || c.v !== 1 || !str(c.k, MAX.skin) || !str(c.n, MAX.name) || !int(c.f) || !int(c.c)
+        || !(c.f < c.c) || !Array.isArray(c.s) || !c.s.length || c.s.length > MAX.stats
+        || (c.e !== undefined && c.e !== null && !str(c.e, MAX.emblem))) {
+      throw new Error("A card code is not in a format this page understands.");
+    }
+    const keys = new Set();
+    c.s.forEach((s) => {
+      if (!Array.isArray(s) || s.length !== 4 || !str(s[0], MAX.key) || !str(s[1], MAX.label)
+          || !int(s[2]) || s[2] < c.f || s[2] > c.c || (s[3] !== "d" && s[3] !== "r")
+          || keys.has(s[0])) {
+        throw new Error("A card has a stat this page can't read.");
+      }
+      keys.add(s[0]);
+    });
+    // Rebuilt from the checked fields only, so a link or seed made from this card can
+    // never carry anything the card was not allowed to hold.
+    const clean = { v: 1, k: c.k, n: c.n, e: c.e || null, f: c.f, c: c.c,
+      s: c.s.map((s) => [s[0], s[1], s[2], s[3]]) };
+    return { code: PREFIX + b64urlEncode(JSON.stringify(clean)), skin: c.k, name: c.n,
+      emblem: c.e || "", floor: c.f, ceil: c.c,
+      stats: c.s.map((s) => ({ key: s[0], label: s[1], value: s[2], rolled: s[3] === "r" })) };
+  }
+
+  function sameSheet(a, b) {
+    if (a.skin !== b.skin) {
+      throw new Error(`These cards come from different skins (${a.skin} and ${b.skin}). ` +
+        "Both players need a card from the same skin.");
+    }
+    const ka = a.stats.map((s) => s.key).sort(), kb = b.stats.map((s) => s.key).sort();
+    const same = ka.length === kb.length && ka.every((k, i) => k === kb[i]);
+    if (!same || a.floor !== b.floor || a.ceil !== b.ceil) {
+      throw new Error("These cards don't share the same stats. Build both with the current version.");
+    }
+  }
+
+  /* ── dice ── */
+  // A small seeded generator (cyrb128 into sfc32). It only has to be the same on
+  // every machine, not unpredictable.
+  function cyrb128(str) {
+    let h1 = 1779033703, h2 = 3144134277, h3 = 1013904242, h4 = 2773480762;
+    for (let i = 0, k; i < str.length; i++) {
+      k = str.charCodeAt(i);
+      h1 = h2 ^ Math.imul(h1 ^ k, 597399067); h2 = h3 ^ Math.imul(h2 ^ k, 2869860233);
+      h3 = h4 ^ Math.imul(h3 ^ k, 951274213); h4 = h1 ^ Math.imul(h4 ^ k, 2716044179);
+    }
+    h1 = Math.imul(h3 ^ (h1 >>> 18), 597399067); h2 = Math.imul(h4 ^ (h2 >>> 22), 2869860233);
+    h3 = Math.imul(h1 ^ (h3 >>> 17), 951274213); h4 = Math.imul(h2 ^ (h4 >>> 19), 2716044179);
+    return [(h1 ^ h2 ^ h3 ^ h4) >>> 0, (h2 ^ h1) >>> 0, (h3 ^ h1) >>> 0, (h4 ^ h1) >>> 0];
+  }
+  function sfc32(a, b, c, d) {
+    return function () {
+      a >>>= 0; b >>>= 0; c >>>= 0; d >>>= 0;
+      let t = (a + b) | 0; a = b ^ (b >>> 9); b = (c + (c << 3)) | 0;
+      c = (c << 21) | (c >>> 11); d = (d + 1) | 0; t = (t + d) | 0; c = (c + t) | 0;
+      return (t >>> 0) / 4294967296;
+    };
+  }
+
+  // A stat's bonus: its place in the scale mapped to -4..+4. Damped sheets keep most
+  // derived stats near the middle, so most bonuses are 0 or ±1 and the die decides.
+  function bonus(card, value) {
+    const n = (value - card.floor) / (card.ceil - card.floor);
+    return Math.max(-4, Math.min(4, Math.round((n - 0.5) * 8)));
+  }
+
+  function play(a, b, rematch) {
+    // Order-free seed: the same two cards give the same fight whichever is "first".
+    const [p, q] = [a, b].sort((x, y) => (x.code < y.code ? -1 : x.code > y.code ? 1 : 0));
+    const rand = sfc32(...cyrb128(`${p.code}|${q.code}|${rematch}`));
+    const d20 = () => 1 + Math.floor(rand() * 20);
+    const order = a.stats.map((s) => s.key).sort();
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    const statOf = (card, key) => card.stats.find((s) => s.key === key);
+    const rounds = [];
+    const wins = new Map([[p.code, 0], [q.code, 0]]);
+    for (let r = 0; r < 5 && wins.get(p.code) < 3 && wins.get(q.code) < 3; r++) {
+      const key = order[r % order.length];
+      const sp = statOf(p, key), sq = statOf(q, key);
+      const bp = bonus(p, sp.value), bq = bonus(q, sq.value);
+      let rp, rq, rerolls = 0;
+      do { rp = d20(); rq = d20(); rerolls++; } while (rp + bp === rq + bq && rerolls < 50);
+      // Fifty ties in a row (about 1e-65) falls back to the higher stat, then to the
+      // first card in seed order, so play() always ends without bending the dice.
+      const tied = rp + bp === rq + bq;
+      const pWins = tied ? sp.value >= sq.value : rp + bp > rq + bq;
+      const winner = pWins ? p : q;
+      wins.set(winner.code, wins.get(winner.code) + 1);
+      const byCode = { [p.code]: { roll: rp, bonus: bp, stat: sp }, [q.code]: { roll: rq, bonus: bq, stat: sq } };
+      rounds.push({ key, label: sp.label, a: byCode[a.code], b: byCode[b.code],
+        winner: winner === a ? "a" : "b", rerolls: rerolls - 1 });
+    }
+    const aw = wins.get(a.code), bw = wins.get(b.code);
+    return { rounds, score: [aw, bw], winner: aw > bw ? "a" : "b" };
+  }
+
+  window.SuperdnaDuel = { decodeCard, sameSheet, play, bonus };
+
+  /* ── page ── */
+  const signed = (n) => (n > 0 ? "+" + n : n < 0 ? "−" + Math.abs(n) : "+0");
+
+  function fighterHTML(el, card, label) {
+    el.textContent = "";
+    el.classList.remove("waiting", "won");
+    const h = document.createElement("h3"); h.textContent = card.name; el.appendChild(h);
+    const e = document.createElement("div"); e.className = "emblem";
+    e.textContent = (card.emblem ? card.emblem + " · " : "") + card.skin + " sheet";
+    el.appendChild(e);
+    const t = document.createElement("table");
+    card.stats.forEach((s) => {
+      const tr = t.insertRow();
+      const name = tr.insertCell(); name.textContent = s.label;
+      if (s.rolled) { const r = document.createElement("span"); r.className = "rolled"; r.textContent = " rolled"; name.appendChild(r); }
+      const v = tr.insertCell(); v.className = "v"; v.textContent = String(s.value);
+      const m = tr.insertCell(); m.className = "m"; m.textContent = signed(bonus(card, s.value));
+      m.title = "Bonus added to this stat's rolls";
+    });
+    el.appendChild(t);
+    el.setAttribute("aria-label", label + ": " + card.name);
+  }
+
+  function waitingFor(el, skin) {
+    el.textContent = "";
+    el.classList.add("waiting");
+    el.classList.remove("won");
+    const h = document.createElement("h3"); h.textContent = "Your card goes here"; el.appendChild(h);
+    const p = document.createElement("p");
+    p.textContent = `Build a ${skin} sheet, make a battle card, and paste it below.`;
+    el.appendChild(p);
+  }
+
+  let state = { a: null, b: null, r: 0 };
+
+  function readHash() {
+    const params = new URLSearchParams((location.hash || "").replace(/^#/, ""));
+    const r = parseInt(params.get("r") || "0", 10);
+    return { a: params.get("a"), b: params.get("b"),
+      r: Number.isInteger(r) && r >= 0 && r <= MAX.rematch ? r : 0 };
+  }
+
+  function linkFor(a, b, r) {
+    const params = new URLSearchParams();
+    if (a) params.set("a", a.code);
+    if (b) params.set("b", b.code);
+    if (r) params.set("r", String(r));
+    return "https://superdna.wolg.dev/duel/#" + params.toString();
+  }
+
+  function fail(msg) { const el = $("error"); el.textContent = msg; el.hidden = false; }
+  function clearError() { $("error").hidden = true; $("error").textContent = ""; }
+
+  const DEFAULTS = { title: $("title").textContent, lede: $("lede").textContent,
+    enter: $("enter-title").textContent, labelA: $("label-a").textContent,
+    labelB: $("label-b").textContent };
+
+  function render() {
+    const { a, b, r } = state;
+    $("title").textContent = DEFAULTS.title;
+    $("lede").textContent = DEFAULTS.lede;
+    $("enter-title").textContent = DEFAULTS.enter;
+    $("label-a").textContent = DEFAULTS.labelA;
+    $("label-b").textContent = DEFAULTS.labelB;
+    $("versus").hidden = !a && !b;
+    $("fight").hidden = true;
+    $("enter").hidden = false;
+    if (a) fighterHTML($("fighter-a"), a, "First player");
+    if (b) fighterHTML($("fighter-b"), b, "Second player");
+    if (a && !b) {
+      waitingFor($("fighter-b"), a.skin);
+      $("title").textContent = `${a.name} challenges you`;
+      $("lede").textContent = `Make a ${a.skin} battle card of your own and paste it below to fight.`;
+      $("enter-title").textContent = "Answer the challenge";
+      $("code-a").value = a.code;
+      $("label-a").textContent = `${a.name}'s card`;
+      $("label-b").textContent = "Your card";
+    }
+    if (!(a && b)) return;
+    sameSheet(a, b);
+    const result = play(a, b, r);
+    $("title").textContent = `${a.name} vs ${b.name}`;
+    $("lede").textContent = "Best of five rounds of dice. Stats add a small bonus.";
+    const list = $("rounds");
+    list.textContent = "";
+    result.rounds.forEach((round, i) => {
+      const li = document.createElement("li");
+      const head = document.createElement("div");
+      const st = document.createElement("span"); st.className = "stat";
+      st.textContent = `Round ${i + 1}: ${round.label}`;
+      head.appendChild(st);
+      li.appendChild(head);
+      const rolls = document.createElement("div"); rolls.className = "roll";
+      const line = (card, side) => `${card.name} ${side.roll} ${signed(side.bonus)} = ${side.roll + side.bonus}`;
+      rolls.textContent = `${line(a, round.a)}   ·   ${line(b, round.b)}` +
+        (round.rerolls ? `   (tied ${round.rerolls === 1 ? "once" : round.rerolls + " times"}, rolled again)` : "");
+      li.appendChild(rolls);
+      const taker = document.createElement("div"); taker.className = "taker";
+      taker.textContent = `${round.winner === "a" ? a.name : b.name} takes it`;
+      li.appendChild(taker);
+      list.appendChild(li);
+    });
+    const champ = result.winner === "a" ? a : b;
+    $("fighter-" + result.winner).classList.add("won");
+    const verdict = $("verdict");
+    verdict.style.setProperty("--verdict-delay", `${result.rounds.length * 420}ms`);
+    // Restart the entrance on a rematch, so the verdict waits for the new rounds.
+    verdict.style.animation = "none";
+    void verdict.offsetWidth;
+    verdict.style.animation = "";
+    $("verdict").textContent = `${champ.name} wins ${Math.max(...result.score)}–${Math.min(...result.score)}`;
+    $("verdict-note").textContent = r
+      ? `Rematch ${r}. The dice decided most of it.`
+      : "The dice decided most of it. A rematch reseeds them.";
+    $("fight").hidden = false;
+    $("enter").hidden = true;
+  }
+
+  // Returns whether the cards were valid and drawn, so callers only put good pairs
+  // into the address bar.
+  function load(codes) {
+    clearError();
+    try {
+      const next = { a: codes.a ? decodeCard(codes.a) : null,
+        b: codes.b ? decodeCard(codes.b) : null, r: codes.r || 0 };
+      if (next.a && next.b && next.a.code === next.b.code) {
+        throw new Error("Both cards are the same card. Each player needs their own.");
+      }
+      if (next.a && next.b) sameSheet(next.a, next.b);
+      state = next;
+      render();
+      return true;
+    } catch (e) {
+      fail(e.message);
+      return false;
+    }
+  }
+
+  $("go").addEventListener("click", () => {
+    const a = $("code-a").value, b = $("code-b").value;
+    if (!a.trim() || !b.trim()) { fail("Paste both card codes first."); return; }
+    if (load({ a, b, r: 0 })) {
+      history.replaceState(null, "", "#" + linkFor(state.a, state.b, 0).split("#")[1]);
+    }
+  });
+  $("rematch").addEventListener("click", () => {
+    state.r = state.r >= MAX.rematch ? 1 : state.r + 1;
+    history.replaceState(null, "", "#" + linkFor(state.a, state.b, state.r).split("#")[1]);
+    render();
+  });
+  $("copy-link").addEventListener("click", async () => {
+    const url = linkFor(state.a, state.b, state.r);
+    try { await navigator.clipboard.writeText(url); $("copy-status").textContent = "Link copied. Send it to your friend."; }
+    catch (e) { $("copy-status").textContent = url; }
+  });
+
+  // A file written by scripts/duel.py carries its own cards; its link can still carry
+  // a rematch number, so a reloaded rematch shows the same fight it did before.
+  const injected = window.DUEL_CARDS;
+  const fromPage = () => {
+    const h = readHash();
+    if (injected && (injected.a || injected.b)) return { a: injected.a, b: injected.b, r: h.r };
+    return h;
+  };
+  const start = fromPage();
+  if (start.a || start.b) load(start);
+  window.addEventListener("hashchange", () => {
+    const next = fromPage();
+    if (next.a || next.b) load(next);
+  });
+})();
+</script>
+</body>
+</html>

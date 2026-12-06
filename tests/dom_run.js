@@ -49,7 +49,9 @@ const document = {
 };
 const window = { document, addEventListener() {}, matchMedia() { return { matches: false, addEventListener() {} }; } };
 const context = vm.createContext({ window, document, console, Number, Math, JSON, String,
-  Array, Object, Date, Intl, RegExp, setTimeout() {}, requestAnimationFrame() {} });
+  Array, Object, Date, Intl, RegExp, Error, Set, Map, Uint8Array, TextEncoder, TextDecoder,
+  atob, btoa, URLSearchParams, navigator: {}, location: { hash: "", search: "" },
+  history: { replaceState() {} }, setTimeout() {}, requestAnimationFrame() {} });
 
 for (const code of scripts) vm.runInContext(code, context, { filename: process.argv[2] });
 
