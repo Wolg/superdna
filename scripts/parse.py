@@ -13,6 +13,7 @@ recognised by its magic bytes, not the file name.
 import csv
 import gzip
 import io
+import re
 import zipfile
 import zlib
 
@@ -56,6 +57,11 @@ class Genome:
             "has_mt": "MT" in chroms,
             "sex_inference": "male" if male else "female",
         }
+
+
+# A genotype is one or two alleles: bases, or D/I for deletions and insertions. Any
+# other text in that column is not a call, and it must not travel into a report.
+_GENOTYPE = re.compile(r"[ACGTDI]{1,2}")
 
 
 def _is_no_call(genotype):
@@ -229,5 +235,9 @@ def _parse(path):
             if _is_no_call(raw.strip().strip('"')):
                 no_calls += 1
                 continue
-            markers[rsid] = (chrom, pos, _normalize(chrom, raw))
+            genotype = _normalize(chrom, raw.strip().strip('"'))
+            if not _GENOTYPE.fullmatch(genotype):
+                no_calls += 1
+                continue
+            markers[rsid] = (chrom, pos, genotype)
     return Genome(fmt, markers, no_calls, y_total)

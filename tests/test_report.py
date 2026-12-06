@@ -68,6 +68,16 @@ class TestGenerateReport(unittest.TestCase):
         self.assertNotIn("<!-- <script>", html)
         self.assertIn("<\\u0021-- <script>", html)
 
+    def test_tooltips_never_write_markup(self):
+        """Tooltip text is read back from data attributes, which decode entities, so
+        the tooltip must be built with textContent, never innerHTML."""
+        template = open(os.path.join(os.path.dirname(__file__), "..", "template",
+                                     "report_template.html"), encoding="utf-8").read()
+        body = template.split("function showTip(", 1)[1].split("function hideTip", 1)[0]
+        self.assertNotIn("innerHTML", body)
+        self.assertIn("textContent", body)
+        self.assertNotIn("dataset.geno}</", template)
+
     def test_provenance_states_the_page_is_not_a_clinical_result(self):
         """A clinician handed this page must be able to tell what produced it."""
         from generate_report import VERSION

@@ -404,8 +404,21 @@ window.NARRATIVE = /*__NARRATIVE_JSON__*/null;
 
   /* ── tooltip ── */
   const tip = $("tooltip");
-  function showTip(html, x, y) {
-    tip.innerHTML = html;
+  // Built with textContent only: tooltip text comes back out of data attributes,
+  // which decode entities, so anything placed in innerHTML here could become markup.
+  function showTip(title, detail, mono, x, y) {
+    tip.textContent = "";
+    const b = document.createElement("b");
+    b.textContent = title;
+    tip.appendChild(b);
+    tip.appendChild(document.createElement("br"));
+    tip.appendChild(document.createTextNode(detail));
+    if (mono) {
+      const m = document.createElement("span");
+      m.className = "t-geno";
+      m.textContent = mono;
+      tip.appendChild(m);
+    }
     tip.style.left = Math.min(x + 14, innerWidth - 280) + "px";
     tip.style.top = (y + 16) + "px";
     tip.classList.add("show");
@@ -489,7 +502,7 @@ window.NARRATIVE = /*__NARRATIVE_JSON__*/null;
     $("karyotype").addEventListener("mousemove", (e) => {
       const t = e.target.closest(".tick");
       if (!t) { hideTip(); return; }
-      showTip(`<b>${t.dataset.trait}</b><br>${t.dataset.gene} · <span class="t-geno">${t.dataset.geno}</span>`,
+      showTip(t.dataset.trait, `${t.dataset.gene} · `, t.dataset.geno,
         e.clientX, e.clientY);
     });
     $("karyotype").addEventListener("mouseleave", hideTip);
@@ -563,7 +576,7 @@ window.NARRATIVE = /*__NARRATIVE_JSON__*/null;
     $("admixture").addEventListener("mousemove", (e) => {
       const s = e.target.closest(".admix-seg");
       if (!s) { hideTip(); return; }
-      showTip(`<b>${s.dataset.pop}</b><br>${s.dataset.pct}%`, e.clientX, e.clientY);
+      showTip(s.dataset.pop, `${s.dataset.pct}%`, "", e.clientX, e.clientY);
     });
     $("admixture").addEventListener("mouseleave", hideTip);
   })();
