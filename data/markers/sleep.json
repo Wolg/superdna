@@ -79,7 +79,7 @@
     "genotypes": {
       "CC": {"summary": "Typical melatonin receptor signaling", "effect": "typical"},
       "CG": {"summary": "One G copy: prolonged nighttime melatonin signaling and slightly higher fasting glucose - late-night eating may be a bit worse for you", "effect": "notable"},
-      "GG": {"summary": "Extended melatonin signaling into the morning; higher fasting glucose association - avoid eating close to bedtime", "effect": "notable"}
+      "GG": {"summary": "Extended melatonin signaling into the morning; associated with slightly higher fasting glucose", "effect": "notable"}
     },
     "citations": [{"label": "Prokopenko 2009, PMID 19060907", "url": "https://pubmed.ncbi.nlm.nih.gov/19060907/"}]
   },

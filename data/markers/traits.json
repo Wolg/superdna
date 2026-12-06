@@ -162,11 +162,11 @@
     "stakes": "low",
     "genotypes": {
       "CC": {
-        "summary": "More likely to sneeze when suddenly exposed to bright light",
+        "summary": "Associated in one large study with a higher chance of sneezing in sudden bright light",
         "effect": "notable"
       },
       "CT": {
-        "summary": "Somewhat increased chance of photic sneeze reflex",
+        "summary": "Associated with a slightly higher chance of the photic sneeze reflex",
         "effect": "typical"
       },
       "TT": {

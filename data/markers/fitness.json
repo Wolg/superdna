@@ -31,7 +31,7 @@
     "genotypes": {
       "CC": {"summary": "Associated in some studies with lower tendon/ligament injury risk", "effect": "typical"},
       "CT": {"summary": "Intermediate collagen-related injury profile", "effect": "typical"},
-      "TT": {"summary": "Associated in some studies with higher tendinopathy risk - warm-ups matter", "effect": "notable"}
+      "TT": {"summary": "Associated in some studies with higher tendinopathy risk", "effect": "notable"}
     },
     "citations": [{"label": "SNPedia rs12722", "url": "https://www.snpedia.com/index.php/Rs12722"}]
   }

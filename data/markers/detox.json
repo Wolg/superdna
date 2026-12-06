@@ -55,7 +55,7 @@
     "genotypes": {
       "GG": {"summary": "Pro/Pro - typical selenium-dependent peroxidase activity", "effect": "typical"},
       "AG": {"summary": "One Leu copy: modestly reduced GPX1 activity", "effect": "typical"},
-      "AA": {"summary": "Leu/Leu: reduced peroxidase activity - adequate selenium intake matters more for you", "effect": "notable"}
+      "AA": {"summary": "Leu/Leu: reduced glutathione peroxidase activity in lab studies; the effect on health is unclear", "effect": "notable"}
     },
     "citations": [{"label": "SNPedia rs1050450", "url": "https://www.snpedia.com/index.php/Rs1050450"}]
   },
