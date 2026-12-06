@@ -320,5 +320,33 @@ class TestCompressedDownloads(unittest.TestCase):
         self._same_as_plain(parse_genome(self._path("bom.csv")))
 
 
+    # ── genotype column hygiene ────────────────────────────────────────────────
+
+    def test_markup_in_the_genotype_column_is_not_a_call(self):
+        """A crafted file must not carry text into a report through a genotype."""
+        with open(self.SAMPLE, encoding="utf-8") as f:
+            text = f.read()
+        payload = '<IMG SRC=X ONERROR=&#X61;&#X6C;&#X65;&#X72;&#X74;(1)>'
+        evil = text.replace('"rs12913832","15","28365618","AG"',
+                            f'"rs12913832","15","28365618","{payload}"')
+        self.assertNotEqual(evil, text)
+        with open(self._path("evil.csv"), "w", encoding="utf-8") as f:
+            f.write(evil)
+        genome = parse_genome(self._path("evil.csv"))
+        self.assertIsNone(genome.genotype("rs12913832"))
+        self.assertEqual(genome._no_calls, self.plain._no_calls + 1)
+
+    def test_real_genotype_forms_are_still_calls(self):
+        with open(self.SAMPLE, encoding="utf-8") as f:
+            text = f.read()
+        text = (text.replace('"rs12913832","15","28365618","AG"', '"rs12913832","15","28365618","ga"')
+                    .replace('"rs16891982","5","33951693","GG"', '"rs16891982","5","33951693","DI"'))
+        with open(self._path("forms.csv"), "w", encoding="utf-8") as f:
+            f.write(text)
+        genome = parse_genome(self._path("forms.csv"))
+        self.assertEqual(genome.genotype("rs12913832"), "AG")
+        self.assertEqual(genome.genotype("rs16891982"), "DI")
+
+
 if __name__ == "__main__":
     unittest.main()
