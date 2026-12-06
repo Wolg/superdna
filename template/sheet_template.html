@@ -399,7 +399,7 @@ window.STATS = /*__STATS_JSON__*/null;
         const rolled = s.mode === "rolled";
         const tag = rolled
           ? '<span class="tag rolled">◇ rolled</span>'
-          : `<span class="tag">◆ ${num(s.markers)} markers · ${num(s.signal)} signal</span>`;
+          : `<span class="tag">◆ ${num(s.markers)} ${num(s.markers) === 1 ? "marker" : "markers"} · ${num(s.signal)} signal</span>`;
         const mod = SKIN.modifier
           ? `<span class="stat-mod">${Math.floor((value - 10) / 2) >= 0 ? "+" : "−"}${Math.abs(Math.floor((value - 10) / 2))}</span>`
           : "";
