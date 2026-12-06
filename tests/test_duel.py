@@ -220,6 +220,7 @@ class TestDuelLogic(unittest.TestCase):
         winner_ab = (self.A if ab["winner"] == "a" else self.B)["n"]
         winner_ba = (self.B if ba["winner"] == "a" else self.A)["n"]
         self.assertEqual(winner_ab, winner_ba)
+        self.assertEqual(len(ab["rounds"]), len(ba["rounds"]))
         for x, y in zip(ab["rounds"], ba["rounds"]):
             self.assertEqual(x["key"], y["key"])
             self.assertEqual(x["a"], y["b"])
@@ -234,7 +235,7 @@ class TestDuelLogic(unittest.TestCase):
                 a, b = round_["a"], round_["b"]
                 self.assertNotEqual(a["roll"] + a["bonus"], b["roll"] + b["bonus"])
                 for side in (a, b):
-                    self.assertTrue(1 <= side["roll"] <= 21)  # 21 only on the tie fallback
+                    self.assertTrue(1 <= side["roll"] <= 20)
                     self.assertTrue(-4 <= side["bonus"] <= 4)
 
     def test_bonus_maps_the_scale_to_plus_minus_four(self):
@@ -242,18 +243,66 @@ class TestDuelLogic(unittest.TestCase):
                       " return [D.bonus(c, 0), D.bonus(c, 50), D.bonus(c, 100)]; })()")
         self.assertEqual(out, [-4, 0, 4])
 
-    def test_the_page_refuses_what_python_refuses(self):
-        cases = ["XYZ1.abc", _encode(dict(self.A, n="x" * 25)),
-                 _encode(dict(self.A, s=[["str", "Strength", 99, "d"]])),
-                 _encode(dict(self.A, v=2))]
-        for code in cases:
-            with self.subTest(code=code[:30]):
+    def test_the_page_and_python_refuse_the_same_cards(self):
+        invalid_utf8 = "SDNA1." + base64.urlsafe_b64encode(
+            b'{"v":1,"k":"tabletop","n":"\xff\xfe","f":3,"c":18,"s":[["str","S",10,"d"]]}'
+        ).decode().rstrip("=")
+        huge = "SDNA1." + base64.urlsafe_b64encode(
+            ('{"v":1,"k":"tabletop","n":"A","f":3,"c":1' + "0" * 400
+             + ',"s":[["str","S",10,"d"]]}').encode()).decode().rstrip("=")
+        cases = {
+            "wrong prefix": "XYZ1.abc",
+            "long name": _encode(dict(self.A, n="x" * 25)),
+            "value above scale": _encode(dict(self.A, s=[["str", "Strength", 99, "d"]])),
+            "wrong version": _encode(dict(self.A, v=2)),
+            "boolean version": _encode(dict(self.A, v=True)),
+            "hidden extra field": _encode(dict(self.A, medical={"rs429358": "CT"})),
+            "huge scale": _encode(dict(self.A, f=-10**308, c=10**308,
+                                       s=[["str", "S", 10**308, "d"]])),
+            "huge integer literal": huge,
+            "fractional value": _encode(dict(self.A, s=[["str", "S", 10.5, "d"]])),
+            "13 emoji name": _encode(dict(self.A, n="\U0001F600" * 13)),
+            "bidi override name": _encode(dict(self.A, n="Ana\u202e21")),
+            "zero-width name": _encode(dict(self.A, n="\u200b")),
+            "invalid utf-8": invalid_utf8,
+        }
+        for label, code in cases.items():
+            with self.subTest(case=label):
                 with self.assertRaises(ValueError):
                     duel.decode_card(code)
                 verdict = self.js("(() => { try { window.SuperdnaDuel.decodeCard("
                                   f"{json.dumps(code)}); return 'accepted'; }}"
                                   " catch (e) { return 'refused'; } })()")
                 self.assertEqual(verdict, "refused")
+
+    def test_the_page_and_python_accept_the_same_edge_cases(self):
+        cases = {"12 emoji name": dict(self.A, n="\U0001F600" * 12),
+                 "whole float value": dict(self.A, s=[["str", "S", 10.0, "d"]]),
+                 "no emblem": dict(self.A, e=None)}
+        for label, card in cases.items():
+            with self.subTest(case=label):
+                code = _encode(card)
+                duel.decode_card(code)
+                verdict = self.js("(() => { try { window.SuperdnaDuel.decodeCard("
+                                  f"{json.dumps(code)}); return 'accepted'; }}"
+                                  " catch (e) { return e.message; } })()")
+                self.assertEqual(verdict, "accepted")
+
+    def test_a_shared_card_is_rebuilt_from_its_checked_fields(self):
+        genuine = _encode(self.A)
+        rebuilt = self.js(f"window.SuperdnaDuel.decodeCard({json.dumps(genuine)}).code")
+        self.assertEqual(_decode(rebuilt), self.A)
+
+    def test_comma_joined_keys_do_not_pass_as_the_same_stats(self):
+        one = dict(self.A, s=[["a,b", "AB", 10, "d"]])
+        two = dict(self.A, n="Ben", s=[["a", "A", 10, "d"], ["b", "B", 10, "d"]])
+        verdict = self.js("(() => { const D = window.SuperdnaDuel; try { D.sameSheet("
+                          f"D.decodeCard({json.dumps(_encode(one))}),"
+                          f" D.decodeCard({json.dumps(_encode(two))})); return 'paired'; }}"
+                          " catch (e) { return e.message; } })()")
+        self.assertIn("don't share the same stats", verdict)
+        with self.assertRaises(ValueError):
+            duel.check_pair(duel.decode_card(_encode(one)), duel.decode_card(_encode(two)))
 
     def test_the_page_refuses_cards_from_different_skins(self):
         other = dict(self.B, k="starship")

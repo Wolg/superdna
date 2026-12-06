@@ -164,11 +164,11 @@ Your lineage is reported as measured rather than translated into a fantasy race.
 
 ### Duels with friends
 
-Two people with sheets of the same skin can fight. Each sheet has a "Duel a friend"
-button that makes a battle card: a short code holding a nickname, the skin, the emblem
-and the stat numbers. It holds no genotypes, no rsIDs and nothing from the medical tab.
-Send your card as a link, your friend adds theirs, and the duel page plays five rounds,
-first to three. Each round both players roll a d20 and add a bonus of at most ±4 from
+Two people with sheets of the same skin can fight. Under "Duel a friend", each sheet's
+"Make a battle card" button produces a short code holding a nickname, the skin, the
+emblem, and each stat's name and number. It holds no genotypes, no rsIDs and nothing
+from the medical tab. Send your card as a link, your friend adds theirs, and the duel
+page plays best of five rounds. Each round both players roll a d20 and add a bonus of at most ±4 from
 the stat in play, so the dice decide most of it. The dice are seeded from both cards,
 so both of you see the same fight, and a rematch reseeds them.
 

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>superdna duel</title>
 <style>
 :root {
@@ -86,7 +87,7 @@ textarea { width: 100%; min-height: 76px; font: 13px/1.4 var(--mono); padding: 1
 
 <main>
   <h1 id="title">DNA duel</h1>
-  <p class="lede" id="lede">Two friends, two character sheets, five rounds of dice. Stats come only
+  <p class="lede" id="lede">Two friends, two character sheets, best of five rounds of dice. Stats come only
     from low-stakes markers, and the dice do most of the work.</p>
 
   <p class="error" id="error" role="alert" hidden></p>
@@ -125,7 +126,7 @@ textarea { width: 100%; min-height: 76px; font: 13px/1.4 var(--mono); padding: 1
 
   <section class="rules">
     <h2>How a duel works</h2>
-    <p>Five rounds, first to three wins. Each round picks one stat from your sheets, and both of
+    <p>Best of five rounds: the first to win three takes the duel. Each round picks one stat from your sheets, and both of
       you roll a 20-sided die and add a bonus from that stat, between −4 and +4. A tied round is
       rolled again. The dice are seeded from both cards, so you both see the same fight, and a
       rematch reseeds them.</p>
@@ -144,7 +145,12 @@ window.DUEL_CARDS = /*__DUEL_CARDS__*/null;
   "use strict";
   const $ = (id) => document.getElementById(id);
   const PREFIX = "SDNA1.";
-  const MAX = { name: 24, label: 28, stats: 12, code: 4000 };
+  const MAX = { name: 24, label: 28, key: 32, skin: 32, emblem: 40, stats: 12, code: 4000,
+    number: 10000, rematch: 99999 };
+  const FIELDS = ["v", "k", "n", "e", "f", "c", "s"];
+  // Control and formatting characters (bidi overrides, zero-width marks) could make a
+  // name rewrite the line it sits in, so a card that carries any is refused.
+  const HIDDEN = /[\p{Cc}\p{Cf}]/u;
 
   /* ── card codes ── */
   function b64urlDecode(s) {
@@ -152,7 +158,13 @@ window.DUEL_CARDS = /*__DUEL_CARDS__*/null;
     const bin = atob(b64);
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return new TextDecoder().decode(bytes);
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  }
+
+  function b64urlEncode(text) {
+    let bin = "";
+    new TextEncoder().encode(text).forEach((b) => { bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }
 
   // Everything a card says is checked here before anything is drawn from it. A card
@@ -166,23 +178,31 @@ window.DUEL_CARDS = /*__DUEL_CARDS__*/null;
     let c;
     try { c = JSON.parse(b64urlDecode(code.slice(PREFIX.length))); }
     catch (e) { throw new Error("A card code is damaged. Copy it again in full."); }
-    const num = (v) => typeof v === "number" && Number.isFinite(v);
-    const str = (v, max) => typeof v === "string" && v.length > 0 && v.length <= max;
-    if (!c || c.v !== 1 || !str(c.k, 32) || !str(c.n, MAX.name) || !num(c.f) || !num(c.c)
+    const int = (v) => Number.isInteger(v) && Math.abs(v) <= MAX.number;
+    const str = (v, max) => typeof v === "string" && v.length > 0 && v.length <= max
+      && !HIDDEN.test(v);
+    if (!c || typeof c !== "object" || Array.isArray(c)
+        || Object.keys(c).some((k) => FIELDS.indexOf(k) < 0)
+        || c.v !== 1 || !str(c.k, MAX.skin) || !str(c.n, MAX.name) || !int(c.f) || !int(c.c)
         || !(c.f < c.c) || !Array.isArray(c.s) || !c.s.length || c.s.length > MAX.stats
-        || (c.e !== undefined && c.e !== null && !str(c.e, 40))) {
+        || (c.e !== undefined && c.e !== null && !str(c.e, MAX.emblem))) {
       throw new Error("A card code is not in a format this page understands.");
     }
     const keys = new Set();
     c.s.forEach((s) => {
-      if (!Array.isArray(s) || s.length !== 4 || !str(s[0], 32) || !str(s[1], MAX.label)
-          || !num(s[2]) || s[2] < c.f || s[2] > c.c || (s[3] !== "d" && s[3] !== "r")
+      if (!Array.isArray(s) || s.length !== 4 || !str(s[0], MAX.key) || !str(s[1], MAX.label)
+          || !int(s[2]) || s[2] < c.f || s[2] > c.c || (s[3] !== "d" && s[3] !== "r")
           || keys.has(s[0])) {
         throw new Error("A card has a stat this page can't read.");
       }
       keys.add(s[0]);
     });
-    return { code, skin: c.k, name: c.n, emblem: c.e || "", floor: c.f, ceil: c.c,
+    // Rebuilt from the checked fields only, so a link or seed made from this card can
+    // never carry anything the card was not allowed to hold.
+    const clean = { v: 1, k: c.k, n: c.n, e: c.e || null, f: c.f, c: c.c,
+      s: c.s.map((s) => [s[0], s[1], s[2], s[3]]) };
+    return { code: PREFIX + b64urlEncode(JSON.stringify(clean)), skin: c.k, name: c.n,
+      emblem: c.e || "", floor: c.f, ceil: c.c,
       stats: c.s.map((s) => ({ key: s[0], label: s[1], value: s[2], rolled: s[3] === "r" })) };
   }
 
@@ -191,8 +211,9 @@ window.DUEL_CARDS = /*__DUEL_CARDS__*/null;
       throw new Error(`These cards come from different skins (${a.skin} and ${b.skin}). ` +
         "Both players need a card from the same skin.");
     }
-    const ka = a.stats.map((s) => s.key).sort().join(), kb = b.stats.map((s) => s.key).sort().join();
-    if (ka !== kb || a.floor !== b.floor || a.ceil !== b.ceil) {
+    const ka = a.stats.map((s) => s.key).sort(), kb = b.stats.map((s) => s.key).sort();
+    const same = ka.length === kb.length && ka.every((k, i) => k === kb[i]);
+    if (!same || a.floor !== b.floor || a.ceil !== b.ceil) {
       throw new Error("These cards don't share the same stats. Build both with the current version.");
     }
   }
@@ -246,8 +267,11 @@ window.DUEL_CARDS = /*__DUEL_CARDS__*/null;
       const bp = bonus(p, sp.value), bq = bonus(q, sq.value);
       let rp, rq, rerolls = 0;
       do { rp = d20(); rq = d20(); rerolls++; } while (rp + bp === rq + bq && rerolls < 50);
-      if (rp + bp === rq + bq) rp += 1;  // never reached in practice; keeps play() total
-      const winner = rp + bp > rq + bq ? p : q;
+      // Fifty ties in a row (about 1e-65) falls back to the higher stat, then to the
+      // first card in seed order, so play() always ends without bending the dice.
+      const tied = rp + bp === rq + bq;
+      const pWins = tied ? sp.value >= sq.value : rp + bp > rq + bq;
+      const winner = pWins ? p : q;
       wins.set(winner.code, wins.get(winner.code) + 1);
       const byCode = { [p.code]: { roll: rp, bonus: bp, stat: sp }, [q.code]: { roll: rq, bonus: bq, stat: sq } };
       rounds.push({ key, label: sp.label, a: byCode[a.code], b: byCode[b.code],
@@ -297,7 +321,8 @@ window.DUEL_CARDS = /*__DUEL_CARDS__*/null;
   function readHash() {
     const params = new URLSearchParams((location.hash || "").replace(/^#/, ""));
     const r = parseInt(params.get("r") || "0", 10);
-    return { a: params.get("a"), b: params.get("b"), r: Number.isFinite(r) && r >= 0 ? r : 0 };
+    return { a: params.get("a"), b: params.get("b"),
+      r: Number.isInteger(r) && r >= 0 && r <= MAX.rematch ? r : 0 };
   }
 
   function linkFor(a, b, r) {
@@ -311,8 +336,17 @@ window.DUEL_CARDS = /*__DUEL_CARDS__*/null;
   function fail(msg) { const el = $("error"); el.textContent = msg; el.hidden = false; }
   function clearError() { $("error").hidden = true; $("error").textContent = ""; }
 
+  const DEFAULTS = { title: $("title").textContent, lede: $("lede").textContent,
+    enter: $("enter-title").textContent, labelA: $("label-a").textContent,
+    labelB: $("label-b").textContent };
+
   function render() {
     const { a, b, r } = state;
+    $("title").textContent = DEFAULTS.title;
+    $("lede").textContent = DEFAULTS.lede;
+    $("enter-title").textContent = DEFAULTS.enter;
+    $("label-a").textContent = DEFAULTS.labelA;
+    $("label-b").textContent = DEFAULTS.labelB;
     $("versus").hidden = !a && !b;
     $("fight").hidden = true;
     $("enter").hidden = false;
@@ -331,7 +365,7 @@ window.DUEL_CARDS = /*__DUEL_CARDS__*/null;
     sameSheet(a, b);
     const result = play(a, b, r);
     $("title").textContent = `${a.name} vs ${b.name}`;
-    $("lede").textContent = "Five rounds of dice, first to three. Stats add a small bonus.";
+    $("lede").textContent = "Best of five rounds of dice. Stats add a small bonus.";
     const list = $("rounds");
     list.textContent = "";
     result.rounds.forEach((round, i) => {
@@ -353,7 +387,12 @@ window.DUEL_CARDS = /*__DUEL_CARDS__*/null;
     });
     const champ = result.winner === "a" ? a : b;
     $("fighter-" + result.winner).classList.add("won");
-    $("verdict").style.setProperty("--verdict-delay", `${result.rounds.length * 420}ms`);
+    const verdict = $("verdict");
+    verdict.style.setProperty("--verdict-delay", `${result.rounds.length * 420}ms`);
+    // Restart the entrance on a rematch, so the verdict waits for the new rounds.
+    verdict.style.animation = "none";
+    void verdict.offsetWidth;
+    verdict.style.animation = "";
     $("verdict").textContent = `${champ.name} wins ${Math.max(...result.score)}–${Math.min(...result.score)}`;
     $("verdict-note").textContent = r
       ? `Rematch ${r}. The dice decided most of it.`
@@ -362,28 +401,35 @@ window.DUEL_CARDS = /*__DUEL_CARDS__*/null;
     $("enter").hidden = true;
   }
 
+  // Returns whether the cards were valid and drawn, so callers only put good pairs
+  // into the address bar.
   function load(codes) {
     clearError();
     try {
-      state = { a: codes.a ? decodeCard(codes.a) : null, b: codes.b ? decodeCard(codes.b) : null,
-        r: codes.r || 0 };
-      if (state.a && state.b && state.a.code === state.b.code) {
+      const next = { a: codes.a ? decodeCard(codes.a) : null,
+        b: codes.b ? decodeCard(codes.b) : null, r: codes.r || 0 };
+      if (next.a && next.b && next.a.code === next.b.code) {
         throw new Error("Both cards are the same card. Each player needs their own.");
       }
+      if (next.a && next.b) sameSheet(next.a, next.b);
+      state = next;
       render();
+      return true;
     } catch (e) {
       fail(e.message);
+      return false;
     }
   }
 
   $("go").addEventListener("click", () => {
     const a = $("code-a").value, b = $("code-b").value;
     if (!a.trim() || !b.trim()) { fail("Paste both card codes first."); return; }
-    load({ a, b, r: 0 });
-    if (state.a && state.b) history.replaceState(null, "", "#" + linkFor(state.a, state.b, 0).split("#")[1]);
+    if (load({ a, b, r: 0 })) {
+      history.replaceState(null, "", "#" + linkFor(state.a, state.b, 0).split("#")[1]);
+    }
   });
   $("rematch").addEventListener("click", () => {
-    state.r += 1;
+    state.r = state.r >= MAX.rematch ? 1 : state.r + 1;
     history.replaceState(null, "", "#" + linkFor(state.a, state.b, state.r).split("#")[1]);
     render();
   });
@@ -393,15 +439,20 @@ window.DUEL_CARDS = /*__DUEL_CARDS__*/null;
     catch (e) { $("copy-status").textContent = url; }
   });
 
+  // A file written by scripts/duel.py carries its own cards; its link can still carry
+  // a rematch number, so a reloaded rematch shows the same fight it did before.
   const injected = window.DUEL_CARDS;
-  // A file written by scripts/duel.py carries its cards; the link can still carry a
-  // rematch number, so a reloaded rematch shows the same fight it did before.
-  if (injected && (injected.a || injected.b)) load(Object.assign({}, injected, { r: readHash().r }));
-  else {
+  const fromPage = () => {
     const h = readHash();
-    if (h.a || h.b) load(h);
-  }
-  window.addEventListener("hashchange", () => load(readHash()));
+    if (injected && (injected.a || injected.b)) return { a: injected.a, b: injected.b, r: h.r };
+    return h;
+  };
+  const start = fromPage();
+  if (start.a || start.b) load(start);
+  window.addEventListener("hashchange", () => {
+    const next = fromPage();
+    if (next.a || next.b) load(next);
+  });
 })();
 </script>
 </body>

@@ -174,7 +174,7 @@ a { color: var(--accent); }
     <section class="battle" aria-labelledby="battle-title">
       <h2 id="battle-title">Duel a friend</h2>
       <p class="note">A battle card lets a friend with their own sheet of the same skin fight
-        yours: five rounds of dice, with your stats adding a small bonus. The card holds your
+        yours: best of five rounds of dice, with your stats adding a small bonus. The card holds your
         nickname, this skin, your emblem and your stat numbers. It holds no genotypes, no rsIDs
         and nothing from the medical tab.</p>
       <div class="battle-row">
@@ -445,12 +445,17 @@ window.STATS = /*__STATS_JSON__*/null;
     const name = String(nickname || "").trim();
     if (!name) throw new Error("Choose a nickname first.");
     if (name.length > 24) throw new Error("Nicknames can be up to 24 characters.");
+    if (/[\p{Cc}\p{Cf}]/u.test(name)) throw new Error("Nicknames can't contain invisible characters.");
     const skin = stats.skin || {}, scale = stats.scale || {};
     const keys = [];
     (stats.groups || []).forEach((g) => (g.stats || []).forEach((k) => {
       if ((stats.stats || {})[k] && keys.indexOf(k) < 0) keys.push(k);
     }));
     if (!skin.name || !keys.length) throw new Error("This sheet has no stats to put on a card.");
+    // The duel page's limits, so a card this sheet makes is a card the page accepts.
+    if (keys.length > 12 || String(skin.name).length > 32 || keys.some((k) => k.length > 32)) {
+      throw new Error("This sheet's skin has too many stats, or names too long, for a battle card.");
+    }
     const card = {
       v: 1, k: String(skin.name), n: name,
       e: stats.emblem && stats.emblem.name ? String(stats.emblem.name).slice(0, 40) : null,
