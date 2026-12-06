@@ -289,7 +289,7 @@ entry, run the tests, open a pull request:
 }
 ```
 
-Four house rules, all in service of the report being trustworthy:
+A few house rules, all in service of the report being trustworthy:
 
 - **Write genotypes on the plus strand** as dbSNP reports them. The analyzer tries the
   complement automatically, so you don't need both, but getting the primary orientation
@@ -302,6 +302,11 @@ Four house rules, all in service of the report being trustworthy:
   summary. A confident sentence about a shaky association is the main way tools like this
   mislead people. Where a professional body has published a position against a test,
   cite that alongside the marker rather than dropping the marker.
+- **Describe, don't prescribe.** A summary says what a genotype is associated with. It
+  never names a dose, a substitute drug, or something to eat, avoid or take; where there
+  is a real next step, that's the `action` field's fixed sentence. On weak-evidence
+  markers, frame outcomes as associations ("some studies link it to…"), never as facts
+  about the person. `tests/test_marker_wording.py` checks both.
 - **Set `stakes` honestly.** Use `"high"` plus a `gate_topic` for anything life-altering
   (neurodegenerative risk, hereditary cancer); those stay behind the consent gate.
 - **Add `action` only where there is a real next step**, on the genotype that produces it

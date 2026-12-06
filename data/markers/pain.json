@@ -30,8 +30,8 @@
     "stakes": "moderate",
     "genotypes": {
       "AA": {"summary": "Typical opioid receptor - standard opioid analgesic response expected", "effect": "typical"},
-      "AG": {"summary": "One 118G copy: often needs somewhat higher opioid doses for the same relief; altered reward response to alcohol reported", "effect": "notable"},
-      "GG": {"summary": "118G/G: reduced opioid analgesic sensitivity - worth mentioning before surgery", "effect": "notable"}
+      "AG": {"summary": "One 118G copy: associated with somewhat reduced opioid pain relief; altered reward response to alcohol reported", "effect": "notable"},
+      "GG": {"summary": "118G/G: associated with reduced opioid analgesic sensitivity", "effect": "notable"}
     },
     "citations": [{"label": "SNPedia rs1799971", "url": "https://www.snpedia.com/index.php/Rs1799971"}]
   },

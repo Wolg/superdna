@@ -29,9 +29,9 @@
     "trait": "Caffeine-induced anxiety (weak evidence)",
     "stakes": "low",
     "genotypes": {
-      "TT": {"summary": "Less prone to caffeine-induced jitteriness", "effect": "typical"},
+      "TT": {"summary": "Associated in some studies with less caffeine-induced anxiety", "effect": "typical"},
       "CT": {"summary": "Moderate sensitivity to caffeine's anxiety effects", "effect": "typical"},
-      "CC": {"summary": "More prone to caffeine-induced anxiety and sleep disruption", "effect": "notable"}
+      "CC": {"summary": "Associated in some studies with more caffeine-induced anxiety and sleep disruption", "effect": "notable"}
     },
     "citations": [{"label": "Alsene 2003, PMID 12825092", "url": "https://pubmed.ncbi.nlm.nih.gov/12825092/"}]
   },
@@ -54,7 +54,7 @@
     "stakes": "low",
     "genotypes": {
       "TT": {"summary": "Typical vitamin D binding protein levels", "effect": "typical"},
-      "GT": {"summary": "Slightly lower vitamin D levels on average - worth testing in winter", "effect": "typical"},
+      "GT": {"summary": "Slightly lower vitamin D levels on average; a blood test shows your actual level", "effect": "typical"},
       "GG": {"summary": "Genetically prone to lower vitamin D levels", "effect": "notable"}
     },
     "citations": [{"label": "Wang 2010, PMID 20418485", "url": "https://pubmed.ncbi.nlm.nih.gov/20418485/"}]

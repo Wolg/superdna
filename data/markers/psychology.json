@@ -6,7 +6,7 @@
     "stakes": "low",
     "genotypes": {
       "GG": {
-        "summary": "'Warrior' profile: faster dopamine clearance, better performance under acute stress",
+        "summary": "Val/Val ('warrior'): faster dopamine clearance; some studies link it to steadier performance under acute stress, with small and inconsistent effects",
         "effect": "notable"
       },
       "AG": {
@@ -14,7 +14,7 @@
         "effect": "typical"
       },
       "AA": {
-        "summary": "'Worrier' profile: slower dopamine clearance, edge in memory/attention tasks, more stress-sensitive",
+        "summary": "Met/Met ('worrier'): slower dopamine clearance; some studies link it to small working-memory differences and greater stress sensitivity, inconsistently",
         "effect": "notable"
       }
     },
@@ -118,7 +118,7 @@
         "effect": "notable"
       },
       "AA": {
-        "summary": "Two risk copies: markedly higher nicotine dependence and heavy-smoking risk - strongest reason never to start",
+        "summary": "Two risk copies: higher nicotine dependence and heavier smoking among people who smoke",
         "effect": "notable"
       }
     },
@@ -136,11 +136,11 @@
     "stakes": "low",
     "genotypes": {
       "TT": {
-        "summary": "T/T: better episodic-memory performance in several cohorts",
+        "summary": "T/T: associated in some cohorts with slightly better episodic-memory scores; the effect is small and not consistently replicated",
         "effect": "notable"
       },
       "CT": {
-        "summary": "One T copy: intermediate memory-performance association",
+        "summary": "One T copy: intermediate at this locus; any memory association is small",
         "effect": "typical"
       },
       "CC": {

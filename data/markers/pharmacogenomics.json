@@ -31,7 +31,7 @@
     "genotypes": {
       "CC": {"summary": "No *17 - typical CYP2C19 induction", "effect": "typical"},
       "CT": {"summary": "One *17 copy: faster metabolism of some PPIs/SSRIs", "effect": "notable", "action": "prescriber"},
-      "TT": {"summary": "Ultrarapid CYP2C19: standard doses of some drugs may underperform", "effect": "notable", "action": "prescriber"}
+      "TT": {"summary": "Ultrarapid CYP2C19: some drugs this enzyme handles are cleared faster than usual", "effect": "notable", "action": "prescriber"}
     },
     "citations": [{"label": "Sim 2006, PMID 16413245", "url": "https://pubmed.ncbi.nlm.nih.gov/16413245/"}]
   },
@@ -65,9 +65,9 @@
     "trait": "Warfarin sensitivity",
     "stakes": "moderate",
     "genotypes": {
-      "GG": {"summary": "Typical warfarin dose requirement", "effect": "typical"},
-      "AG": {"summary": "Intermediate warfarin sensitivity - lower dose usually needed", "effect": "notable", "action": "prescriber"},
-      "AA": {"summary": "High warfarin sensitivity - substantially lower dose usually needed", "effect": "notable", "action": "prescriber"}
+      "GG": {"summary": "Typical warfarin sensitivity", "effect": "typical"},
+      "AG": {"summary": "Increased warfarin sensitivity (intermediate)", "effect": "notable", "action": "prescriber"},
+      "AA": {"summary": "High warfarin sensitivity", "effect": "notable", "action": "prescriber"}
     },
     "citations": [{"label": "Rieder 2005, PMID 15930419", "url": "https://pubmed.ncbi.nlm.nih.gov/15930419/"}]
   },
@@ -77,9 +77,9 @@
     "trait": "Warfarin sensitivity",
     "stakes": "moderate",
     "genotypes": {
-      "GG": {"summary": "Typical warfarin dose requirement", "effect": "typical"},
-      "AG": {"summary": "Intermediate warfarin sensitivity - lower dose usually needed", "effect": "notable", "action": "prescriber"},
-      "AA": {"summary": "High warfarin sensitivity - substantially lower dose usually needed", "effect": "notable", "action": "prescriber"}
+      "GG": {"summary": "Typical warfarin sensitivity", "effect": "typical"},
+      "AG": {"summary": "Increased warfarin sensitivity (intermediate)", "effect": "notable", "action": "prescriber"},
+      "AA": {"summary": "High warfarin sensitivity", "effect": "notable", "action": "prescriber"}
     },
     "citations": [{"label": "Rieder 2005, PMID 15930419", "url": "https://pubmed.ncbi.nlm.nih.gov/15930419/"}]
   },
@@ -90,8 +90,8 @@
     "stakes": "moderate",
     "genotypes": {
       "TT": {"summary": "Typical statin transport", "effect": "typical"},
-      "CT": {"summary": "One *5 copy: ~4x simvastatin myopathy risk - other statins/doses available", "effect": "notable", "action": "prescriber"},
-      "CC": {"summary": "Two *5 copies: ~17x simvastatin myopathy risk at high dose - important if ever prescribed", "effect": "notable", "action": "prescriber"}
+      "CT": {"summary": "One *5 copy: about 4x the risk of simvastatin-related muscle problems in studies", "effect": "notable", "action": "prescriber"},
+      "CC": {"summary": "Two *5 copies: about 17x the risk of simvastatin-related muscle problems at high dose in studies", "effect": "notable", "action": "prescriber"}
     },
     "citations": [{"label": "SEARCH 2008, PMID 18650507", "url": "https://pubmed.ncbi.nlm.nih.gov/18650507/"}]
   },
@@ -103,7 +103,7 @@
     "genotypes": {
       "CC": {"summary": "No *4 allele detected (note: full CYP2D6 status needs gene-copy testing arrays cannot do)", "effect": "typical"},
       "CT": {"summary": "One *4 no-function copy - intermediate metabolism likely", "effect": "notable", "action": "prescriber"},
-      "TT": {"summary": "Likely CYP2D6 poor metabolizer: codeine won't work well; several drug doses need review", "effect": "notable", "action": "prescriber"}
+      "TT": {"summary": "Likely CYP2D6 poor metabolizer: codeine is barely converted to its active form, and several other drugs are processed slowly", "effect": "notable", "action": "prescriber"}
     },
     "citations": [{"label": "PharmGKB CYP2D6", "url": "https://www.pharmgkb.org/gene/PA128"}]
   },
@@ -114,8 +114,8 @@
     "stakes": "moderate",
     "genotypes": {
       "TT": {"summary": "Typical TPMT activity", "effect": "typical"},
-      "CT": {"summary": "One reduced-activity copy: thiopurine doses (azathioprine etc.) usually lowered", "effect": "notable", "action": "prescriber"},
-      "CC": {"summary": "Low TPMT activity: standard thiopurine doses can be dangerous - critical if ever prescribed", "effect": "notable", "action": "prescriber"}
+      "CT": {"summary": "One reduced-activity copy: slower breakdown of thiopurines such as azathioprine", "effect": "notable", "action": "prescriber"},
+      "CC": {"summary": "Low TPMT activity: high risk of severe toxicity from thiopurines such as azathioprine", "effect": "notable", "action": "prescriber"}
     },
     "citations": [{"label": "Tai 1996, PMID 8644731", "url": "https://pubmed.ncbi.nlm.nih.gov/8644731/"}]
   },
@@ -126,8 +126,8 @@
     "stakes": "moderate",
     "genotypes": {
       "CC": {"summary": "No *2A allele - typical DPD enzyme from this variant", "effect": "typical"},
-      "CT": {"summary": "One no-function copy: severe fluoropyrimidine toxicity risk - dose reduction guideline exists", "effect": "notable", "action": "prescriber"},
-      "TT": {"summary": "DPD deficiency: standard 5-FU/capecitabine doses are dangerous", "effect": "notable", "action": "prescriber"}
+      "CT": {"summary": "One no-function copy: increased risk of severe toxicity from fluoropyrimidines (5-FU, capecitabine)", "effect": "notable", "action": "prescriber"},
+      "TT": {"summary": "Likely DPD deficiency: high risk of severe toxicity from 5-FU and capecitabine", "effect": "notable", "action": "prescriber"}
     },
     "citations": [{"label": "CPIC 2018, PMID 29152729", "url": "https://pubmed.ncbi.nlm.nih.gov/29152729/"}]
   },
