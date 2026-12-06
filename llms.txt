@@ -1,10 +1,10 @@
-# superdna
+# superDNA
 
 > A Claude Code skill, with a plain Python CLI underneath, that reads a consumer DNA raw-data file entirely on the user's own machine and builds a single self-contained HTML report covering ancestry, traits, nutrition, medication response and — only after explicit per-topic consent — high-stakes health findings.
 
 The motivating problem: consumer testing companies sell an ancestry result, then sell traits and health reports as a separate upgrade, even though a single genotyping chip measured all of those positions in one pass. Those genotypes are in the raw data file the customer can already download. What was being sold separately is the interpretation, and interpretation can be derived from public databases locally, which is what this project does.
 
-superdna parses raw exports from MyHeritage, 23andMe, AncestryDNA, FamilyTreeDNA and LivingDNA into one normalized rsID→genotype map, then interprets it against a curated set of 142 markers that ship as JSON data files, each carrying a citation. It assigns a Y-chromosome haplogroup by walking a tree of ancestral and derived marker states, and estimates continental ancestry with a supervised mixture model over ancestry-informative markers using 1000 Genomes frequencies. An optional deep mode downloads ClinVar and PharmGKB into a local SQLite index for genotype-matched drug annotations.
+superDNA parses raw exports from MyHeritage, 23andMe, AncestryDNA, FamilyTreeDNA and LivingDNA into one normalized rsID→genotype map, then interprets it against a curated set of 142 markers that ship as JSON data files, each carrying a citation. It assigns a Y-chromosome haplogroup by walking a tree of ancestral and derived marker states, and estimates continental ancestry with a supervised mixture model over ancestry-informative markers using 1000 Genomes frequencies. An optional deep mode downloads ClinVar and PharmGKB into a local SQLite index for genotype-matched drug annotations.
 
 Two design rules matter most when reasoning about this project. First, the raw genome file is never read into an LLM's context: local scripts parse it and emit only extracted findings. Second, consent gating is enforced inside the analyzer rather than at display time, so findings for topics the user has not opted into (APOE, LRRK2, BRCA founder variants, the deep ClinVar scan) never reach the report, the narrative, or the model at all.
 

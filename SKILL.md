@@ -3,7 +3,7 @@ name: superdna
 description: Analyze a raw DNA file (MyHeritage, 23andMe, AncestryDNA, FTDNA, LivingDNA) entirely locally and build a single-file HTML infographic report - origins (Y haplogroup + admixture), traits, nutrition, fitness, pharmacogenomics, and opt-in health findings. Use when the user wants to analyze their DNA, genome, or raw genotype file, or asks about their ancestry/traits/health markers from a DNA test export.
 ---
 
-# superdna — local DNA analysis & report
+# superDNA — local DNA analysis & report
 
 Turn a consumer DNA raw-data export into a polished personal genome report.
 Everything computes locally; the report is one self-contained HTML file.

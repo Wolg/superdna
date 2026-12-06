@@ -52,7 +52,7 @@ def decode_card(code):
     """The card as a dict, or ValueError saying what is wrong with it."""
     code = (code or "").strip()
     if not code.startswith(PREFIX) or len(code) > MAX_CODE:
-        raise ValueError(f"not a superdna battle card (codes start with {PREFIX})")
+        raise ValueError(f"not a superDNA battle card (codes start with {PREFIX})")
     body = code[len(PREFIX):]
     try:
         card = json.loads(base64.urlsafe_b64decode(body + "=" * (-len(body) % 4)).decode("utf-8"))

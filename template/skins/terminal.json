@@ -1,6 +1,6 @@
 {
   "name": "terminal",
-  "title": "superdna field terminal",
+  "title": "superDNA field terminal",
   "words": {
     "stat": "attribute", "stats": "attributes",
     "tabs": { "stats": "STATS", "perks": "PERKS", "data": "DATA", "med": "MED", "origin": "ORIGIN" },
