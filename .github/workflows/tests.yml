@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: tests (python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      # Node runs the generated pages' scripts in the render and duel tests; without
+      # it those tests skip, so CI installs it to make them count.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run the test suite (standard library only)
+        run: python -m unittest discover -s tests -v
