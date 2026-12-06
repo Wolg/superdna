@@ -65,6 +65,24 @@ h2 { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: 
 .legend { color: var(--dim); font-size: 13px; max-width: 74ch; }
 .legend b { color: var(--fg); font-weight: 400; }
 
+/* ── battle card ── */
+.battle { border-top: 1px solid var(--edge); margin: 30px 0 0; padding: 22px 0 0; }
+.battle .note { margin-bottom: 14px; }
+.battle-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 10px; }
+.battle label { color: var(--dim); font-size: 13px; }
+.battle input, .battle textarea {
+  font: 13px/1.4 var(--mono); color: var(--hi); background: var(--panel);
+  border: 1px solid var(--edge); padding: 8px 10px; border-radius: 4px;
+}
+.battle input { width: 16em; }
+.battle textarea { display: block; width: 100%; min-height: 70px; margin: 4px 0 10px; resize: vertical; }
+.battle button {
+  font: inherit; font-size: 13px; cursor: pointer; padding: 8px 14px; border-radius: 4px;
+  color: var(--bg); background: var(--accent); border: 0;
+}
+.battle button:focus-visible, .battle input:focus-visible, .battle textarea:focus-visible { outline: 2px solid var(--hi); outline-offset: 2px; }
+.battle-status { font: 12.5px var(--mono); color: var(--dim); margin: 0; }
+
 /* ── perks & data ── */
 .perk { border-left: 2px solid var(--accent); padding: 8px 0 8px 14px; margin: 0 0 14px; }
 .perk h4 { font-size: 15px; margin: 0; color: var(--hi); font-weight: 400; }
@@ -152,6 +170,29 @@ a { color: var(--accent); }
     <p class="note" id="stats-note"></p>
     <div id="stats-root"></div>
     <p class="legend" id="stats-legend"></p>
+
+    <section class="battle" aria-labelledby="battle-title">
+      <h2 id="battle-title">Duel a friend</h2>
+      <p class="note">A battle card lets a friend with their own sheet of the same skin fight
+        yours: five rounds of dice, with your stats adding a small bonus. The card holds your
+        nickname, this skin, your emblem and your stat numbers. It holds no genotypes, no rsIDs
+        and nothing from the medical tab.</p>
+      <div class="battle-row">
+        <label for="card-name">Nickname</label>
+        <input id="card-name" maxlength="24" autocomplete="off" spellcheck="false" placeholder="How your friend will see you">
+        <button type="button" id="card-make">Make a battle card</button>
+      </div>
+      <p class="battle-status" id="card-error" role="alert" hidden></p>
+      <div id="card-out" hidden>
+        <label for="card-code">Your card</label>
+        <textarea id="card-code" readonly spellcheck="false"></textarea>
+        <div class="battle-row">
+          <button type="button" id="card-copy">Copy challenge link</button>
+          <a id="card-link" href="#" target="_blank" rel="noopener">Open the duel page</a>
+        </div>
+        <p class="battle-status" id="card-status" role="status"></p>
+      </div>
+    </section>
   </section>
 
   <section id="tab-perks" role="tabpanel" aria-labelledby="tab-btn-perks" tabindex="0" hidden>
@@ -394,6 +435,61 @@ window.STATS = /*__STATS_JSON__*/null;
       const label = group.label ? `<h3>${esc(group.label)}</h3>` : "";
       return `<div class="group">${label}${rows}</div>`;
     }).join("");
+  })();
+
+  /* ── battle card ── */
+  // The card is built from the sheet's own numbers and nothing else: stat keys,
+  // labels, values and derived/rolled, plus the skin, scale and emblem. Receipts,
+  // genotypes and findings never go near it.
+  function buildCard(stats, nickname) {
+    const name = String(nickname || "").trim();
+    if (!name) throw new Error("Choose a nickname first.");
+    if (name.length > 24) throw new Error("Nicknames can be up to 24 characters.");
+    const skin = stats.skin || {}, scale = stats.scale || {};
+    const keys = [];
+    (stats.groups || []).forEach((g) => (g.stats || []).forEach((k) => {
+      if ((stats.stats || {})[k] && keys.indexOf(k) < 0) keys.push(k);
+    }));
+    if (!skin.name || !keys.length) throw new Error("This sheet has no stats to put on a card.");
+    const card = {
+      v: 1, k: String(skin.name), n: name,
+      e: stats.emblem && stats.emblem.name ? String(stats.emblem.name).slice(0, 40) : null,
+      f: num(scale.floor), c: num(scale.ceil),
+      s: keys.map((k) => {
+        const st = stats.stats[k];
+        return [k, String(st.label || k).slice(0, 28), num(st.value), st.mode === "rolled" ? "r" : "d"];
+      }),
+    };
+    const bytes = new TextEncoder().encode(JSON.stringify(card));
+    let bin = "";
+    bytes.forEach((b) => { bin += String.fromCharCode(b); });
+    return "SDNA1." + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  window.superdnaBuildCard = (nickname) => buildCard(S, nickname);
+
+  (function battleCard() {
+    if (!$("card-make")) return;
+    const DUEL = "https://superdna.wolg.dev/duel/#a=";
+    $("card-make").addEventListener("click", () => {
+      $("card-error").hidden = true;
+      let code;
+      try { code = buildCard(S, $("card-name").value); }
+      catch (e) { $("card-error").textContent = e.message; $("card-error").hidden = false; return; }
+      $("card-code").value = code;
+      $("card-link").href = DUEL + code;
+      $("card-status").textContent = "";
+      $("card-out").hidden = false;
+    });
+    $("card-copy").addEventListener("click", async () => {
+      const link = $("card-link").href;
+      try {
+        await navigator.clipboard.writeText(link);
+        $("card-status").textContent = "Link copied. Send it to a friend to challenge them.";
+      } catch (e) {
+        $("card-code").select();
+        $("card-status").textContent = "Couldn't copy automatically. The card code is selected: copy it by hand.";
+      }
+    });
   })();
 
   /* ── perks ── */
